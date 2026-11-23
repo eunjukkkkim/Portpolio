@@ -10,7 +10,7 @@ const items: { href: string; label: string; icon: IconName }[] = [
   { href: "/#projects", label: "프로젝트", icon: "layers" },
   { href: "/projects/chagok/", label: "개인 프로젝트", icon: "phone" },
   { href: "/#experience", label: "경력", icon: "timeline" },
-  { href: "/#resume", label: "이력서", icon: "file" },
+  { href: "/#contact", label: "연락처", icon: "file" },
 ];
 
 // 데스크톱은 왼쪽 남색 세로 내비, 모바일은 상단 바

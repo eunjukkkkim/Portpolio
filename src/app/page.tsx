@@ -10,11 +10,10 @@ import {
   personalProject,
   profile,
   projects,
-  roles,
   skills,
   type CoreProject,
 } from "@/data/resume";
-import { Donut, IconChip, Panel, SectionHead, StatTile, Tag } from "@/components/ds";
+import { IconChip, Panel, SectionHead, StatTile, Tag } from "@/components/ds";
 import { CareerTimeline } from "@/components/ds/CareerTimeline";
 import { ProjectTabs } from "@/components/ds/ProjectTabs";
 import { Icon, type IconName } from "@/components/ds/icons";
@@ -30,36 +29,26 @@ const otherProjects = projects.filter((p) => !coreSlugs.has(p.slug));
 const coreMeta: Record<string, { icon: IconName; metric: string; caption: string; donut?: number }> = {
   "frontend-system": { icon: "bolt", metric: "13분대 → 3분 이내", caption: "배포 시간" },
   "hybrid-app": { icon: "bridge", metric: "결제와 인증 흐름 유지", caption: "Web과 App 협업 기준을 명세로" },
-  "branch-map": { icon: "map", metric: "2시간 → 30분", caption: "지점맵 작업 시간", donut: 75 },
+  "branch-map": { icon: "map", metric: "약 2시간 → 30분", caption: "지점맵 작업 시간" },
 };
 
 const NOW = 2026 + 10 / 12; // 2026.11
 
-function CoreCard({ p, index }: { p: CoreProject; index: number }) {
+function CoreCard({ p }: { p: CoreProject }) {
   const detail = getProject(p.detailSlug!)!;
   const meta = coreMeta[p.key];
-  const [first, ...rest] = p.title.split(" ");
   return (
     <Link
       href={`/projects/${detail.slug}/`}
-      className="group flex w-[280px] shrink-0 flex-col rounded-xl bg-surface-soft p-5 transition-shadow hover:shadow-[0_0_0_2px_var(--color-accent)] sm:w-full"
+      className="group flex w-[280px] shrink-0 flex-col rounded-xl bg-surface-soft p-6 transition-shadow hover:shadow-[0_0_0_2px_var(--color-accent)] sm:w-full"
     >
-      <div className="flex items-center justify-between">
-        <IconChip name={meta.icon} />
-        <span className="text-number grid size-9 place-items-center rounded-md bg-paper text-[15px]">{index}</span>
-      </div>
-      <h3 className="mt-5 text-[22px] leading-[1.2] tracking-[-0.01em]">
-        <span className="block font-[400]">{first}</span>
-        <span className="block font-[700]">{rest.join(" ")}</span>
-      </h3>
-      <p className="mt-2 text-[13px] text-ink-soft">{p.company}</p>
-      <div className="mt-auto pt-5">
-        <div className="flex items-center justify-between gap-3 rounded-lg bg-navy p-4 text-white">
-          <div className="min-w-0">
-            <p className="text-[12px] text-white/60">{meta.caption}</p>
-            <p className="mt-1 text-[16px] font-[600] leading-snug">{meta.metric}</p>
-          </div>
-          {meta.donut !== undefined && <Donut value={meta.donut} size={58} />}
+      <IconChip name={meta.icon} />
+      <h3 className="mt-5 text-[19px] font-[700] leading-snug group-hover:text-accent-strong">{p.title}</h3>
+      <p className="mt-1 text-[13px] text-ink-soft">{p.company}</p>
+      <div className="mt-auto pt-6">
+        <div className="border-t border-hairline pt-4">
+          <p className="text-[13px] text-ink-soft">{meta.caption}</p>
+          <p className="text-number mt-1 text-[20px] text-accent-strong">{meta.metric}</p>
         </div>
       </div>
     </Link>
@@ -160,22 +149,9 @@ export default function Home() {
           </ul>
         </Panel>
 
-        <Panel className="scroll-mt-24 p-5" as="div" id="resume">
-          <SectionHead title="이력서 PDF" />
-          <ul className="grid grid-cols-2 gap-2">
-            {roles.map((r) => (
-              <li key={r.key}>
-                <a
-                  href={`/resume/kimeunju-resume-${r.key}.pdf`}
-                  className="flex items-center justify-between gap-2 rounded-md bg-surface-soft px-3 py-2.5 text-[14px] font-[600] hover:bg-accent-soft hover:text-accent-strong"
-                >
-                  {r.label}
-                  <Icon.file />
-                </a>
-              </li>
-            ))}
-          </ul>
-          <dl className="mt-4 space-y-1 text-[14px]">
+        <Panel className="p-5" as="div" id="contact">
+          <SectionHead title="연락처" />
+          <dl className="space-y-1 text-[14px]">
             <div className="flex gap-3">
               <dt className="w-12 shrink-0 text-ink-soft">이메일</dt>
               <dd>
@@ -217,9 +193,9 @@ export default function Home() {
         <section className="mt-12" aria-labelledby="core">
           <SectionHead title="핵심 프로젝트" id="core" />
           <ol className="-mx-5 flex gap-4 overflow-x-auto px-5 pb-2 sm:mx-0 sm:grid sm:grid-cols-3 sm:overflow-visible sm:px-0">
-            {core.map((p, i) => (
+            {core.map((p) => (
               <li key={p.key} className="flex">
-                <CoreCard p={p} index={i + 1} />
+                <CoreCard p={p} />
               </li>
             ))}
           </ol>
@@ -229,6 +205,17 @@ export default function Home() {
           <SectionHead title="프로젝트" id="all-projects" />
           <ProjectTabs
             tabs={[
+              {
+                key: "all",
+                label: "전체",
+                icon: "home",
+                content: (
+                  <div className="space-y-4">
+                    <ProjectGrid items={[...coreDetails, ...otherProjects]} />
+                    <ChagokCard />
+                  </div>
+                ),
+              },
               { key: "core", label: "핵심 프로젝트", icon: "layers", content: <ProjectGrid items={coreDetails} /> },
               { key: "personal", label: "개인 프로젝트", icon: "phone", content: <ChagokCard /> },
               { key: "other", label: "다른 프로젝트", icon: "timeline", content: <ProjectGrid items={otherProjects} /> },
