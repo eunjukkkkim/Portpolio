@@ -14,7 +14,7 @@ export const blockClass: Record<BlockColor, string> = {
 };
 
 export function Container({ children, className = "" }: { children: ReactNode; className?: string }) {
-  return <div className={`mx-auto w-full max-w-[1120px] px-4 sm:px-6 ${className}`}>{children}</div>;
+  return <div className={`mx-auto w-full max-w-[1180px] px-4 sm:px-6 ${className}`}>{children}</div>;
 }
 
 export function Eyebrow({ children, className = "" }: { children: ReactNode; className?: string }) {
@@ -23,7 +23,7 @@ export function Eyebrow({ children, className = "" }: { children: ReactNode; cla
 
 // 본문 안의 글자 링크. 외부 주소는 새 탭으로 연다.
 export function TextLink({ href, children, className = "" }: { href: string; children: ReactNode; className?: string }) {
-  const cls = `font-[500] text-accent underline decoration-accent/40 hover:decoration-accent ${className}`;
+  const cls = `font-[500] text-accent-strong underline decoration-accent/50 hover:decoration-accent-strong ${className}`;
   if (/^(https?:|mailto:|tel:)/.test(href) || href.endsWith(".pdf")) {
     const external = href.startsWith("http");
     return (
@@ -75,11 +75,11 @@ export function Chip({ children, inverse = false }: { children: ReactNode; inver
 export function LinkTile({ href, label, note }: { href: string; label: string; note?: string }) {
   const external = href.startsWith("http");
   const cls =
-    "group flex items-center justify-between gap-3 rounded-md border border-hairline bg-canvas px-4 py-3 transition-colors hover:border-accent";
+    "group flex items-center justify-between gap-3 rounded-md bg-surface-soft px-4 py-3 transition-colors hover:bg-accent-soft";
   const body = (
     <>
       <span>
-        <span className="block text-[15px] font-[600] group-hover:text-accent">{label}</span>
+        <span className="block text-[15px] font-[600] group-hover:text-accent-strong">{label}</span>
         {note && <span className="block text-[13px] text-ink-soft">{note}</span>}
       </span>
       <span aria-hidden="true" className="text-ink-soft group-hover:text-accent">

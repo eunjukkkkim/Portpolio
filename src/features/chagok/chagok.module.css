@@ -12,7 +12,7 @@
 
   background: var(--ck-paper);
   color: var(--ck-ink);
-  font-family: var(--font-plex, "Apple SD Gothic Neo"), system-ui, sans-serif;
+  font-family: "Pretendard Variable", Pretendard, -apple-system, "Apple SD Gothic Neo", system-ui, sans-serif;
   font-size: 16px;
   line-height: 1.75;
   word-break: keep-all;

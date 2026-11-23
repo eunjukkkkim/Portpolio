@@ -6,7 +6,7 @@ import type { Project } from "@/data/resume";
 type Variant = "core" | "grid" | "mini";
 
 const base =
-  "group block rounded-lg border border-hairline bg-paper transition-[border-color,box-shadow] duration-150 hover:border-accent hover:shadow-[0_0_0_1px_var(--color-accent)]";
+  "group block rounded-lg bg-paper shadow-[var(--shadow-panel)] transition-shadow duration-150 hover:shadow-[0_0_0_2px_var(--color-accent)]";
 
 function MetricRow({ project, limit }: { project: Project; limit: number }) {
   const metrics = (project.metrics ?? []).slice(0, limit);
@@ -18,7 +18,7 @@ function MetricRow({ project, limit }: { project: Project; limit: number }) {
           <dt className="text-caption">{m.label}</dt>
           <dd className="mt-1 flex flex-wrap items-baseline gap-x-2">
             {m.before && <span className="text-[14px] text-ink-soft line-through decoration-1">{m.before}</span>}
-            <span className="text-[20px] font-[700] text-accent">{m.after}</span>
+            <span className="text-number text-[20px] text-accent-strong">{m.after}</span>
           </dd>
         </div>
       ))}
@@ -31,7 +31,7 @@ function Tags({ project, limit }: { project: Project; limit: number }) {
   return (
     <ul className="flex flex-wrap gap-1.5">
       {tags.map((t) => (
-        <li key={t} className="rounded-sm bg-surface-soft px-2 py-0.5 text-[13px] text-ink-soft">
+        <li key={t} className="rounded-pill bg-surface-soft px-2.5 py-0.5 text-[12px] text-ink-soft">
           {t}
         </li>
       ))}
@@ -57,7 +57,7 @@ export function ProjectCard({
     return (
       <Link href={href} className={`${base} flex min-h-16 items-center justify-between gap-3 px-4 py-3`}>
         <span className="text-[15px] font-[600] leading-snug">{project.title}</span>
-        <span aria-hidden="true" className="text-ink-soft transition-colors group-hover:text-accent">
+        <span aria-hidden="true" className="text-ink-soft transition-colors group-hover:text-accent-strong">
           ↗
         </span>
       </Link>
@@ -67,11 +67,11 @@ export function ProjectCard({
   if (variant === "core") {
     return (
       <Link href={href} className={`${base} grid gap-5 p-6 md:grid-cols-[48px_1fr] md:gap-6 md:p-8`}>
-        <span className="text-[30px] font-[300] leading-none text-accent">{index}</span>
+        <span className="text-number text-[30px] leading-none text-accent">{index}</span>
         <div className="min-w-0 space-y-4">
           <div>
             <p className="text-caption">{project.company}</p>
-            <h3 className="mt-1 text-headline group-hover:text-accent">{project.title}</h3>
+            <h3 className="mt-1 text-headline group-hover:text-accent-strong">{project.title}</h3>
             <p className="mt-2 line-clamp-2 max-w-[48em] text-body-sm">{project.summary}</p>
           </div>
           {project.metrics?.length ? (
@@ -81,7 +81,7 @@ export function ProjectCard({
           )}
           <div className="flex flex-wrap items-center justify-between gap-3">
             <Tags project={project} limit={5} />
-            <span className="text-[15px] font-[600] text-accent">자세히 보기</span>
+            <span className="text-[15px] font-[600] text-accent-strong">자세히 보기</span>
           </div>
         </div>
       </Link>
@@ -92,12 +92,12 @@ export function ProjectCard({
   return (
     <Link href={href} className={`${base} flex h-full flex-col gap-3 p-5`}>
       <p className="text-caption">{project.company}</p>
-      <h4 className="text-[17px] font-[600] leading-snug group-hover:text-accent">{project.title}</h4>
+      <h4 className="text-[17px] font-[600] leading-snug group-hover:text-accent-strong">{project.title}</h4>
       <p className="line-clamp-3 text-[14px] leading-relaxed text-ink-soft">{project.summary}</p>
       {first && (
         <p className="text-[14px]">
           <span className="text-ink-soft">{first.label} </span>
-          <span className="font-[700] text-accent">
+          <span className="font-[700] text-accent-strong">
             {first.before ? `${first.before} → ` : ""}
             {first.after}
           </span>

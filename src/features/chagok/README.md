@@ -11,4 +11,4 @@
 
 1. 새 Next.js 프로젝트를 만들고 이 폴더를 `src/features/chagok/`로 복사한다.
 2. 새 프로젝트의 `app/page.tsx`에서 `ChagokPage`를 렌더링하고 `chagokMetadata`를 export한다.
-3. 본문 글꼴 변수 `--font-plex`가 없으면 시스템 글꼴로 대체된다. 필요하면 새 프로젝트의 layout에서 글꼴을 따로 불러온다.
+3. 본문 글꼴은 Pretendard다. 새 프로젝트의 layout에서 Pretendard CSS를 불러오지 않으면 시스템 글꼴로 대체된다.
