@@ -211,13 +211,13 @@ export const measurements: {
 export const personalProject = {
   title: "차곡차곡",
   subtitle: "습관 기록 iOS 앱",
-  meta: "1인 개발, 개발 기간 1개월",
+  meta: "1인 개발, 개발 기간 1개월 (기획부터 배포까지)",
   summary:
     "기획, 디자인, 개발, 출시를 혼자 맡아 App Store에 출시했고, 7개 국가에서 한국어, 영어, 일본어로 운영하고 있습니다.",
   bullets: [
     "기술: React Native, TypeScript, Swift(Apple Watch), Supabase, Storybook",
     "Storybook으로 디자인 컴포넌트 관리, RevenueCat 인앱 결제와 AdMob 광고 연동, Sentry와 PostHog로 오류와 사용 흐름 추적",
-    "AI 협업 개발 체계: Claude Code로 분석, 계획, 컴포넌트 단위 구현을 진행하고 Codex로 교차 검증. 1차 테스트와 코드 리뷰는 에이전트가, 최종 검증은 직접 맡고 배포 자동화로 출시",
+    "AI 협업 개발 체계: Claude Code로 설계 문서와 구현 계획을 먼저 쓰고 컴포넌트 단위로 구현. 구현과 분리한 QA 에이전트와 읽기 전용 보안 에이전트로 1차 검토하고, 최종 확인은 직접 한 뒤 출시 자동화 흐름으로 배포",
   ],
   links: {
     landing: "https://chagok.novum-lab.com",
@@ -316,7 +316,7 @@ export const projects: Project[] = [
     title: "프론트 시스템 개선",
     company: "세컨신드롬",
     period: "2024.07 ~ 2025.06",
-    color: "navy",
+    color: "lime",
     featured: true,
     summary:
       "배포 실패와 버전업 불가 상태에 놓여 있던 프론트 배포 구조를 정비하고 Next.js 버전업, Vercel 전환, 빌드 최적화로 배포 시간과 초기 로딩을 줄였습니다.",
@@ -615,17 +615,48 @@ export const projects: Project[] = [
   },
   {
     slug: "cloudgate",
-    title: "Cloudgate 프론트엔드 운영 개선",
+    title: "Cloudgate 운영 개선과 가입 승인 자동화",
     company: "더화이트커뮤니케이션",
     period: "2022.04 ~ 2022.12",
     color: "pink",
     featured: false,
-    summary: "Vue.js, Vuex 기반 B2B SaaS 상담 솔루션 Cloudgate의 사용자/관리자 화면 구조를 개선했습니다.",
+    summary:
+      "Vue.js 기반 B2B SaaS 상담 솔루션 Cloudgate를 개발하고 운영하며, 섞여 있던 화면 구조를 나누고 관리자가 손으로 하던 가입 승인 흐름을 자동화했습니다. 프론트엔드 PL로 팀의 협업 규칙도 함께 세웠습니다.",
+    background: [
+      "Cloudgate는 회사의 다른 서비스와 코드가 섞여 있었고, 사용자 화면과 관리자 화면이 한 레포지토리에 함께 있어 한 곳을 고치면 영향 범위를 가늠하기 어려웠습니다.",
+      "회원가입 뒤에는 관리자가 가입을 직접 확인해 승인하거나 반려했고, 그 뒤에 이어지는 상담 채널 흐름도 사람이 챙겨야 했습니다.",
+    ],
     highlights: [
       "단일 레파지토리에 혼재되어 있던 사용자/관리자 화면을 화면 책임 기준으로 분리",
       "화면별 중복 분기 로직과 불필요한 코드를 정리해 서비스별 변경 영향 범위 축소",
       "중복 API 호출과 Vuex/EventBus 기반 상태 관리 흐름을 점검해 화면 간 의존성 완화",
       "운영 이슈 대응 과정에서 확인된 레거시 코드도 정리해 유지보수성 개선",
+    ],
+    sections: [
+      {
+        title: "회원가입과 상담 채널 자동화",
+        items: [
+          "관리자가 손으로 확인하던 가입 승인과 반려, 그 뒤에 이어지는 상담 채널 흐름을 자동화",
+          "정책으로 확인해야 하는 항목과 자동화할 항목을 하나씩 크로스 체크하며 개발",
+          "백엔드 개발자와의 소통을 앞단에서 맡고, 프론트 작업을 나눠 주니어 개발자에게 분배한 뒤 기능을 합쳐 가며 진행",
+        ],
+      },
+      {
+        title: "코드와 데이터 흐름 정리",
+        items: [
+          "다른 서비스와 통합되어 있던 코드를 분리하고 쓰지 않는 코드를 정리",
+          "불필요한 API 호출 횟수를 줄이고, Vuex와 EventBus는 필요한 곳에만 쓰도록 데이터 흐름을 정리",
+          "ES6 문법을 적용해 코드 가독성을 높임",
+        ],
+      },
+      {
+        title: "팀 협업 규칙",
+        items: [
+          "GitFlow를 시험 단계를 거쳐 팀에 맞는 방식으로 도입하고 안착",
+          "ESLint, Prettier를 도입하고 Vue.js, Vuex, JavaScript 코딩 컨벤션을 작성해 가이드",
+          "GitHub Actions Workflow로 배포 자동화",
+        ],
+      },
     ],
     stack: [
       { category: "Frontend", items: ["Vue.js", "Vuex", "JavaScript(ES6+)"] },
@@ -652,6 +683,23 @@ export const projects: Project[] = [
       "대량의 모니터링 데이터를 빠르게 탐색할 수 있도록 데이터 시각화 방식과 화면 흐름 개선",
       "깊은 메뉴 구조에서도 현재 위치를 쉽게 파악할 수 있도록 Breadcrumb UI를 설계, 개발하고 Kubernetes Monitoring 메뉴에 1차 적용 후 플랫폼 전반의 공통 탐색 패턴으로 확장",
       "운영자의 상세 화면 이동 및 데이터 비교 흐름을 고려해 화면 구조 개선",
+    ],
+    sections: [
+      {
+        title: "메트릭 모니터링 차트 렌더링 개선",
+        items: [
+          "적재된 대량의 데이터를 불러와 차트로 그리는 데 시간이 오래 걸리는 문제",
+          "Chrome DevTools로 렌더링 시간을 측정해 원인을 분석",
+          "대량 데이터에서 탐색을 줄이도록 프론트 로직의 시간 복잡도를 낮추고, API 개발자와 협의해 응답 구조를 일부 바꿔 차트 렌더링 개선",
+        ],
+      },
+      {
+        title: "반복 작업을 줄인 E2E 테스트",
+        items: [
+          "특정 기능을 실행하려면 매번 거쳐야 하던 선행 작업을 Cypress E2E 테스트로 자동화해, 개발하려는 기능에 집중할 수 있게 함",
+          "다른 팀의 피드백을 받아 사내 플랫폼을 더 편하게 쓸 수 있도록 고쳐 나가고, 사용자 매뉴얼을 작성해 배포",
+        ],
+      },
     ],
     stack: [
       { category: "Frontend", items: ["Vue.js", "Nuxt.js", "Vuex", "Vue-i18n", "JavaScript(ES6+)"] },

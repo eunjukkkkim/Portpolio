@@ -72,7 +72,7 @@ export default async function ProjectPage({ params }: Params) {
   const idx = projects.findIndex((p) => p.slug === project.slug);
   const prev = projects[idx - 1];
   const next = projects[idx + 1];
-  const inverse = project.color === "navy";
+  const inverse = false;
   const hasMetrics = !!project.metrics?.length;
   const diagrams = projectDiagrams[project.slug] ?? {};
 

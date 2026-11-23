@@ -10,7 +10,7 @@ export const blockClass: Record<BlockColor, string> = {
   pink: "bg-block-pink text-ink",
   mint: "bg-block-mint text-ink",
   coral: "bg-block-coral text-ink",
-  navy: "bg-block-navy text-white",
+  navy: "bg-block-lime text-ink",
 };
 
 export function Container({ children, className = "" }: { children: ReactNode; className?: string }) {

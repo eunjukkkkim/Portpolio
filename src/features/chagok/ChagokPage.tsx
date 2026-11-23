@@ -8,6 +8,8 @@ import {
   global,
   operations,
   problems,
+  releaseExtras,
+  releaseFlow,
   releases,
   stack,
   stats,
@@ -180,6 +182,22 @@ export function ChagokPage() {
                 </span>
                 <span className={`${s.barValue} ${dotGothic.className}`}>{t.count}</span>
               </li>
+            ))}
+          </ul>
+        </Section>
+
+        <Section title="출시 흐름" lead="1.0 출시 뒤에는 버전마다 같은 절차로 브랜치, 확인, 빌드, 태그를 거칩니다.">
+          <ol className={s.release}>
+            {releaseFlow.map((r) => (
+              <li key={r.step}>
+                <h3 className={s.h3}>{r.step}</h3>
+                <p>{r.text}</p>
+              </li>
+            ))}
+          </ol>
+          <ul className={s.dash}>
+            {releaseExtras.map((t) => (
+              <li key={t}>{t}</li>
             ))}
           </ul>
         </Section>

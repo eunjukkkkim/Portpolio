@@ -17,14 +17,13 @@ export const chagok = {
 
 // LCD 패널에 보여 줄 숫자
 export const stats = [
-  { value: "43", unit: "일", label: "첫 커밋부터 App Store 공개까지" },
+  { value: "1", unit: "개월", label: "기획부터 App Store 배포까지" },
   { value: "5", unit: "번", label: "1.0부터 1.2.0까지 낸 버전" },
   { value: "7", unit: "개국", label: "출시 국가, 한국어와 영어, 일본어" },
   { value: "1,453", unit: "개", label: "자동 테스트 케이스 (JS/TS)" },
 ];
 
 export const releases = [
-  { date: "09.21", title: "첫 커밋", note: "Expo 프로젝트 생성" },
   { date: "10.30", title: "v1.0.0", note: "출시 후보 태그" },
   { date: "11.03", title: "App Store 공개", note: "한국" },
   { date: "11.06", title: "v1.1.0", note: "친구와 함께 채우는 목표" },
@@ -146,4 +145,34 @@ export const stack = [
   { category: "서버", items: ["Supabase 자체 호스팅 (PostgreSQL, Docker)", "Edge Functions", "RLS"] },
   { category: "결제와 관측", items: ["RevenueCat", "AdMob", "Sentry", "PostHog"] },
   { category: "품질과 배포", items: ["Jest", "Vitest", "Testing Library", "Storybook", "EAS", "GitHub Actions"] },
+];
+
+// 출시 흐름. 근거: .github/workflows(start-release, release-tag, storybook), eas.json,
+// docs/RELEASE-VERSIONING.md, .claude/skills/ship, 태그와 PR 기록(v1.1.2, v1.2.0은 Actions가 붙임)
+export const releaseFlow = [
+  {
+    step: "다음 버전 브랜치",
+    text: "GitHub Actions 수동 실행으로 main 끝에서 release/<버전> 브랜치를 땁니다. 버전 형식, 같은 브랜치나 태그가 이미 있는지, 최근 태그보다 큰지 검사합니다.",
+  },
+  {
+    step: "작업과 확인",
+    text: "작업마다 worktree를 나누고, 출시 스킬로 커밋합니다. 직접 써 본 확인이 먼저이고, 그다음 단위 테스트, 컴포넌트 테스트, 타입 검사, 린트, 번들 내보내기를 모두 통과해야 합니다.",
+  },
+  {
+    step: "빌드와 심사",
+    text: "EAS Build로 스토어 빌드를 만듭니다. 버전은 사람이 올리고 빌드 번호는 원격에서 자동으로 올라가며, 커밋되지 않은 변경은 빌드하지 않습니다. 심사 메모와 인앱 상품 메모는 문서로 관리합니다.",
+  },
+  {
+    step: "병합과 태그",
+    text: "release 브랜치 PR을 main에 합치면 Actions가 병합 커밋에 v<버전> 태그를 붙입니다. v1.1.2와 v1.2.0이 이렇게 붙었습니다.",
+  },
+  {
+    step: "급한 수정",
+    text: "심사 반려나 출시한 판의 급한 수정은 main에서 hotfix/<버전>을 따서 고칩니다. 합치면 태그가 다시 낸 빌드의 커밋으로 옮겨집니다.",
+  },
+];
+
+export const releaseExtras = [
+  "랜딩 페이지 저장소는 main에 합치면 서비스별 검사를 돌린 뒤 바뀐 서비스만 서버에 반영",
+  "Storybook은 main에 push할 때마다 빌드가 깨지지 않는지 검사",
 ];
