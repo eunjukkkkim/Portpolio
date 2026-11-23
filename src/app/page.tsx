@@ -14,7 +14,6 @@ import {
   type CoreProject,
 } from "@/data/resume";
 import { IconChip, Panel, SectionHead, StatTile, Tag } from "@/components/ds";
-import { CareerTimeline } from "@/components/ds/CareerTimeline";
 import { ProjectTabs } from "@/components/ds/ProjectTabs";
 import { Icon, type IconName } from "@/components/ds/icons";
 import { ProjectCard } from "@/components/ProjectCard";
@@ -31,8 +30,6 @@ const coreMeta: Record<string, { icon: IconName; metric: string; caption: string
   "hybrid-app": { icon: "bridge", metric: "결제와 인증 흐름 유지", caption: "Web과 App 협업 기준을 명세로" },
   "branch-map": { icon: "map", metric: "약 2시간 → 30분", caption: "지점맵 작업 시간" },
 };
-
-const NOW = 2026 + 10 / 12; // 2026.11
 
 function CoreCard({ p }: { p: CoreProject }) {
   const detail = getProject(p.detailSlug!)!;
@@ -225,8 +222,7 @@ export default function Home() {
 
         <section className="mt-14 scroll-mt-24" id="experience" aria-labelledby="exp">
           <SectionHead title={`경력 ${profile.totalCareer}`} id="exp" />
-          <CareerTimeline companies={companies} now={NOW} />
-          <ol className="mt-6 space-y-3">
+          <ol className="space-y-3">
             {companies.map((c) => (
               <li key={c.name}>
                 <details className="group rounded-lg bg-surface-soft">
