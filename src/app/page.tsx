@@ -14,7 +14,8 @@ import {
   roles,
   skills,
 } from "@/data/resume";
-import { Container, TextLink } from "@/components/ui";
+import { Container, LinkTile, TextLink } from "@/components/ui";
+import { ProjectCard } from "@/components/ProjectCard";
 
 const base = getRole("base")!;
 const core = base.projectKeys.map((k) => getCoreProject(k)!);
@@ -125,44 +126,21 @@ export default function Home() {
         <ol className="space-y-4">
           {core.map((p, i) => {
             const detail = p.detailSlug ? getProject(p.detailSlug) : undefined;
+            if (!detail) return null;
+            const result = p.bullets.find((b) => b.startsWith("결과: "))?.replace(/^결과: /, "");
             return (
-              <li key={p.key} className="grid gap-4 rounded-lg border border-hairline bg-paper p-6 md:grid-cols-[56px_1fr_auto] md:gap-6 md:p-8">
-                <span className="text-[28px] font-[300] leading-none text-accent">{i + 1}</span>
-                <div className="min-w-0">
-                  <h3 className="text-headline">{p.title}</h3>
-                  {detail && <p className="mt-2 max-w-[44em] text-body-sm">{detail.summary}</p>}
-                  <ul className="mt-4 max-w-[48em] space-y-2 text-body">
-                    {p.bullets
-                      .filter((b) => /→|결과/.test(b))
-                      .slice(0, 3)
-                      .map((b) => (
-                        <li key={b} className="relative pl-4 before:absolute before:left-0 before:top-[0.75em] before:h-px before:w-2 before:bg-ink">
-                          {b.replace(/^결과: /, "")}
-                        </li>
-                      ))}
-                  </ul>
-                </div>
-                {p.detailSlug && (
-                  <div className="md:self-end">
-                    <TextLink href={`/projects/${p.detailSlug}/`}>자세히 보기</TextLink>
-                  </div>
-                )}
+              <li key={p.key}>
+                <ProjectCard project={detail} variant="core" index={i + 1} fallback={result} />
               </li>
             );
           })}
         </ol>
 
         <h3 className="mt-14 text-card-title">다른 프로젝트</h3>
-        <ul className="mt-4 border-t border-hairline">
+        <ul className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {otherProjects.map((p) => (
-            <li key={p.slug} className="border-b border-hairline">
-              <Link
-                href={`/projects/${p.slug}/`}
-                className="grid gap-1 py-4 hover:bg-surface-soft sm:grid-cols-[1fr_220px] sm:items-baseline sm:px-2"
-              >
-                <span className="text-[16px] font-[500]">{p.title}</span>
-                <span className="text-body-sm">{p.company}</span>
-              </Link>
+            <li key={p.slug}>
+              <ProjectCard project={p} />
             </li>
           ))}
         </ul>
@@ -179,11 +157,19 @@ export default function Home() {
             </h3>
             <p className="mt-1 text-caption">{personalProject.meta}</p>
             <p className="mt-4 text-body">{personalProject.summary}</p>
-            <p className="mt-5 flex flex-wrap gap-x-5 gap-y-2 text-[15px]">
-              <TextLink href={personalProject.links.detail}>프로젝트 소개</TextLink>
-              <TextLink href={personalProject.links.landing}>랜딩 페이지</TextLink>
-              {personalProject.links.storybook && <TextLink href={personalProject.links.storybook}>Storybook</TextLink>}
-            </p>
+            <ul className="mt-5 grid gap-2 sm:grid-cols-2">
+              {[
+                { href: personalProject.links.detail, label: "프로젝트 소개", note: "설계, 문제 해결, 테스트" },
+                { href: personalProject.links.landing, label: "랜딩 페이지", note: "앱 소개와 다운로드" },
+                ...(personalProject.links.storybook
+                  ? [{ href: personalProject.links.storybook, label: "Storybook", note: "디자인 시스템" }]
+                  : []),
+              ].map((l) => (
+                <li key={l.label}>
+                  <LinkTile href={l.href} label={l.label} note={l.note} />
+                </li>
+              ))}
+            </ul>
           </div>
           <ul className="space-y-3 text-body">
             {personalProject.bullets.map((b) => (
@@ -218,13 +204,16 @@ export default function Home() {
                   ))}
                 </ul>
                 {c.projectSlugs.length > 0 && (
-                  <p className="mt-4 flex flex-wrap gap-x-5 gap-y-1 text-[15px]">
-                    {c.projectSlugs.map((slug) => (
-                      <TextLink key={slug} href={`/projects/${slug}/`}>
-                        {getProject(slug)?.title}
-                      </TextLink>
-                    ))}
-                  </p>
+                  <ul className="mt-5 grid gap-2 sm:grid-cols-2">
+                    {c.projectSlugs.map((slug) => {
+                      const p = getProject(slug);
+                      return p ? (
+                        <li key={slug}>
+                          <ProjectCard project={p} variant="mini" />
+                        </li>
+                      ) : null;
+                    })}
+                  </ul>
                 )}
               </div>
             </li>
