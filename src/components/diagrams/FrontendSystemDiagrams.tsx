@@ -77,7 +77,7 @@ const alternatives = [
   {
     name: "Docker + ECR + ECS",
     verdict: "미채택",
-    reason: "env 분리, 캐시까지 적용해 테스트했지만 빌드, 배포가 30분 이하로 줄지 않고 yarn berry 전환 시 모듈 호환 불안정",
+    reason: "env 분리, 캐시까지 적용해 테스트했지만 빌드, 배포가 30분 아래로 줄지 않았고 yarn berry 전환 시 모듈 호환도 불안정",
   },
   {
     name: "Self-hosted Runner",

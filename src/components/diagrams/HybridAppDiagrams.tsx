@@ -39,7 +39,7 @@ export function PaymentFlowDiagram() {
           nodes={[
             { name: "초기: 데일리 스크럼", desc: "Web/App의 요구사항과 제약 조건 차이를 매일 맞춤" },
             { name: "개발 집중기: 주 2~3회", desc: "미팅 빈도를 줄여 개발 시간 확보, 우선순위 재정의와 대안 제시" },
-            { name: "결과: 협업 기준 명세화", desc: "결제, 인증 플로우 연속성 확보, Web/App 협업 기준 문서화", accent: true },
+            { name: "결과: 협업 기준 명세화", desc: "결제, 인증 플로우를 끊김 없이 유지하고 Web/App 협업 기준 문서화", accent: true },
           ]}
         />
       </Figure>

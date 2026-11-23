@@ -116,7 +116,7 @@ export function ChagokPage() {
               </li>
               <li>
                 <b>전송기</b>
-                <span>모아서 보내고, 실패하면 간격을 늘려 재시도</span>
+                <span>모아서 보내고 실패하면 간격을 늘려 재시도</span>
               </li>
               <li>
                 <b>서버 함수</b>
@@ -146,7 +146,7 @@ export function ChagokPage() {
 
         <Section
           title="AI와 일하는 방식"
-          lead="Claude Code와 함께 만들면서, AI에게 맡길 범위와 제가 판단할 범위를 규칙으로 나누고 AI가 틀린 경험을 다음 작업의 지침으로 되돌렸습니다."
+          lead="Claude Code와 함께 만들면서 AI에게 맡길 범위와 제가 판단할 범위를 규칙으로 나누고 AI가 틀린 일을 다음 작업의 지침으로 남겼습니다."
         >
           <ol className={s.principles}>
             {aiPrinciples.map((p, i) => (
