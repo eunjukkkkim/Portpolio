@@ -340,6 +340,50 @@
   color: var(--ck-lcd-ink);
 }
 
+.principles {
+  margin-top: 24px;
+  display: grid;
+  gap: 16px;
+}
+.principle {
+  background: #fff;
+  border: 2px solid var(--ck-ink);
+  border-radius: 10px;
+  padding: 22px 24px;
+}
+.principleHead {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.principleNo {
+  display: inline-grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  flex: none;
+  border-radius: 8px;
+  background: var(--ck-lcd);
+  border: 2px solid var(--ck-ink);
+  color: var(--ck-lcd-ink);
+  font-size: 20px;
+}
+.principle .problem {
+  margin-top: 10px;
+}
+.caught {
+  margin-top: 14px;
+  padding: 12px 14px;
+  background: var(--ck-ivory);
+  border-left: 4px solid var(--ck-apricot);
+  border-radius: 4px;
+  font-size: 15px;
+}
+.caught b {
+  display: block;
+  margin-bottom: 2px;
+  font-size: 13px;
+}
 .bars {
   margin-top: 24px;
 }

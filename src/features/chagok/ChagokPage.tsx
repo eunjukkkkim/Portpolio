@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import {
-  aiWorkflow,
+  aiPrinciples,
   chagok,
   decisions,
   designSystem,
@@ -13,7 +13,7 @@ import {
   releases,
   stack,
   stats,
-  tests,
+  testGuards,
 } from "./data";
 import { dotGothic } from "./fonts";
 import s from "./chagok.module.css";
@@ -40,8 +40,6 @@ function Section({ title, lead, children }: { title: string; lead?: string; chil
     </section>
   );
 }
-
-const testTotal = tests.reduce((n, t) => n + t.count, 0);
 
 export function ChagokPage() {
   return (
@@ -146,44 +144,43 @@ export function ChagokPage() {
           </div>
         </Section>
 
-        <Section title="AI와 함께 만들고, 사람이 확인하는 방식" lead={aiWorkflow.note}>
-          <ol className={s.steps}>
-            {aiWorkflow.flow.map((f) => (
-              <li key={f}>{f}</li>
-            ))}
-          </ol>
-          <div className={s.split}>
-            <div>
-              <h3 className={s.h3}>작업 규칙 (AGENTS.md)</h3>
-              <ul className={s.dash}>
-                {aiWorkflow.rules.map((r) => (
-                  <li key={r}>{r}</li>
-                ))}
-              </ul>
-            </div>
-            <dl className={s.factList}>
-              {aiWorkflow.facts.map((f) => (
-                <div key={f.label}>
-                  <dt className={dotGothic.className}>{f.value}</dt>
-                  <dd>{f.label}</dd>
+        <Section
+          title="AI와 일하는 방식"
+          lead="Claude Code와 함께 만들면서, AI에게 맡길 범위와 제가 판단할 범위를 규칙으로 나누고 AI가 틀린 경험을 다음 작업의 지침으로 되돌렸습니다."
+        >
+          <ol className={s.principles}>
+            {aiPrinciples.map((p, i) => (
+              <li key={p.title} className={s.principle}>
+                <div className={s.principleHead}>
+                  <span className={`${s.principleNo} ${dotGothic.className}`}>{i + 1}</span>
+                  <h3 className={s.h3}>{p.title}</h3>
                 </div>
-              ))}
-            </dl>
-          </div>
-        </Section>
-
-        <Section title="테스트" lead={`JS/TS 테스트 ${testTotal.toLocaleString("ko-KR")}개와 Swift 워치 로직 테스트 29개를 영역별로 나눴습니다. 버그를 고칠 때는 실패하는 테스트부터 만들었습니다.`}>
-          <ul className={s.bars}>
-            {tests.map((t) => (
-              <li key={t.area}>
-                <span className={s.barLabel}>{t.area}</span>
-                <span className={s.barTrack}>
-                  <span className={s.barFill} style={{ width: `${(t.count / tests[0].count) * 100}%` }} />
-                </span>
-                <span className={`${s.barValue} ${dotGothic.className}`}>{t.count}</span>
+                <p className={s.problem}>{p.why}</p>
+                <ul className={s.dash}>
+                  {p.practice.map((t) => (
+                    <li key={t}>{t}</li>
+                  ))}
+                </ul>
+                {p.caught && (
+                  <p className={s.caught}>
+                    <b>잡아낸 것</b>
+                    {p.caught}
+                  </p>
+                )}
               </li>
             ))}
-          </ul>
+          </ol>
+        </Section>
+
+        <Section title="테스트로 지킨 것" lead="테스트는 개수보다, 틀리면 되돌리기 어려운 곳을 고정하는 데 썼습니다.">
+          <div className={s.cards}>
+            {testGuards.map((t) => (
+              <div key={t.title} className={s.card}>
+                <h3 className={s.h3}>{t.title}</h3>
+                <p>{t.text}</p>
+              </div>
+            ))}
+          </div>
         </Section>
 
         <Section title="출시 흐름" lead="1.0 출시 뒤에는 버전마다 같은 절차로 브랜치, 확인, 빌드, 태그를 거칩니다.">
