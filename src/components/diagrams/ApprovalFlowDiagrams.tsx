@@ -33,13 +33,13 @@ export function ApprovalFlow() {
           <li key={s.name} className="flex flex-col gap-3">
             <div className={`rounded-md p-4 lg:min-h-32 ${i === stages.length - 1 ? "bg-block-lime" : "bg-surface-soft"}`}>
               <p className="text-caption">STEP {i + 1}</p>
-              <p className="mt-1 text-[17px] font-[540]">{s.name}</p>
+              <p className="mt-1 text-[17px] font-[600]">{s.name}</p>
               <p className="mt-1 text-body-sm">{s.desc}</p>
             </div>
             {s.alerts.length > 0 && (
               <ul className="flex flex-wrap gap-1.5">
                 {s.alerts.map((a) => (
-                  <li key={a} className="rounded-pill bg-block-lilac px-2.5 py-1 text-[13px] font-[480]">
+                  <li key={a} className="rounded-pill bg-block-lilac px-2.5 py-1 text-[13px] font-[500]">
                     {a}
                   </li>
                 ))}
@@ -49,7 +49,7 @@ export function ApprovalFlow() {
         ))}
       </ol>
       <p className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-1 text-body-sm">
-        <span className="rounded-pill bg-block-lilac px-2.5 py-1 text-[13px] font-[480]">알림</span>
+        <span className="rounded-pill bg-block-lilac px-2.5 py-1 text-[13px] font-[500]">알림</span>
         결재 권한 위임, 회수 알림은 결재 위임 관리에서 별도로 발생
       </p>
     </Figure>

@@ -80,30 +80,30 @@ export default async function ProjectPage({ params }: Params) {
     <article>
       {/* Header */}
       <Container className="pt-10 pb-14 md:pt-14 md:pb-20">
-        <Link href="/#projects" className="no-print inline-flex min-h-10 items-center gap-2 text-[15px] font-[480] hover:underline">
+        <Link href="/#projects" className="no-print inline-flex min-h-10 items-center gap-2 text-[15px] text-ink-soft hover:text-ink hover:underline">
           <span aria-hidden="true">←</span> 전체 프로젝트
         </Link>
         <Eyebrow className="mt-10">
-          {project.company}, {project.period}
+          {project.company}
         </Eyebrow>
-        <h1 className="mt-5 max-w-[20ch] text-display-lg">{project.title}</h1>
-        <p className="mt-8 max-w-[44rem] text-body-lg">{project.summary}</p>
+        <h1 className="mt-4 max-w-[22em] text-display-xl">{project.title}</h1>
+        <p className="mt-6 max-w-[40em] text-body-lg text-ink-soft">{project.summary}</p>
       </Container>
 
       {/* Key results 또는 역할 요약 */}
       <ColorBlock color={project.color}>
-        <Eyebrow>{hasMetrics ? "Key Results" : "What I Did"}</Eyebrow>
+        <Eyebrow>{hasMetrics ? "결과" : "한 일"}</Eyebrow>
         {hasMetrics ? (
           <dl className="mt-8 grid gap-x-10 sm:grid-cols-2 lg:grid-cols-3">
             {project.metrics!.map((m) => (
               <div key={m.label} className={`border-t py-6 ${inverse ? "border-white/30" : "border-ink"}`}>
-                <dt className="text-body-sm font-[480]">{m.label}</dt>
+                <dt className="text-body-sm font-[500]">{m.label}</dt>
                 <dd className="mt-3 flex flex-wrap items-baseline gap-x-3">
                   {m.before && (
-                    <span className="text-[22px] font-[340] line-through decoration-1 opacity-70">{m.before}</span>
+                    <span className="text-[20px] text-ink-soft line-through decoration-1">{m.before}</span>
                   )}
                   {m.before && <span aria-hidden="true">→</span>}
-                  <span className="text-[clamp(36px,4vw,48px)] font-[340] leading-none tracking-tight">{m.after}</span>
+                  <span className="text-[clamp(30px,3.4vw,40px)] font-[600] leading-none text-accent">{m.after}</span>
                 </dd>
               </div>
             ))}
@@ -249,7 +249,7 @@ export default async function ProjectPage({ params }: Params) {
           {prev ? (
             <Link href={`/projects/${prev.slug}/`} className="group rounded-lg p-4 hover:bg-surface-soft">
               <p className="text-caption">← 이전 프로젝트</p>
-              <p className="mt-2 text-[19px] font-[540]">{prev.title}</p>
+              <p className="mt-2 text-[19px] font-[600]">{prev.title}</p>
             </Link>
           ) : (
             <span />
@@ -257,7 +257,7 @@ export default async function ProjectPage({ params }: Params) {
           {next && (
             <Link href={`/projects/${next.slug}/`} className="group rounded-lg p-4 text-right hover:bg-surface-soft">
               <p className="text-caption">다음 프로젝트 →</p>
-              <p className="mt-2 text-[19px] font-[540]">{next.title}</p>
+              <p className="mt-2 text-[19px] font-[600]">{next.title}</p>
             </Link>
           )}
         </nav>

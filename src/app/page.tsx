@@ -1,309 +1,256 @@
 import Link from "next/link";
 import {
-  aiExperience,
   certifications,
   companies,
-  coreExperiences,
   education,
+  getCoreProject,
   getProject,
-  highlightMetrics,
-  introduction,
+  getRole,
+  introductionRest,
+  measurements,
+  personalProject,
   profile,
   projects,
+  roles,
   skills,
-  strengths,
 } from "@/data/resume";
-import { Chip, ColorBlock, Container, Eyebrow, PillLink, blockClass } from "@/components/ui";
-import { Hero } from "@/components/Hero";
+import { Container, TextLink } from "@/components/ui";
 
-const marqueeItems = [
-  "React.js",
-  "Next.js",
-  "TypeScript",
-  "TanStack Query",
-  "Zustand",
-  "TailwindCSS",
-  "Vue.js",
-  "Nuxt.js",
-  "GitHub Actions",
-  "AWS",
-  "Vercel",
-  "Recharts",
-  "Highcharts",
-  "SVG",
-];
+const base = getRole("base")!;
+const core = base.projectKeys.map((k) => getCoreProject(k)!);
+const coreSlugs = new Set(core.map((p) => p.detailSlug));
+const otherProjects = projects.filter((p) => !coreSlugs.has(p.slug));
 
-const featured = projects.filter((p) => p.featured);
-const others = projects.filter((p) => !p.featured);
-
-function SectionHeader({ eyebrow, title, id }: { eyebrow: string; title: string; id?: string }) {
+function SectionTitle({ id, children, note }: { id?: string; children: React.ReactNode; note?: string }) {
   return (
-    <header className="mb-10 md:mb-14">
-      <Eyebrow>{eyebrow}</Eyebrow>
-      <h2 id={id} className="mt-4 text-display-lg">
-        {title}
+    <header className="mb-8 flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 border-b border-ink pb-3">
+      <h2 id={id} className="text-display-lg">
+        {children}
       </h2>
+      {note && <p className="text-caption">{note}</p>}
     </header>
+  );
+}
+
+// 개선 전 길이를 100%로 두고 개선 후 길이를 비례로 그린다
+function MeasureRow({ m, index }: { m: (typeof measurements)[number]; index: number }) {
+  const ratio = Math.max(6, Math.round((m.after / m.before) * 100));
+  return (
+    <li className="py-5">
+      <div className="mb-3 flex flex-wrap items-baseline justify-between gap-x-4">
+        <p className="text-[15px] font-[600]">{m.label}</p>
+        <Link href={`/projects/${m.slug}/`} className="text-caption hover:text-ink hover:underline">
+          {getProject(m.slug)?.title}
+        </Link>
+      </div>
+      <div className="space-y-2" role="img" aria-label={`${m.label}: ${m.beforeText}에서 ${m.afterText}로`}>
+        <div className="flex items-center gap-3">
+          <span className="h-2.5 flex-1 rounded-xs bg-hairline" />
+          <span className="w-24 text-right text-[15px] text-ink-soft line-through decoration-1">{m.beforeText}</span>
+        </div>
+        <div className="flex items-center gap-3">
+          <span className="relative h-2.5 flex-1">
+            <span
+              className="measure-bar absolute inset-y-0 left-0 rounded-xs bg-accent"
+              style={{ width: `${ratio}%`, animationDelay: `${index * 140}ms` }}
+            />
+          </span>
+          <span className="w-24 text-right text-[19px] font-[700] text-accent">{m.afterText}</span>
+        </div>
+      </div>
+    </li>
   );
 }
 
 export default function Home() {
   return (
     <>
-      <Hero />
+      {/* 첫 화면: 이름, 한 줄 소개, 연락처, 측정 막대 */}
+      <Container className="pt-14 pb-16 md:pt-20">
+        <div className="grid gap-10 lg:grid-cols-[1.1fr_1fr] lg:gap-16">
+          <div>
+            <p className="text-[15px] font-[500] text-ink-soft">
+              {profile.name}, 경력 {profile.totalCareer}
+            </p>
+            <h1 className="mt-4 max-w-[17em] text-display-xl">{profile.headline}</h1>
+            <p className="mt-6 max-w-[38em] text-body-lg text-ink-soft">{profile.lead}</p>
+            <dl className="mt-8 grid max-w-md grid-cols-[88px_1fr] gap-y-2 text-[15px]">
+              <dt className="text-ink-soft">이메일</dt>
+              <dd>
+                <TextLink href={`mailto:${profile.email}`}>{profile.email}</TextLink>
+              </dd>
+              <dt className="text-ink-soft">전화</dt>
+              <dd>
+                <TextLink href={`tel:${profile.phone.replace(/\s/g, "")}`}>{profile.phone}</TextLink>
+              </dd>
+              <dt className="text-ink-soft">이력서 PDF</dt>
+              <dd className="flex flex-wrap gap-x-4 gap-y-1">
+                {roles.map((r) => (
+                  <TextLink key={r.key} href={`/resume/kimeunju-resume-${r.key}.pdf`}>
+                    {r.label}
+                  </TextLink>
+                ))}
+              </dd>
+            </dl>
+          </div>
+          <section aria-labelledby="measure-title" className="self-end rounded-lg border border-hairline bg-paper px-5 py-4 sm:px-7">
+            <h2 id="measure-title" className="pt-2 text-eyebrow">
+              개선 전과 후
+            </h2>
+            <ul className="divide-y divide-hairline-soft">
+              {measurements.map((m, i) => (
+                <MeasureRow key={m.label} m={m} index={i} />
+              ))}
+            </ul>
+          </section>
+        </div>
+      </Container>
 
-      {/* Marquee */}
-      <div className="no-print overflow-hidden bg-ink py-2.5 text-white" aria-hidden="true">
-        <div className="marquee-track flex w-max gap-10 whitespace-nowrap text-[15px] font-[450]">
-          {[...marqueeItems, ...marqueeItems].map((t, i) => (
-            <span key={i}>{t}</span>
+      {/* 소개 */}
+      <Container className="pb-20">
+        <SectionTitle id="about">소개</SectionTitle>
+        <div className="max-w-[44em] space-y-5 text-body-lg">
+          <p>{base.intro}</p>
+          {introductionRest.map((p) => (
+            <p key={p.slice(0, 20)}>{p}</p>
           ))}
         </div>
-      </div>
+      </Container>
 
-      {/* Impact */}
-      <Container className="py-20 md:py-24">
-        <SectionHeader eyebrow="Impact" title="숫자로 확인할 수 있는 개선" />
-        <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {highlightMetrics.map((m) => (
-            <li key={m.label}>
-              <Link
-                href={`/projects/${m.slug}/`}
-                className="group flex h-full flex-col justify-between rounded-lg border border-hairline p-6 transition-colors hover:bg-surface-soft"
-              >
-                <p className="text-[clamp(40px,5vw,56px)] font-[340] leading-none tracking-tight">{m.value}</p>
-                <div className="mt-8">
-                  <p className="text-[17px] font-[540]">{m.label}</p>
-                  <p className="mt-1 text-body-sm">{m.context}</p>
-                  <p className="mt-4 text-caption">
-                    {getProject(m.slug)?.title} <span className="inline-block transition-transform group-hover:translate-x-1">→</span>
-                  </p>
+      {/* 핵심 프로젝트 */}
+      <Container className="pb-20">
+        <SectionTitle id="projects" note="미니창고 다락, 2023 – 2025">
+          핵심 프로젝트
+        </SectionTitle>
+        <ol className="space-y-4">
+          {core.map((p, i) => {
+            const detail = p.detailSlug ? getProject(p.detailSlug) : undefined;
+            return (
+              <li key={p.key} className="grid gap-4 rounded-lg border border-hairline bg-paper p-6 md:grid-cols-[56px_1fr_auto] md:gap-6 md:p-8">
+                <span className="text-[28px] font-[300] leading-none text-accent">{i + 1}</span>
+                <div className="min-w-0">
+                  <h3 className="text-headline">{p.title}</h3>
+                  {detail && <p className="mt-2 max-w-[44em] text-body-sm">{detail.summary}</p>}
+                  <ul className="mt-4 max-w-[48em] space-y-2 text-body">
+                    {p.bullets
+                      .filter((b) => /→|결과/.test(b))
+                      .slice(0, 3)
+                      .map((b) => (
+                        <li key={b} className="relative pl-4 before:absolute before:left-0 before:top-[0.75em] before:h-px before:w-2 before:bg-ink">
+                          {b.replace(/^결과: /, "")}
+                        </li>
+                      ))}
+                  </ul>
                 </div>
+                {p.detailSlug && (
+                  <div className="md:self-end">
+                    <TextLink href={`/projects/${p.detailSlug}/`}>자세히 보기</TextLink>
+                  </div>
+                )}
+              </li>
+            );
+          })}
+        </ol>
+
+        <h3 className="mt-14 text-card-title">다른 프로젝트</h3>
+        <ul className="mt-4 border-t border-hairline">
+          {otherProjects.map((p) => (
+            <li key={p.slug} className="border-b border-hairline">
+              <Link
+                href={`/projects/${p.slug}/`}
+                className="grid gap-1 py-4 hover:bg-surface-soft sm:grid-cols-[1fr_220px] sm:items-baseline sm:px-2"
+              >
+                <span className="text-[16px] font-[500]">{p.title}</span>
+                <span className="text-body-sm">{p.company}</span>
               </Link>
             </li>
           ))}
         </ul>
       </Container>
 
-      {/* About */}
-      <ColorBlock color="lime" id="about">
-        <div className="grid gap-10 lg:grid-cols-[1fr_2fr]">
+      {/* 개인 프로젝트 */}
+      <Container className="pb-20">
+        <SectionTitle id="personal">개인 프로젝트</SectionTitle>
+        <div className="grid gap-8 rounded-lg border border-hairline bg-paper p-6 md:grid-cols-[1fr_1.4fr] md:p-8">
           <div>
-            <Eyebrow>About</Eyebrow>
-            <h2 className="mt-4 text-headline">
-              원인과 영향 범위를 먼저 정리하고,
-              <br />
-              작은 단위로 검증하며 개선합니다.
-            </h2>
-          </div>
-          <div className="space-y-6">
-            <p className="text-subhead">{introduction[0]}</p>
-            {introduction.slice(1).map((p) => (
-              <p key={p.slice(0, 16)} className="text-body-lg">
-                {p}
-              </p>
-            ))}
-          </div>
-        </div>
-      </ColorBlock>
-
-      {/* Strengths */}
-      <Container className="py-20 md:py-24">
-        <SectionHeader eyebrow="Strengths" title="이런 일을 잘합니다" />
-        <ol className="grid gap-4 md:grid-cols-3">
-          {strengths.map((s, i) => (
-            <li key={s.title} className="flex flex-col rounded-lg border border-hairline p-6 md:p-8">
-              <span className="text-caption">0{i + 1}</span>
-              <h3 className="mt-4 text-headline">{s.title}</h3>
-              <p className="mt-3 text-body">{s.text}</p>
-              <div className="mt-auto flex flex-wrap gap-2 pt-6">
-                {s.slugs.map((slug) => (
-                  <Link
-                    key={slug}
-                    href={`/projects/${slug}/`}
-                    className="inline-flex min-h-9 items-center gap-1.5 rounded-pill bg-surface-soft px-3.5 text-[14px] font-[480] hover:bg-hairline"
-                  >
-                    {getProject(slug)!.title} <span aria-hidden="true">→</span>
-                  </Link>
-                ))}
-              </div>
-            </li>
-          ))}
-        </ol>
-      </Container>
-
-      {/* Core experience */}
-      <Container className="pb-20 md:pb-24">
-        <SectionHeader eyebrow="Core Experience" title="핵심 경험" />
-        <ol className="border-t border-ink">
-          {coreExperiences.map((c, i) => (
-            <li key={c.title} className="grid gap-3 border-b border-hairline py-7 md:grid-cols-[80px_1fr_1.4fr] md:gap-8">
-              <span className="text-caption">0{i + 1}</span>
-              <h3 className="text-card-title">{c.title}</h3>
-              <ul className="space-y-1.5 text-body">
-                {c.items.map((it) => (
-                  <li key={it}>{it}</li>
-                ))}
-              </ul>
-            </li>
-          ))}
-        </ol>
-      </Container>
-
-      {/* Projects */}
-      <Container className="pb-20 md:pb-24">
-        <section aria-labelledby="projects">
-          <SectionHeader eyebrow="Selected Projects" title="대표 프로젝트" id="projects" />
-          <ul className="grid gap-6 md:grid-cols-2">
-            {featured.map((p, i) => (
-              <li key={p.slug}>
-                <Link
-                  href={`/projects/${p.slug}/`}
-                  className="group flex h-full flex-col overflow-hidden rounded-lg border border-hairline transition-shadow hover:shadow-[0_4px_16px_rgba(0,0,0,0.06)]"
-                >
-                  <div className={`relative flex min-h-52 flex-col justify-between p-6 md:p-8 ${blockClass[p.color]}`}>
-                    <p className="text-caption">
-                      {p.company}, {p.period}
-                    </p>
-                    <p
-                      className={`mt-8 self-start rounded-sm px-3 py-2 text-[clamp(28px,3.4vw,40px)] font-[340] leading-tight tracking-tight ${
-                        i % 2 ? "rotate-[1deg]" : "-rotate-[1deg]"
-                      } ${p.color === "navy" ? "bg-white/10" : "bg-white/55"}`}
-                    >
-                      {p.metrics?.[0]
-                        ? `${p.metrics[0].before ? `${p.metrics[0].before} → ` : ""}${p.metrics[0].after}`
-                        : p.stack[0].items.slice(0, 2).join(", ")}
-                    </p>
-                  </div>
-                  <div className="flex flex-1 flex-col p-6 md:p-8">
-                    <h3 className="text-headline">{p.title}</h3>
-                    <p className="mt-3 text-body">{p.summary}</p>
-                    <div className="mt-6 flex flex-wrap gap-2">
-                      {p.stack.flatMap((s) => s.items).slice(0, 5).map((t) => (
-                        <Chip key={t}>{t}</Chip>
-                      ))}
-                    </div>
-                    <p className="mt-auto pt-8 text-[16px] font-[480]">
-                      자세히 보기 <span className="inline-block transition-transform group-hover:translate-x-1">→</span>
-                    </p>
-                  </div>
-                </Link>
-              </li>
-            ))}
-          </ul>
-
-          <h3 className="mt-16 mb-4 text-caption">More Projects</h3>
-          <ul className="border-t border-ink">
-            {others.map((p) => (
-              <li key={p.slug} className="border-b border-hairline">
-                <Link
-                  href={`/projects/${p.slug}/`}
-                  className="group grid gap-1 py-5 transition-colors hover:bg-surface-soft md:grid-cols-[1.4fr_1fr_160px_24px] md:items-center md:gap-6 md:px-2"
-                >
-                  <span className="text-[19px] font-[540]">{p.title}</span>
-                  <span className="text-body-sm">{p.company}</span>
-                  <span className="text-caption">{p.period}</span>
-                  <span className="hidden transition-transform group-hover:translate-x-1 md:block">→</span>
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </section>
-      </Container>
-
-      {/* AI */}
-      <ColorBlock color="navy">
-        <div className="grid gap-10 lg:grid-cols-[1fr_1.4fr]">
-          <div>
-            <Eyebrow>AI-Assisted Workflow</Eyebrow>
-            <h2 className="mt-4 text-display-lg">AI 에이전트 기반 개발</h2>
-            <p className="mt-6 max-w-md text-body-lg">
-              AI는 생산성을 높이는 도구인 만큼, 서비스 안정성을 해치지 않는 기준 안에서 활용합니다.
+            <h3 className="text-headline">
+              {personalProject.title}
+              <span className="ml-2 text-[16px] font-[400] text-ink-soft">{personalProject.subtitle}</span>
+            </h3>
+            <p className="mt-1 text-caption">{personalProject.meta}</p>
+            <p className="mt-4 text-body">{personalProject.summary}</p>
+            <p className="mt-5 flex flex-wrap gap-x-5 gap-y-2 text-[15px]">
+              <TextLink href={personalProject.links.detail}>프로젝트 소개</TextLink>
+              <TextLink href={personalProject.links.landing}>랜딩 페이지</TextLink>
+              {personalProject.links.storybook && <TextLink href={personalProject.links.storybook}>Storybook</TextLink>}
             </p>
           </div>
-          <ol className="space-y-0 border-t border-white/30">
-            {aiExperience.map((a, i) => (
-              <li key={a} className="grid grid-cols-[48px_1fr] border-b border-white/15 py-5 text-body-lg">
-                <span className="text-caption pt-1.5">0{i + 1}</span>
-                <span>{a}</span>
+          <ul className="space-y-3 text-body">
+            {personalProject.bullets.map((b) => (
+              <li key={b} className="relative pl-4 before:absolute before:left-0 before:top-[0.75em] before:h-px before:w-2 before:bg-ink">
+                {b}
               </li>
             ))}
-          </ol>
+          </ul>
         </div>
-      </ColorBlock>
-
-      {/* Experience */}
-      <Container className="py-20 md:py-24">
-        <section aria-labelledby="experience">
-          <SectionHeader eyebrow={`Experience, ${profile.totalCareer}`} title="경력" id="experience" />
-          <ol className="border-t border-ink">
-            {companies.map((c) => (
-              <li key={c.name} className="grid gap-4 border-b border-hairline py-10 md:grid-cols-[220px_1fr] md:gap-10">
-                <div>
-                  <p className="text-caption">{c.period}</p>
-                  <p className="mt-2 text-body-sm">
-                    {c.duration}, {c.type}
-                  </p>
-                </div>
-                <div>
-                  <h3 className="text-card-title">{c.name}</h3>
-                  <ul className="mt-4 space-y-1.5 text-body">
-                    {c.duties.map((d) => (
-                      <li key={d} className="relative pl-4 before:absolute before:left-0 before:top-[0.8em] before:size-1 before:rounded-full before:bg-ink">
-                        {d}
-                      </li>
-                    ))}
-                  </ul>
-                  {c.projectSlugs.length > 0 && (
-                    <div className="mt-6 flex flex-wrap gap-2">
-                      {c.projectSlugs.map((slug) => {
-                        const p = getProject(slug)!;
-                        return (
-                          <Link
-                            key={slug}
-                            href={`/projects/${slug}/`}
-                            className="inline-flex min-h-10 items-center gap-1.5 rounded-pill bg-surface-soft px-4 text-[15px] font-[480] hover:bg-hairline"
-                          >
-                            {p.title} <span aria-hidden="true">→</span>
-                          </Link>
-                        );
-                      })}
-                    </div>
-                  )}
-                </div>
-              </li>
-            ))}
-          </ol>
-        </section>
       </Container>
 
-      {/* Skills / Education / Certifications */}
-      <Container className="pb-20 md:pb-24">
-        <section aria-labelledby="skills">
-          <SectionHeader eyebrow="Skills" title="기술 스택" id="skills" />
-          <dl className="grid gap-x-10 border-t border-ink sm:grid-cols-2 lg:grid-cols-3">
-            {skills.map((s) => (
-              <div key={s.category} className="border-b border-hairline py-6">
-                <dt className="text-caption">{s.category}</dt>
-                <dd className="mt-3 flex flex-wrap gap-2">
-                  {s.items.map((t) => (
-                    <Chip key={t}>{t}</Chip>
-                  ))}
-                </dd>
+      {/* 경력 */}
+      <Container className="pb-20">
+        <SectionTitle id="experience" note={`총 ${profile.totalCareer}`}>
+          경력
+        </SectionTitle>
+        <ol>
+          {companies.map((c) => (
+            <li key={c.name} className="grid gap-3 border-b border-hairline py-8 md:grid-cols-[220px_1fr] md:gap-10">
+              <div>
+                <p className="text-[17px] font-[600]">{c.name}</p>
+                <p className="mt-1 text-body-sm">{c.role}</p>
+                <p className="mt-1 text-caption">{c.period}</p>
               </div>
-            ))}
-          </dl>
-        </section>
+              <div className="min-w-0">
+                {c.summary && <p className="mb-3 text-body">{c.summary}</p>}
+                <ul className="max-w-[50em] space-y-2 text-body">
+                  {c.duties.map((d) => (
+                    <li key={d} className="relative pl-4 before:absolute before:left-0 before:top-[0.75em] before:h-px before:w-2 before:bg-ink-soft">
+                      {d}
+                    </li>
+                  ))}
+                </ul>
+                {c.projectSlugs.length > 0 && (
+                  <p className="mt-4 flex flex-wrap gap-x-5 gap-y-1 text-[15px]">
+                    {c.projectSlugs.map((slug) => (
+                      <TextLink key={slug} href={`/projects/${slug}/`}>
+                        {getProject(slug)?.title}
+                      </TextLink>
+                    ))}
+                  </p>
+                )}
+              </div>
+            </li>
+          ))}
+        </ol>
+      </Container>
 
-        <div className="mt-20 grid gap-16 md:grid-cols-2">
+      {/* 기술 스택, 학력과 자격 */}
+      <Container className="pb-24">
+        <SectionTitle id="skills">기술 스택</SectionTitle>
+        <dl className="grid gap-x-10 sm:grid-cols-2">
+          {skills.map((s) => (
+            <div key={s.category} className="grid grid-cols-[120px_1fr] gap-4 border-b border-hairline-soft py-3">
+              <dt className="text-body-sm">{s.category}</dt>
+              <dd className="text-[15px]">{s.items.join(", ")}</dd>
+            </div>
+          ))}
+        </dl>
+        <div className="mt-14 grid gap-10 sm:grid-cols-2">
           <section>
-            <Eyebrow>Education</Eyebrow>
-            <ul className="mt-6 border-t border-ink">
+            <h3 className="text-card-title">학력</h3>
+            <ul className="mt-3 text-[15px]">
               {education.map((e) => (
-                <li key={e.name} className="flex flex-wrap items-baseline justify-between gap-2 border-b border-hairline py-5">
+                <li key={e.name} className="flex justify-between gap-4 border-b border-hairline-soft py-3">
                   <span>
-                    <span className="text-[18px] font-[540]">{e.name}</span>
-                    <span className="ml-3 text-body-sm">{e.detail}</span>
+                    {e.name} {e.detail}
                   </span>
                   <span className="text-caption">{e.period}</span>
                 </li>
@@ -311,14 +258,11 @@ export default function Home() {
             </ul>
           </section>
           <section>
-            <Eyebrow>Certifications</Eyebrow>
-            <ul className="mt-6 border-t border-ink">
+            <h3 className="text-card-title">자격</h3>
+            <ul className="mt-3 text-[15px]">
               {certifications.map((c) => (
-                <li key={c.name} className="flex flex-wrap items-baseline justify-between gap-2 border-b border-hairline py-5">
-                  <span>
-                    <span className="text-[18px] font-[540]">{c.name}</span>
-                    <span className="ml-3 text-body-sm">{c.issuer}</span>
-                  </span>
+                <li key={c.name} className="flex justify-between gap-4 border-b border-hairline-soft py-3">
+                  <span>{c.name}</span>
                   <span className="text-caption">{c.date}</span>
                 </li>
               ))}
@@ -326,21 +270,6 @@ export default function Home() {
           </section>
         </div>
       </Container>
-
-      {/* Contact */}
-      <ColorBlock color="lilac" id="contact">
-        <Eyebrow>Contact</Eyebrow>
-        <h2 className="mt-4 max-w-[16ch] text-display-lg">더 궁금한 점이 있다면 편하게 연락 주세요.</h2>
-        <div className="mt-10 flex flex-col gap-3 sm:flex-row">
-          <PillLink href={`mailto:${profile.email}`}>{profile.email}</PillLink>
-          <PillLink href={`tel:${profile.phone.replace(/\s/g, "")}`} variant="inverse">
-            {profile.phone}
-          </PillLink>
-          <PillLink href={profile.pdf.href} download={profile.pdf.fileName} variant="inverse">
-            포트폴리오 PDF 다운로드
-          </PillLink>
-        </div>
-      </ColorBlock>
     </>
   );
 }

@@ -34,8 +34,8 @@ export function AuditCategories() {
         {categories.map((c) => (
           <li key={c.name} className="flex flex-col rounded-md bg-surface-soft p-5">
             <div className="flex items-baseline justify-between gap-2">
-              <p className="text-[17px] font-[540]">{c.name}</p>
-              <p className="text-[28px] leading-none font-[340] tracking-tight">
+              <p className="text-[17px] font-[600]">{c.name}</p>
+              <p className="text-[28px] leading-none font-[400] tracking-tight">
                 {c.count}
                 <span className="ml-0.5 text-[14px]">건</span>
               </p>

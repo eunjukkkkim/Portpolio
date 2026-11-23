@@ -11,7 +11,7 @@ export function FlowRow({ nodes, edges }: { nodes: Node[]; edges: string[] }) {
         <li key={n.name} className="flex flex-col items-stretch lg:flex-1 lg:flex-row lg:items-start">
           <div className="flex flex-col gap-2 lg:flex-1">
             <div className={`rounded-md p-4 lg:min-h-28 ${n.accent ? "bg-block-lime" : "bg-surface-soft"}`}>
-              <p className="text-[17px] font-[540]">{n.name}</p>
+              <p className="text-[17px] font-[600]">{n.name}</p>
               <p className="mt-1 text-body-sm">{n.desc}</p>
             </div>
             {n.pain && <PainNote tilt={i % 2 ? 1.2 : -1.2}>{n.pain}</PainNote>}
@@ -105,14 +105,14 @@ export function AlternativesDecision() {
               <div className="flex items-center justify-between gap-2">
                 <p className="text-caption">Option 0{i + 1}</p>
                 <span
-                  className={`rounded-pill px-2.5 py-0.5 text-[13px] font-[540] ${
+                  className={`rounded-pill px-2.5 py-0.5 text-[13px] font-[600] ${
                     chosen ? "bg-ink text-white" : "ring-1 ring-inset ring-ink/50"
                   }`}
                 >
                   {a.verdict}
                 </span>
               </div>
-              <p className="mt-3 text-[18px] font-[540]">{a.name}</p>
+              <p className="mt-3 text-[18px] font-[600]">{a.name}</p>
               <p className="mt-2 text-body-sm">{a.reason}</p>
             </li>
           );
@@ -140,33 +140,33 @@ export function TradeoffTable() {
   return (
     <Figure caption="Docker(ECR, ECS) vs Vercel: 세 가지 축의 트레이드오프">
       <div className="overflow-hidden rounded-md border border-hairline">
-        <div className="hidden grid-cols-[160px_1fr_1fr] border-b border-hairline bg-surface-soft text-[15px] font-[540] md:grid">
+        <div className="hidden grid-cols-[160px_1fr_1fr] border-b border-hairline bg-surface-soft text-[15px] font-[600] md:grid">
           <span className="p-4">기준</span>
           <span className="p-4">Docker + ECR + ECS</span>
           <span className="bg-block-lime p-4">Vercel (채택)</span>
         </div>
         {tradeoffs.map((t) => (
           <div key={t.axis} className="grid border-b border-hairline md:grid-cols-[160px_1fr_1fr]">
-            <span className="px-4 pt-4 text-[15px] font-[540] md:p-4">{t.axis}</span>
+            <span className="px-4 pt-4 text-[15px] font-[600] md:p-4">{t.axis}</span>
             <span className="px-4 pt-2 text-body-sm md:p-4">
-              <span className="font-[540] md:hidden">Docker, </span>
+              <span className="font-[600] md:hidden">Docker, </span>
               {t.docker}
             </span>
             <span className="px-4 pt-1 pb-4 text-body-sm md:bg-block-lime/30 md:p-4">
-              <span className="font-[540] md:hidden">Vercel, </span>
+              <span className="font-[600] md:hidden">Vercel, </span>
               {t.vercel}
             </span>
           </div>
         ))}
         <div className="grid gap-3 p-4 md:grid-cols-2 md:gap-6 md:p-5">
           <p className="text-body-sm">
-            <span className="mr-2 inline-flex rounded-sm px-2 py-0.5 text-[13px] font-[540] ring-1 ring-inset ring-ink/50">
+            <span className="mr-2 inline-flex rounded-sm px-2 py-0.5 text-[13px] font-[600] ring-1 ring-inset ring-ink/50">
               후순위로 둔 것
             </span>
             인프라 직접 제어, 규모가 커졌을 때의 잠재적인 비용 절감
           </p>
           <p className="text-body-sm">
-            <span className="mr-2 inline-flex rounded-sm bg-ink px-2 py-0.5 text-[13px] font-[540] text-white">
+            <span className="mr-2 inline-flex rounded-sm bg-ink px-2 py-0.5 text-[13px] font-[600] text-white">
               우선한 것
             </span>
             당시 팀 규모와 운영 리소스에 맞는 개발 생산성, 낮은 운영 부담
@@ -200,7 +200,7 @@ export function DeployTimeChart() {
                   className={`h-4 rounded-r-[4px] ${d.final ? "bg-ink" : "bg-ink/25"}`}
                   style={{ width: `${(d.value / DEPLOY_MAX) * 100}%`, minWidth: 8 }}
                 />
-                <span className={`shrink-0 text-[14px] ${d.final ? "font-[700]" : "font-[480]"}`}>{d.text}</span>
+                <span className={`shrink-0 text-[14px] ${d.final ? "font-[700]" : "font-[500]"}`}>{d.text}</span>
               </div>
             </li>
           ))}
@@ -253,12 +253,12 @@ export function BundleChart() {
                     className="h-3.5 rounded-r-[4px] border border-ink"
                     style={{ width: `${(b.before / BUNDLE_MAX) * 85}%` }}
                   />
-                  <span className="text-[14px] font-[480]">{b.before}</span>
+                  <span className="text-[14px] font-[500]">{b.before}</span>
                 </div>
                 <div className="flex items-center gap-3" title={`${b.label} After: ${b.after}kB`}>
                   <div className="h-3.5 rounded-r-[4px] bg-ink" style={{ width: `${(b.after / BUNDLE_MAX) * 85}%` }} />
                   <span className="text-[14px] font-[700]">
-                    {b.after} <span className="font-[480]">(−{Math.round((1 - b.after / b.before) * 100)}%)</span>
+                    {b.after} <span className="font-[500]">(−{Math.round((1 - b.after / b.before) * 100)}%)</span>
                   </span>
                 </div>
               </div>

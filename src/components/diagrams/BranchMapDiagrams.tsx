@@ -18,12 +18,12 @@ export function JourneyDiagram() {
           <li key={s.title} className="relative flex flex-col">
             <div className="rounded-md bg-surface-soft p-4">
               <p className="text-caption">Step 0{i + 1}</p>
-              <p className="mt-2 text-[17px] font-[540]">{s.title}</p>
+              <p className="mt-2 text-[17px] font-[600]">{s.title}</p>
               <p className="mt-1 text-body-sm">{s.desc}</p>
             </div>
             {s.pain && (
               <p
-                className={`mt-2 self-start rounded-sm bg-block-coral px-2.5 py-1.5 text-[14px] font-[480] ${
+                className={`mt-2 self-start rounded-sm bg-block-coral px-2.5 py-1.5 text-[14px] font-[500] ${
                   i % 2 ? "rotate-[1.2deg]" : "-rotate-[1.2deg]"
                 }`}
               >
@@ -82,7 +82,7 @@ export function MapBeforeAfter() {
     <div className="grid gap-6 md:grid-cols-2">
       <Figure caption="이미지 지점맵: 번호와 위치가 분리됨">
         <div className="rounded-md border border-hairline p-4">
-          <p className="mb-3 inline-flex rounded-sm bg-surface-soft px-2.5 py-1 text-[14px] font-[480]">
+          <p className="mb-3 inline-flex rounded-sm bg-surface-soft px-2.5 py-1 text-[14px] font-[500]">
             내 유닛 번호: <span className="ml-1 font-[700]">S07</span>
           </p>
           <svg viewBox="0 0 300 230" className="w-full" role="img" aria-label="유닛이 표시되지 않은 흐릿한 이미지 지점맵">
@@ -99,7 +99,7 @@ export function MapBeforeAfter() {
 
       <Figure caption="데이터화된 SVG 지점맵: 유닛 데이터를 매핑해 내 유닛 위치를 직접 표현">
         <div className="rounded-md border border-ink p-4">
-          <p className="mb-3 inline-flex rounded-sm bg-block-lime px-2.5 py-1 text-[14px] font-[480]">
+          <p className="mb-3 inline-flex rounded-sm bg-block-lime px-2.5 py-1 text-[14px] font-[500]">
             유닛 데이터 매핑, 위치 하이라이트
           </p>
           <svg viewBox="0 0 300 230" className="w-full" role="img" aria-label="내 유닛 위치가 하이라이트된 SVG 지점맵">
@@ -148,7 +148,7 @@ export function ResourceFlowDiagram() {
             </div>
           ))}
         </div>
-        <p className="mt-3 inline-flex rounded-sm bg-block-coral px-2.5 py-1.5 text-[14px] font-[480]">
+        <p className="mt-3 inline-flex rounded-sm bg-block-coral px-2.5 py-1.5 text-[14px] font-[500]">
           지점별로 찾아 들어가야 하고 리소스 구조가 달라 중복, 반복 확인 발생
         </p>
       </Figure>
@@ -158,7 +158,7 @@ export function ResourceFlowDiagram() {
           {flow.map((n, i) => (
             <li key={n.name} className="flex flex-col items-stretch lg:flex-1 lg:flex-row lg:items-center">
               <div className={`rounded-md p-4 lg:min-h-32 lg:flex-1 ${n.tone}`}>
-                <p className="text-[17px] font-[540]">{n.name}</p>
+                <p className="text-[17px] font-[600]">{n.name}</p>
                 <p className="mt-1 text-body-sm">{n.desc}</p>
               </div>
               {i < flow.length - 1 && (

@@ -1,28 +1,25 @@
 import type { Metadata } from "next";
-import { JetBrains_Mono, Raleway } from "next/font/google";
+import { IBM_Plex_Sans_KR } from "next/font/google";
 import { Nav } from "@/components/Nav";
 import { Footer } from "@/components/Footer";
 import { profile } from "@/data/resume";
 import "./globals.css";
 
-const mono = JetBrains_Mono({ subsets: ["latin"], variable: "--font-jetbrains", display: "swap" });
-// 영문 전용(latin subset). 600/700만 로드해 가는 웨이트 요청도 SemiBold로 매칭되게 한다.
-const raleway = Raleway({
+const plex = IBM_Plex_Sans_KR({
   subsets: ["latin"],
-  weight: ["600", "700"],
-  variable: "--font-raleway",
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-plex",
   display: "swap",
-  adjustFontFallback: false,
 });
 
 export const metadata: Metadata = {
   title: {
-    default: `${profile.name} | ${profile.role} Portfolio`,
+    default: `${profile.name} | 포트폴리오`,
     template: `%s | ${profile.name}`,
   },
   description: profile.lead,
   openGraph: {
-    title: `${profile.name} | ${profile.role} Portfolio`,
+    title: `${profile.name} | 포트폴리오`,
     description: profile.lead,
     type: "website",
     locale: "ko_KR",
@@ -31,7 +28,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="ko" className={`${mono.variable} ${raleway.variable}`} data-scroll-behavior="smooth">
+    <html lang="ko" className={plex.variable} data-scroll-behavior="smooth">
       <body>
         <Nav />
         <main>{children}</main>

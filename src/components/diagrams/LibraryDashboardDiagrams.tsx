@@ -18,7 +18,7 @@ export function ScreenMap() {
         {screens.map((s, i) => (
           <li key={s.name} className={`rounded-md p-4 ${i === 3 ? "bg-block-lime" : "bg-surface-soft"}`}>
             <p className="text-caption">0{i + 1}</p>
-            <p className="mt-2 text-[18px] font-[540]">{s.name}</p>
+            <p className="mt-2 text-[18px] font-[600]">{s.name}</p>
             <p className="mt-1 text-body-sm">{s.desc}</p>
           </li>
         ))}
@@ -45,7 +45,7 @@ export function FsdLayers() {
             className="grid items-center gap-2 rounded-md bg-surface-soft p-3.5 sm:grid-cols-[140px_1fr]"
             style={{ marginLeft: `${i * 2}%`, marginRight: `${i * 2}%` }}
           >
-            <code className="text-[16px] font-[540]">{l.name}</code>
+            <code className="text-[16px] font-[600]">{l.name}</code>
             <span className="text-body-sm">{l.desc}</span>
           </li>
         ))}

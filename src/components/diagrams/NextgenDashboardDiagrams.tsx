@@ -28,8 +28,8 @@ export function WidgetPhases() {
         {phases.map((p) => (
           <div key={p.label} className="rounded-md bg-surface-soft p-5">
             <div className="flex items-baseline justify-between gap-2">
-              <p className="text-[17px] font-[540]">{p.label} 개발</p>
-              <p className="text-[28px] leading-none font-[340] tracking-tight">
+              <p className="text-[17px] font-[600]">{p.label} 개발</p>
+              <p className="text-[28px] leading-none font-[400] tracking-tight">
                 {p.count}
                 <span className="ml-0.5 text-[14px]">종</span>
               </p>
@@ -40,7 +40,7 @@ export function WidgetPhases() {
                   <p className="text-caption">{g.name}</p>
                   <ul className="mt-2 flex flex-wrap gap-1.5">
                     {g.items.map((it) => (
-                      <li key={it} className="rounded-pill bg-white px-2.5 py-1 text-[13px] font-[480] ring-1 ring-hairline">
+                      <li key={it} className="rounded-pill bg-white px-2.5 py-1 text-[13px] font-[500] ring-1 ring-hairline">
                         {it}
                       </li>
                     ))}

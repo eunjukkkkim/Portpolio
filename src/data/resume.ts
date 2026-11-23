@@ -1,5 +1,6 @@
-// 이력서 원본(PDF 3종)을 구조화한 단일 데이터 소스.
-// 사이트의 모든 문구는 이 파일에서 수정한다.
+// 이력서와 포트폴리오 사이트의 단일 데이터 소스.
+// 문구의 기준은 Claude Docs "김은주 이력서 2026"의 기본 이력서 탭이다.
+// 사이트와 PDF(/print/[role]) 모두 이 파일에서 읽는다.
 
 export type BlockColor = "lime" | "lilac" | "cream" | "pink" | "mint" | "coral" | "navy";
 
@@ -52,12 +53,30 @@ export interface Project {
 
 export interface Company {
   name: string;
+  role: string;
   period: string;
-  duration: string;
-  type: string;
+  summary?: string;
   duties: string[];
-  stack?: StackGroup[];
   projectSlugs: string[];
+}
+
+// 이력서의 핵심 프로젝트 한 건. detailSlug가 있으면 사이트 상세 페이지로 연결한다.
+export interface CoreProject {
+  key: string;
+  title: string;
+  company: string;
+  detailSlug?: string;
+  bullets: string[];
+}
+
+export type RoleKey = "base" | "frontend" | "product" | "fde";
+
+export interface RoleVariant {
+  key: RoleKey;
+  label: string;
+  // 소개의 첫 문단만 직군별로 바뀐다
+  intro: string;
+  projectKeys: string[];
 }
 
 export const profile = {
@@ -67,88 +86,154 @@ export const profile = {
   totalCareer: "10년 11개월",
   email: "kimeunju14@naver.com",
   phone: "+82 10 4107 4416",
-  // npm run pdf로 생성되는 문서형 포트폴리오
-  pdf: { href: "/kimeunju-portfolio.pdf", fileName: "김은주_프론트엔드_포트폴리오.pdf" },
-  headline: "화면을 만드는 일과 그 화면이 만들어지는 구조를 함께 다루는 프론트엔드 개발자입니다.",
-  subline: "빌드와 배포, 컨벤션과 업무 프로세스처럼 팀 전체의 생산성에 닿는 기반까지 개선해 왔습니다.",
+  // 배포 주소가 정해지면 채운다. 비어 있으면 PDF 상단에 표시하지 않는다.
+  siteUrl: "",
+  headline: "화면과 그 화면이 만들어지는 구조를 함께 보는 11년 차 개발자",
   lead:
-    "Next.js 기반 B2B/B2C 서비스, 백오피스, Hybrid App WebView, 관리자 대시보드를 개발, 운영하며 빌드/배포 구조, 개발 컨벤션, 업무 프로세스처럼 팀 전체의 생산성에 영향을 주는 기반도 개선해 왔습니다.",
+    "Next.js 기반의 B2B와 B2C 서비스, 백오피스, 하이브리드 앱 WebView를 개발하며 빌드와 배포 구조, 개발 컨벤션, 업무 프로세스 같은 기반 작업을 꾸준히 맡아 왔습니다.",
 };
 
-// 세 버전의 자기소개를 통합한 본문
-export const introduction: string[] = [
-  "ExtJS와 jQuery로 보안 솔루션을 개발하며 커리어를 시작해 Vue.js로 교육, 인프라, B2B SaaS 서비스를 거쳐, 최근에는 React와 Next.js로 O2O 서비스와 WebView 기반 하이브리드 앱을 개발했습니다. 그 과정에서 빌드/배포 구조 개선, 개발 컨벤션 수립, 업무 프로세스 표준화처럼 팀 전체의 생산성과 유지보수성에 영향을 주는 기반 작업을 꾸준히 이어 왔습니다.",
-  "여러 도메인에서 주로 맡은 역할은 실무 중심의 리딩과 문제 해결이었습니다. 서비스의 목표와 우선순위를 기준으로 요구사항과 기술적 제약을 먼저 정리하고 기획, 디자인, 개발 사이의 간극을 줄여 같은 방향을 보도록 조율해 왔습니다. 일정 압박이나 요구사항 변경이 있을 때에도 우선순위를 재조정하고 대안을 제시해 팀과 함께 안정적으로 결과를 만듭니다.",
-  "문제를 해결할 때에는 먼저 원인과 영향 범위를 정리하고 개선 가능한 단위로 나누어 접근합니다. 단기적으로 해결 가능한 과제와 시간을 두고 구조적으로 개선해야 할 과제를 구분하여 운영 안정성을 해치지 않는 범위에서 점진적으로 개선하는 방식을 지향합니다.",
-  "프론트엔드는 서비스의 의사결정을 사용자에게 가장 가깝게 전달하는 자리라고 생각합니다. 그래서 기술 자체보다 기능, 정책, 사용자 경험을 함께 보고 새로움보다 그 선택이 제품과 팀에 남기는 결과를 기준으로 기술을 고릅니다. 성능과 유지보수, 사용성과 안정성 사이의 균형을 고민하며 운영 중인 서비스의 기술 부채를 점진적으로 개선해 온 것도 같은 맥락입니다.",
-  "최근에는 개발 방식을 AI 에이전트 기반으로 확장하고 있습니다. 역할을 나눈 에이전트 팀과 검증 흐름을 만들고 에이전트가 참조할 코딩 컨벤션과 가이드 문서를 미리 정리해 결과물의 일관성을 높이고 있습니다. AI는 생산성을 높이는 도구인 만큼, 서비스 안정성을 해치지 않는 기준 안에서 활용되어야 한다고 생각합니다.",
-  "앞으로는 기술뿐 아니라 서비스의 본질과 개발 방향을 고민하고 팀이 같은 기준으로 일할 수 있는 가이드와 검증 흐름을 만드는 시니어 개발자가 되고자 합니다.",
+// 소개의 공통 문단(2~4). 첫 문단은 RoleVariant.intro를 쓴다.
+export const introductionRest: string[] = [
+  "문제를 풀 때는 원인과 영향 범위부터 정리하고, 바로 고칠 과제와 시간을 두고 구조를 바꿀 과제를 나눕니다. 미니창고 다락에서는 기능 개발과 병행할 수 있게 개선 과제를 작게 나눠, 빌드 시간을 64초에서 27초로, 배포 시간을 13분에서 3분 이내로 줄였습니다.",
+  "여러 직군과 일할 때는 요구사항과 제약을 먼저 맞춥니다. 운영, 인테리어, 디자인, 개발 4개 부서가 따로 관리하던 지점맵을 부서별 업무 흐름 정리부터 시작해 하나의 기준으로 묶었고, 약 100개 지점에 순차 적용했습니다.",
+  "기술은 새로움보다 제품과 팀에 남기는 결과를 기준으로 고르고, 정한 기준은 명세와 컨벤션으로 남겨 팀이 같은 방식으로 일할 수 있게 합니다.",
 ];
 
-export const strengths: { title: string; text: string; slugs: string[] }[] = [
+export const coreProjects: CoreProject[] = [
   {
-    title: "서비스 성격에 맞춘 Next.js 렌더링 활용",
-    text: "App Router 기반 관리자 대시보드와 Page Router 기반 O2O 서비스를 모두 개발하며 화면의 성격에 맞게 렌더링 방식과 데이터 prefetch 전략을 선택해 왔습니다.",
-    slugs: ["library-dashboard", "frontend-system"],
+    key: "frontend-system",
+    title: "프론트 시스템 개선",
+    company: "미니창고 다락",
+    detailSlug: "frontend-system",
+    bullets: [
+      "기능 개발과 병행할 수 있게 개선 과제를 작은 단위로 나눠 단계별로 검증",
+      "Babel을 SWC로 전환(완전 적용이 어려운 부분은 Babel 병행), Dynamic Import 코드 스플리팅, Bundle Analyzer로 찾은 무거운 패키지 교체: 빌드 64초 → 27초, 공통 번들 489kb → 339kb",
+      "배포 라이브러리가 Next.js 13 이상을 지원하지 않아 SST, Docker, ECR, ECS 대안을 테스트하고, 인프라 비용과 개발 생산성, 유지보수를 따져 Vercel로 전환: 배포 13분대 → 3분 이내",
+      "Lambda 버전이 쌓여 배포가 실패하던 문제를 네이밍 규칙과 일괄 삭제 스크립트로 해결(저장소 용량 99% 확보), CloudFront 캐시 무효화와 Git 태깅 자동화",
+      "AI로 기존 AWS 인프라 구성을 분석해 쓰지 않는 Replica, CloudFront, 개발과 스테이징 환경 같은 레거시 리소스를 정리하고, Vercel 단일 배포 구조로 옮김",
+      "prefetchQuery와 dehydrate, Promise.all 병렬 요청, 불필요한 리렌더 차단: Lighthouse(모바일) 34 → 50, FCP 3.4s → 1.6s, TBT 1530ms → 630ms",
+    ],
   },
   {
-    title: "측정하고 나누고 단계적으로 개선하는 실행력",
-    text: "Lighthouse 지표, 번들 크기, 빌드 시간을 먼저 측정하고 운영에 영향이 없도록 작은 단위로 나눠 성능과 기술 부채를 개선합니다. 효과가 확실한 작업과 보류할 작업을 구분해 우선순위를 정합니다.",
-    slugs: ["frontend-system"],
+    key: "hybrid-app",
+    title: "하이브리드 앱 전환과 WebView 개발",
+    company: "미니창고 다락",
+    detailSlug: "hybrid-app",
+    bullets: [
+      "Android, iOS 개발자와의 협업을 주도하고 Web과 App 개발 우선순위, 일정 관리",
+      "Web과 App의 요구사항과 제약이 달라 초기부터 데일리 스크럼으로 이해를 맞추고, 개발 집중 기간에는 주 2~3회 미팅으로 바꿔 우선순위를 다시 정하고 대안 제시",
+      "Bridge Interface 설계, 개발, 명세서 관리. Native 개발자와 리뷰를 반복하며 크로스 체크",
+      "결제 진입, 인증과 결제, 결제 완료 이후 구간의 플랫폼별 잠재 이슈를 미리 정리하고 테스트",
+      "결과: 앱 전환 뒤에도 결제와 인증 흐름이 끊기지 않게 하고, Web과 App 사이의 협업 기준을 명세로 남김",
+    ],
   },
   {
-    title: "빌드, 배포 흐름 전체를 다뤄 온 경험",
-    text: "여러 서비스에서 GitHub Actions 기반 CI/CD를 개선하고 AWS 배포 환경의 문제 해결과 수동 작업 자동화, Vercel 단일 구조 전환으로 배포 시간을 13분대에서 3분 이내로 줄였습니다.",
-    slugs: ["frontend-system"],
+    key: "branch-map",
+    title: "지점맵 시스템 구축과 업무 표준화",
+    company: "미니창고 다락",
+    detailSlug: "branch-map",
+    bullets: [
+      "문제: 운영, 인테리어, 디자인, 개발 부서가 지점맵을 따로 관리해 같은 리소스가 중복되고, 신규 지점마다 제작과 검수, 화면 반영을 수작업으로 처리",
+      "부서별 업무 흐름과 요구사항을 정리해 관리 기준과 기능 범위 정의",
+      "디자인 리소스의 SVG export 규칙과 유닛 단위 데이터 매핑 구조를 설계해 리소스와 운영 데이터 연결",
+      "조회, 수정, 리소스 업로드, 생성 규칙 검증 백오피스를 만들고, 앱 WebView에서 위치 확인과 유닛 제어까지 이어지게 연동",
+      "프로토타입, 부서별 리뷰, 테스트 지점 적용을 거쳐 약 100개 지점에 순차 적용",
+      "결과: 지점맵 작업 시간 약 2시간 → 30분(75% 감소), 제작부터 화면 반영까지 전사 표준 프로세스로 전환",
+    ],
+  },
+  {
+    key: "securities-iam",
+    title: "증권사 통합 계정관리 시스템 구축 (고객사 상주)",
+    company: "넷앤드",
+    bullets: [
+      "삼성증권에 상주하며 본사 담당자와 함께 고객 요구를 정리하고, 솔루션을 고객의 사용 방식에 맞게 커스터마이징",
+      "기존 시스템의 로직과 별도로 결재 프로세스를 다시 설계해 ExtJS로 새로 개발하고, Flex로 된 기존 결재 시스템(v1) 유지보수 병행",
+      "계정관리와 결재 화면, Java Restful API, 쿼리 작성과 튜닝까지 함께 담당",
+    ],
   },
 ];
 
-export const coreExperiences: { title: string; items: string[] }[] = [
+export const roles: RoleVariant[] = [
   {
-    title: "Next.js 기반 서비스 개발/운영",
-    items: ["App Router, Page Router 기반 서비스, 백오피스, 관리자 대시보드 개발", "React 기반 상태 관리, 렌더링 최적화"],
+    key: "base",
+    label: "기본",
+    intro:
+      "Next.js 기반의 B2B와 B2C 서비스, 백오피스, 하이브리드 앱 WebView를 개발해 온 11년 차 개발자입니다. 화면과 그 화면이 만들어지는 구조를 함께 보며, 빌드와 배포 구조, 개발 컨벤션, 업무 프로세스 같은 기반 작업을 꾸준히 맡아 왔습니다.",
+    projectKeys: ["frontend-system", "hybrid-app", "branch-map"],
   },
   {
-    title: "Hybrid App & Bridge Interface 개발",
-    items: ["WebView 환경에서 Native 레이어와의 Bridge Interface 설계/명세화", "결제/인증 등 주요 사용자 플로우의 연속성 확보 및 사용성 개선"],
+    key: "frontend",
+    label: "프론트엔드",
+    intro:
+      "Next.js와 React로 B2B와 B2C 서비스, 백오피스, 하이브리드 앱 WebView를 만들어 온 11년 차 프론트엔드 개발자입니다. 화면과 그 화면이 만들어지는 구조를 함께 보며 빌드와 배포, 성능, 개발 컨벤션 같은 기반 작업을 꾸준히 맡아 왔고, 3년 넘게 프론트엔드 업무를 리딩했습니다.",
+    projectKeys: ["frontend-system", "hybrid-app", "branch-map"],
   },
   {
-    title: "DX 개선 및 성능 최적화",
-    items: ["빌드/배포 환경 개선, 번들 크기 및 Lighthouse 지표 개선, 레거시 코드 개선", "CI/CD 파이프라인 개선, 컨벤션 수립, 업무 프로세스 표준화"],
+    key: "product",
+    label: "프로덕트 엔지니어",
+    intro:
+      "화면과 API, 데이터를 함께 다뤄 온 11년 차 개발자입니다. 보안 솔루션 회사에서 Java API와 쿼리를 직접 작성하며 화면을 만들었고, 최근에는 Next.js 기반 서비스와 백오피스를 개발했습니다. 개인 프로젝트로 iOS 앱을 기획부터 출시까지 혼자 만들었습니다.",
+    projectKeys: ["branch-map", "frontend-system", "hybrid-app"],
   },
   {
-    title: "데이터 시각화",
-    items: ["Highcharts, Recharts, ApexCharts, SVG 기반 인터랙티브 맵 시각화 컴포넌트 개발", "차트 렌더링 최적화 및 운영 데이터 기반 UI 개선"],
-  },
-  {
-    title: "프론트엔드 리딩 및 협업",
-    items: ["일정 관리, 타직군 협업, 업무 우선순위 및 기술 의사결정, 온보딩"],
+    key: "fde",
+    label: "FDE",
+    intro:
+      "고객사에 상주하며 솔루션을 구축한 경험과, 여러 부서가 따로 하던 업무를 시스템으로 묶어 온 경험이 있는 11년 차 개발자입니다. 보안 솔루션 회사에서는 증권사에 상주하며 고객 요구에 맞춰 결재 프로세스를 다시 설계했고, Java API와 쿼리까지 직접 작성했습니다. 최근에는 Next.js 기반 서비스와 백오피스를 만들며 운영 부서의 수작업을 줄이는 일을 해 왔습니다.",
+    projectKeys: ["branch-map", "securities-iam", "frontend-system"],
   },
 ];
 
-export const aiExperience: string[] = [
-  "에이전트를 analyst, frontend, code-reviewer, qa 역할로 나누고 각 역할이 참조할 skill과 rule을 수립",
-  "코딩 컨벤션과 가이드 문서를 미리 정리해 코드베이스 분석, 문서화, 구현 결과물의 일관성 확보",
-  "반복적인 코드 리뷰는 code-reviewer 에이전트와 CodeRabbit이 1차로 수행하고 사람은 핵심 판단에 집중하도록 구성",
-  "한 도구에만 의존하지 않도록 Claude Code와 Codex로 서로의 사각지대를 교차 점검",
+export function getRole(key: string) {
+  return roles.find((r) => r.key === key);
+}
+
+export function getCoreProject(key: string) {
+  return coreProjects.find((p) => p.key === key);
+}
+
+// 홈 상단의 측정 막대. before와 after는 같은 단위의 숫자다.
+export const measurements: {
+  label: string;
+  before: number;
+  after: number;
+  beforeText: string;
+  afterText: string;
+  slug: string;
+}[] = [
+  { label: "빌드 시간", before: 64, after: 27, beforeText: "64초", afterText: "27초", slug: "frontend-system" },
+  { label: "배포 시간", before: 13, after: 3, beforeText: "13분대", afterText: "3분 이내", slug: "frontend-system" },
+  { label: "지점맵 작업 시간", before: 120, after: 30, beforeText: "약 2시간", afterText: "30분", slug: "branch-map" },
 ];
 
-export const highlightMetrics: { value: string; label: string; context: string; slug: string }[] = [
-  { value: "75%", label: "지점맵 작업시간 감소", context: "약 2시간 → 30분", slug: "branch-map" },
-  { value: "64→27s", label: "빌드 시간 단축", context: "Babel → SWC, 코드 스플리팅", slug: "frontend-system" },
-  { value: "13→3m", label: "배포 시간 단축", context: "Vercel 단일 배포 구조 전환", slug: "frontend-system" },
-  { value: "3.4→1.6s", label: "FCP 개선 (모바일)", context: "Lighthouse 34 → 50점", slug: "frontend-system" },
-  { value: "99%", label: "AWS 저장소 용량 확보", context: "Lambda 버전 누적 문제 해결", slug: "frontend-system" },
-  { value: "100+", label: "지점에 순차 반영", context: "SVG 지점맵 시스템", slug: "branch-map" },
-];
+// 개인 프로젝트 요약. 소개 페이지 본문은 src/features/chagok에 따로 있다.
+export const personalProject = {
+  title: "차곡차곡",
+  subtitle: "습관 기록 iOS 앱",
+  meta: "1인 개발, 개발 기간 1개월",
+  summary:
+    "기획, 디자인, 개발, 출시를 혼자 맡아 App Store에 출시했고, 7개 국가에서 한국어, 영어, 일본어로 운영하고 있습니다.",
+  bullets: [
+    "기술: React Native, TypeScript, Swift(Apple Watch), Supabase, Storybook",
+    "Storybook으로 디자인 컴포넌트 관리, RevenueCat 인앱 결제와 AdMob 광고 연동, Sentry와 PostHog로 오류와 사용 흐름 추적",
+    "AI 협업 개발 체계: Claude Code로 분석, 계획, 컴포넌트 단위 구현을 진행하고 Codex로 교차 검증. 1차 테스트와 코드 리뷰는 에이전트가, 최종 검증은 직접 맡고 배포 자동화로 출시",
+  ],
+  links: {
+    landing: "https://chagok.novum-lab.com",
+    detail: "/projects/chagok/",
+    // 배포 후 채운다. 비어 있으면 표시하지 않는다.
+    storybook: "",
+  },
+};
 
 export const skills: StackGroup[] = [
-  { category: "Frontend", items: ["React.js", "Next.js", "TypeScript", "JavaScript(ES6+)", "Vue.js", "Nuxt.js"] },
-  { category: "State & Data", items: ["TanStack Query", "Redux", "Zustand", "Vuex"] },
-  { category: "UI & Styling", items: ["TailwindCSS", "Ant Design", "Bootstrap-Vue", "HTML5", "CSS3", "SCSS"] },
-  { category: "Visualization", items: ["Recharts", "ApexCharts", "Highcharts", "KendoGrid", "SVG"] },
-  { category: "Infrastructure", items: ["AWS (CloudFront, Lambda, S3, EC2)", "GitHub Actions", "Vercel", "Jenkins", "Nginx"] },
-  { category: "Testing & Tools", items: ["Cypress", "GitLab", "Claude Code", "Codex", "CodeRabbit"] },
+  { category: "Frontend", items: ["React", "Next.js(App Router, Pages Router)", "TypeScript", "JavaScript(ES6+)", "Vue.js", "Nuxt.js"] },
+  { category: "State & Data", items: ["TanStack Query", "Zustand", "Redux", "Vuex"] },
+  { category: "UI & 시각화", items: ["TailwindCSS", "SCSS", "Ant Design", "Highcharts", "Recharts", "ApexCharts", "SVG"] },
+  { category: "Backend & DB", items: ["Java", "SQL(Oracle, MySQL, MariaDB)", "iBATIS", "MyBatis", "Supabase(PostgreSQL)"] },
+  { category: "Infra & CI/CD", items: ["AWS(CloudFront, Lambda, S3, EC2)", "Vercel", "GitHub Actions", "Jenkins", "Nginx"] },
+  { category: "Mobile & Test", items: ["React Native", "Cypress"] },
 ];
 
 export const projects: Project[] = [
@@ -736,154 +821,98 @@ export const projects: Project[] = [
 export const companies: Company[] = [
   {
     name: "프리랜서",
-    period: "2025.10 ~ 2026.01",
-    duration: "4개월",
-    type: "프리랜서",
-    duties: ["경기도서관 관리자 대시보드 개발"],
+    role: "경기도서관 관리자 대시보드",
+    period: "2025.10 – 2026.01",
+    duties: [
+      "React, Next.js App Router, TypeScript로 방문자 현황 모니터링 대시보드 개발",
+      "층별, 구역별 혼잡도를 보여 주는 SVG 도서관 맵 컴포넌트 개발",
+      "FSD(Feature-Sliced Design)로 도메인 단위 모듈 분리, ApexCharts와 Recharts, Sankey 차트로 방문자 통계 화면 구성",
+      "AI 협업 개발: Cursor, ChatGPT, Claude Code로 기존 기능 구조를 분석해 신규 기능이 들어갈 자리를 먼저 설계하고, 컴포넌트 단위로 작게 나눠 구현. 화면 구현과 리팩터링을 나눠 구조를 정리",
+    ],
     projectSlugs: ["library-dashboard"],
   },
   {
-    name: "주식회사 세컨신드롬",
-    period: "2023.02 ~ 2025.08",
-    duration: "2년 7개월",
-    type: "정규직",
+    name: "세컨신드롬 (미니창고 다락)",
+    role: "프론트엔드 리드",
+    period: "2023.02 – 2025.08",
+    summary:
+      "O2O 창고 서비스 미니창고 다락의 서비스, B2B 파트너 관리 시스템, 백오피스를 개발했고, 프론트엔드 일정과 우선순위, 업무 분배를 맡았습니다.",
     duties: [
-      "프론트엔드 업무 리딩 (일정, 업무 우선순위 관리 및 분배)",
-      "Next.js Page Router 기반 O2O 서비스 '미니창고 다락' 개발",
-      "B2B, 파트너 관리 시스템 및 백오피스 개발",
-      "Hybrid App 전환 및 Bridge Interface 설계/개발",
-      "GitHub Actions 기반 CI/CD 파이프라인 개선",
-      "네이버페이 결제 연동, 결제 프로세스 개선",
-      "지점맵 시스템 구축 및 업무 프로세스 표준화",
-    ],
-    stack: [
-      { category: "Frontend", items: ["React.js", "Next.js", "TypeScript", "JavaScript(ES6+)"] },
-      { category: "UI & Styling", items: ["HTML5", "CSS3", "SCSS", "Ant Design", "TailwindCSS"] },
-      { category: "Visualization", items: ["Recharts"] },
-      { category: "State & Data", items: ["TanStack Query", "Redux", "Zustand"] },
-      { category: "Infrastructure", items: ["GitHub Actions", "AWS(CloudFront, Lambda, S3)", "Vercel"] },
+      "핵심 프로젝트: 프론트 시스템 개선, 하이브리드 앱 전환, 지점맵 시스템",
+      "네이버페이 연동 리딩: 백엔드, Android와 iOS 개발자, 네이버페이 담당자 사이의 소통을 맡아 오픈 일정을 맞추고, 아직 WebView로 바뀌지 않은 결제 페이지까지 함께 전환",
+      "B2B 홈페이지: 상담 인입 데이터를 Firestore에 쌓고 Google Apps Script 트리거로 스프레드시트 적재와 JIRA 티켓 생성을 자동화. 자주 바뀌는 화면은 S3의 JSON만 바꾸면 갱신되게 템플릿화",
+      "GA와 Clarity로 사용자 행동을 추적해 기획 파트와 함께 UI를 고치고, Sentry로 오류 추적",
+      "백오피스: 지점과 유닛 운영 관리, 에어컨과 제습기를 제어하는 IoT 지점 대시보드, 권한 기반 접근 제어. 디자이너 없이 Ant Design을 커스텀해 화면을 통일하고 주니어 개발자에게 가이드",
+      "AI 협업 개발: Cursor, ChatGPT, Claude Code로 레거시 코드의 기존 로직과 영향 범위를 먼저 분석하고, 수정 계획을 세운 뒤 고치는 방식으로 개선 작업 진행. AI가 만든 변경은 직접 검증한 뒤 반영",
     ],
     projectSlugs: ["frontend-system", "hybrid-app", "branch-map", "backoffice"],
   },
   {
-    name: "더화이트커뮤니케이션(주)",
-    period: "2022.03 ~ 2023.01",
-    duration: "11개월",
-    type: "정규직",
+    name: "더화이트커뮤니케이션",
+    role: "프론트엔드 PL",
+    period: "2022.03 – 2023.01",
     duties: [
-      "Vue.js 기반 B2B SaaS 서비스 Cloudgate, Sellergate 및 백오피스 개발/유지보수",
-      "프론트엔드 PL 역할로 일정 관리, 작업 분배, 프로젝트 진행 관리 수행",
-      "GitFlow, ESLint, Prettier, 코딩 컨벤션 도입을 통한 협업 프로세스 정비",
-      "Vue.js, Vuex, JavaScript 관련 코딩 컨벤션 작성 및 개발 가이드 문서화",
-      "GitHub Actions 기반 CI/CD 자동화 환경 구축 및 배포 스크립트 표준화",
-      "중복 API 호출, Vuex/EventBus 기반 데이터 흐름, 레거시 코드 구조 개선",
-      "사용자/관리자 화면 구조 분리 및 운영 이슈 대응",
-    ],
-    stack: [
-      { category: "Frontend", items: ["Vue.js", "Vuex", "JavaScript(ES6+)"] },
-      { category: "Infrastructure", items: ["GitHub Actions", "AWS EC2"] },
+      "Vue.js 기반 B2B SaaS 상담 솔루션 Cloudgate, Sellergate와 백오피스 개발. 일정 관리와 작업 분배",
+      "회원가입과 상담 채널 자동화: 관리자가 손으로 확인하던 가입 승인과 반려 흐름을 정책과 크로스 체크하며 자동화. 백엔드 개발자와의 소통을 맡고 프론트 작업을 주니어 개발자에게 나눠 진행",
+      "다른 서비스와 섞여 있던 코드와 사용자, 관리자 화면을 분리해 변경 영향 범위를 줄이고, 불필요한 API 호출과 Vuex, EventBus 사용 범위 정리",
+      "GitFlow, ESLint, Prettier, Vue.js와 JavaScript 코딩 컨벤션 도입. GitHub Actions 배포 자동화",
     ],
     projectSlugs: ["cloudgate"],
   },
   {
-    name: "(주)스마일게이트스토브",
-    period: "2021.04 ~ 2022.02",
-    duration: "11개월",
-    type: "정규직",
+    name: "스마일게이트스토브",
+    role: "프론트엔드 개발",
+    period: "2021.04 – 2022.02",
     duties: [
-      "Vue.js, Nuxt.js 기반 인프라 자동화 플랫폼 SIP 개발 및 유지보수",
-      "플랫폼을 직접 사용, 테스트해 UI/UX 개선 과제 17건을 도출하고 관련 팀 피드백을 반영해 개선",
-      "Kubernetes Monitoring, Metric Monitoring 등 운영 플랫폼 UI/UX 개선",
-      "Highcharts, KendoGrid 기반 데이터 시각화 및 차트 렌더링 성능 최적화",
-      "공통 컴포넌트 개발 및 화면별 컴포넌트 구조 개선",
-      "jQuery 기반 레거시 컴포넌트를 Bootstrap-Vue 기반으로 마이그레이션",
-      "Vue-i18n 기반 국문/영문 다국어 지원 기능 개발",
-      "Cypress 기반 E2E 테스트 환경 점진적 도입",
-      "사용자 권한 관리 기능 운영 및 권한별 UI/접근 정책 적용",
-      "프론트엔드 일정 관리, 개발 가이드라인 및 코딩 컨벤션 정립",
-    ],
-    stack: [
-      { category: "Frontend", items: ["Vue.js", "Nuxt.js", "Vuex", "Vue-i18n", "JavaScript(ES6+)"] },
-      { category: "UI & Visualization", items: ["KendoGrid", "Highcharts"] },
-      { category: "Testing & CI/CD", items: ["Cypress", "GitLab"] },
+      "Vue.js, Nuxt.js 기반 인프라 자동화 플랫폼 SIP 개발과 유지보수. 프론트엔드 일정 관리, 개발 가이드라인과 코딩 컨벤션 정의",
+      "메트릭 모니터링: 대량 데이터를 그리는 차트가 느린 문제를 Chrome DevTools로 측정하고, 프론트 탐색 로직의 시간 복잡도를 줄이며 API 개발자와 응답 구조를 협의해 개선",
+      "Kubernetes 모니터링 리뉴얼: KendoGrid를 커스텀해 그리드 안에 Highcharts 메트릭 트렌드를 넣고, 깊은 상세 화면을 위한 Breadcrumb를 만들어 플랫폼 공통 패턴으로 확장",
+      "기능 실행 전에 반복되던 선행 작업을 Cypress E2E 테스트로 줄이고, jQuery 레거시를 Bootstrap-Vue로 마이그레이션. Vue-i18n 국문과 영문 지원, 사용자 매뉴얼 작성",
     ],
     projectSlugs: ["k8s-monitoring"],
   },
   {
-    name: "(주)이감",
-    period: "2020.04 ~ 2021.02",
-    duration: "11개월",
-    type: "정규직",
+    name: "이감",
+    role: "프론트엔드 개발",
+    period: "2020.04 – 2021.02",
     duties: [
-      "Vue.js 기반 학습 서비스 및 백오피스 프론트엔드 개발",
-      "Vue-cli 기반 프로젝트 초기 셋업 및 프론트엔드 구조 설계",
-      "AWS EC2, Jenkins, Nginx 기반 배포 환경 구축",
-      "학습 앱 '오답노트' WebView 화면 개발 및 Client Interface 연동",
-      "백오피스 UI 개발, API 연동, 화면 구조 표준화 수행",
-      "공통 UI 및 개발 가이드라인 정의, 백엔드 개발자 대상 UI 개발 가이드 제공",
-      "신규 입사자 대상 Vue.js 교육과 Git 사용법 교육 진행, 백엔드 코드 PR 리뷰 규칙 합의",
-      "백엔드, Android, iOS 개발자와 협업하며 Web/App 연동 기능 개발",
-      "프론트엔드 일정 관리 및 프로젝트 관리",
-    ],
-    stack: [
-      { category: "Frontend", items: ["Vue.js", "Vuex", "JavaScript(ES6+)"] },
-      { category: "Infrastructure", items: ["AWS EC2", "Nginx", "Jenkins"] },
+      "학습 앱 오답노트 WebView: WBS 작성과 일정 산출부터 Vue-cli 프로젝트 구축, 개발, 배포까지 담당. Android, iOS 개발자와 Client Interface를 연동하고, 시험지 데이터(고어, 특수문자, 이미지 크기)를 모바일에 맞게 처리",
+      "앱과 B2B 서비스 관리용 백오피스 개발. AWS EC2에 Nginx와 Jenkins, GitHub를 연동해 배포 환경 구축",
+      "프론트엔드 개발자가 혼자인 상황에서 백엔드 개발자에게 UI 개발 가이드라인을 만들어 교육하고, 기본 화면은 함께 만들고 고도화는 직접 맡는 방식으로 협업",
     ],
     projectSlugs: ["wrong-answer-note"],
   },
   {
-    name: "엔에이치엔서비스주식회사",
-    period: "2019.06 ~ 2020.04",
-    duration: "11개월",
-    type: "정규직",
+    name: "NHN서비스",
+    role: "프론트엔드 개발",
+    period: "2019.06 – 2020.04",
     duties: [
-      "Vue.js 기반 TOAST Cloud Admin 프론트엔드 개발 및 유지보수",
-      "사용자 권한 및 접근 제어 기능 운영 지원",
-      "클라우드 서비스 관리자 화면 유지보수 및 운영 부서 요청사항 대응",
-      "정기 배포 대응 및 운영 환경에서 발생하는 이슈 개선",
-      "공공기관용 클라우드 관리자 서버 및 관련 운영 화면 관리 지원",
-    ],
-    stack: [
-      { category: "Frontend", items: ["Vue.js", "Vuex", "JavaScript"] },
-      { category: "Tools", items: ["Dooray"] },
+      "TOAST Cloud Admin을 Vue.js로 리뉴얼하고 Restful API 개발. 본사에 상주하며 월 1회 정기 배포와 레거시 리팩토링",
+      "내부 직원 권한 관리와 메뉴, 기능별 권한 제어. 사용자 가이드 서버, 관리자 서버, 공공기관용 클라우드 관리자 서버 셋팅과 운영",
     ],
     projectSlugs: [],
   },
   {
-    name: "주식회사 넷앤드",
-    period: "2013.12 ~ 2018.04",
-    duration: "4년 5개월",
-    type: "정규직",
+    name: "넷앤드",
+    role: "솔루션 개발",
+    period: "2013.12 – 2018.04",
     duties: [
-      "On-Premises 기반 접근통제, 계정관리, 결재 솔루션 개발 및 유지보수",
-      "입사 후 2년간 Java, Spring, Oracle, MySQL 기반 API와 ExtJS, Flex(ActionScript) 화면을 함께 개발하는 풀스택 역할 수행",
-      "이후 2년간 프론트엔드에 집중해 차세대 솔루션 화면 구조 설계 및 공통 UI 컴포넌트 개발",
-      "공통 UI 라이브러리 및 개발 가이드라인 정의",
-      "다국어(국문, 영문, 중문) 지원 및 크로스 브라우징 대응",
-      "삼성증권 통합 계정관리 시스템 구축 및 고객사 상주 개발 수행",
-      "사용자 맞춤형 대시보드, 위젯형 화면 개발",
-      "결재 솔루션의 상신, 결재 라인, 결재 처리 흐름 개발 및 사내 결재 개발 교육 진행",
-      "고객사 요구사항 기반 솔루션 커스터마이징 및 운영 이슈 대응",
-    ],
-    stack: [
-      { category: "Frontend", items: ["ExtJS", "Flex(ActionScript)", "JavaScript"] },
-      { category: "Backend", items: ["Java", "Spring"] },
-      { category: "Database", items: ["Oracle", "MySQL"] },
+      "온프레미스 접근통제, 계정관리, 결재 솔루션의 화면과 API를 함께 개발: Flex(ActionScript)와 ExtJS 화면, Java Restful API, Oracle과 MySQL, MariaDB 쿼리 작성과 튜닝(iBATIS, MyBatis)",
+      "기존 솔루션: ActionScript 화면에 섞여 있던 비즈니스 로직을 Java 백엔드로 옮겨 분리하고, 영문과 중문(간체, 번체) 다국어와 고객사 이슈 대응",
+      "삼성증권 전용 통합 계정관리 시스템 구축: 고객사에 상주하며 본사 담당자와 고객 요구를 정리하고, 결재 프로세스를 다시 설계해 ExtJS로 새로 개발. 기존 결재 시스템(v1) 유지보수 병행",
+      "차세대 솔루션 개발: 화면을 통일하려고 컴포넌트와 레이아웃을 모듈화하고, 이 라이브러리를 다른 팀에 교육. IE와 Chrome, Firefox, Safari, Opera 크로스 브라우징 테스트",
+      "메인 대시보드: 디자이너 없이 요구사항 정리, UI 설계, 프로토타입 피드백부터 진행. 사용자별 위젯 구성과 Drag & Drop, 주기적으로 갱신되는 차트 위젯을 만들고, 메모리 누수를 Chrome DevTools로 측정하며 단계별로 최적화",
+      "라이선스 발급 시스템 리뉴얼: 그리드뿐이던 로그인, 메인 화면을 위젯형으로 UI/UX 설계하고 개발",
     ],
     projectSlugs: ["nextgen-dashboard", "approval-flow"],
   },
 ];
 
-export const education = [
-  { name: "순천향대학교", detail: "컴퓨터공학과, 졸업", period: "2010.03 ~ 2014.02" },
-  { name: "온양한올고등학교", detail: "인문계열, 졸업", period: "2007.03 ~ 2010.02" },
-];
+export const education = [{ name: "순천향대학교", detail: "컴퓨터공학과 졸업", period: "2010.03 – 2014.02" }];
 
 export const certifications = [
   { name: "정보처리기사", issuer: "한국산업인력공단", date: "2013.08" },
   { name: "리눅스마스터 1급", issuer: "한국정보통신인력개발센터", date: "2012.11" },
-  { name: "정보기기운용기능사", issuer: "한국산업인력공단", date: "2006.11" },
-  { name: "정보처리기능사", issuer: "한국산업인력공단", date: "2005.10" },
 ];
 
 export function getProject(slug: string) {

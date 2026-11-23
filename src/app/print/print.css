@@ -1,8 +1,8 @@
-/* PDF 문서 레이아웃 (/print/ 전용). 모든 규칙은 .doc 하위로 한정한다. */
+/* A4 세로 이력서 (/print/[role]/ 전용). 모든 규칙은 .doc 아래로 한정한다. */
 
 @page {
   size: A4;
-  margin: 18mm 16mm 20mm;
+  margin: 14mm 15mm 14mm;
 }
 
 body:has(.doc) > nav,
@@ -15,369 +15,131 @@ body:has(.doc) {
 }
 
 .doc {
-  --doc-ink: var(--color-ink);
-  --doc-muted: #5c5c5c;
-  --doc-line: #d9d9d9;
   box-sizing: border-box;
-  max-width: 210mm;
-  margin: 0 auto;
-  padding: 18mm 16mm;
+  width: 210mm;
+  max-width: 100%;
+  margin: 24px auto;
+  padding: 14mm 15mm;
   background: #fff;
-  color: var(--doc-ink);
-  font-size: 10pt;
-  line-height: 1.65;
+  color: var(--color-ink);
+  font-size: 9.6pt;
+  line-height: 1.6;
   word-break: keep-all;
   overflow-wrap: break-word;
 }
 
-/* scripts/pdf.mjs는 scale 0.65로 출력한다. 레이아웃 폭이 데스크톱(1024px 이상)으로 잡혀
-   도식이 가로 배치를 유지하고, 본문은 zoom으로 원래 크기를 되돌린다. */
+.doc a {
+  color: var(--color-accent);
+  text-decoration: none;
+}
+
+.doc-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 8mm;
+  padding-bottom: 4mm;
+  border-bottom: 1.2pt solid var(--color-ink);
+}
+.doc-name {
+  font-size: 22pt;
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+}
+.doc-tagline {
+  margin-top: 2mm;
+  font-size: 10.5pt;
+  color: var(--color-ink-soft);
+}
+.doc-contact {
+  display: grid;
+  grid-template-columns: auto auto;
+  column-gap: 4mm;
+  row-gap: 0.6mm;
+  font-size: 9pt;
+  white-space: nowrap;
+}
+.doc-contact dt {
+  color: var(--color-ink-soft);
+}
+
+.doc-section {
+  margin-top: 6mm;
+}
+.doc-section > h2 {
+  font-size: 12pt;
+  font-weight: 700;
+  padding-bottom: 1.5mm;
+  margin-bottom: 3mm;
+  border-bottom: 0.6pt solid var(--color-hairline);
+}
+.doc-intro p + p {
+  margin-top: 2mm;
+}
+
+.doc-item {
+  break-inside: avoid;
+}
+.doc-item + .doc-item {
+  margin-top: 4.5mm;
+}
+.doc-item-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 4mm;
+}
+.doc-item-title {
+  font-size: 10.5pt;
+  font-weight: 700;
+}
+.doc-item-meta {
+  font-size: 8.8pt;
+  color: var(--color-ink-soft);
+  white-space: nowrap;
+}
+.doc-item-sub {
+  margin-top: 0.5mm;
+  font-size: 9pt;
+  color: var(--color-ink-soft);
+}
+.doc-list {
+  margin-top: 1.5mm;
+}
+.doc-list li {
+  position: relative;
+  padding-left: 3.2mm;
+}
+.doc-list li + li {
+  margin-top: 0.8mm;
+}
+.doc-list li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.78em;
+  width: 1.6mm;
+  height: 0.5pt;
+  background: var(--color-ink);
+}
+
+.doc-skills {
+  display: grid;
+  grid-template-columns: 28mm 1fr;
+  row-gap: 1mm;
+}
+.doc-skills dt {
+  color: var(--color-ink-soft);
+}
+
 @media print {
   body:has(.doc) {
     background: #fff;
   }
   .doc {
-    max-width: none;
+    width: auto;
+    margin: 0;
     padding: 0;
-    zoom: 1.5385;
   }
-  /* 도식은 본문보다 조금 작게(실제 출력 배율 약 75%) */
-  .doc .doc-figure {
-    zoom: 0.75;
-  }
-}
-
-.doc p {
-  margin: 0 0 0.6em;
-}
-
-.doc h1,
-.doc h2,
-.doc h3,
-.doc h4 {
-  margin: 0;
-  font-weight: 700;
-  line-height: 1.35;
-  break-after: avoid;
-}
-
-/* 표지 */
-.doc-cover {
-  padding-bottom: 8mm;
-  margin-bottom: 8mm;
-  border-bottom: 2px solid var(--doc-ink);
-}
-.doc-cover h1 {
-  margin-top: 4mm;
-  font-size: 30pt;
-  letter-spacing: -0.02em;
-}
-.doc-cover h1 span {
-  margin-left: 0.3em;
-  font-size: 13pt;
-  font-weight: 600;
-  color: var(--doc-muted);
-  letter-spacing: 0;
-}
-.doc-headline {
-  margin-top: 5mm !important;
-  font-size: 14pt;
-  font-weight: 700;
-  line-height: 1.5;
-}
-.doc-lead {
-  color: #333;
-}
-.doc-contact {
-  display: flex;
-  gap: 10mm;
-  margin: 5mm 0 0;
-}
-.doc-contact div {
-  display: flex;
-  gap: 3mm;
-}
-.doc-contact dt {
-  font-family: var(--font-mono), monospace;
-  font-size: 8pt;
-  text-transform: uppercase;
-  color: var(--doc-muted);
-  padding-top: 0.25em;
-}
-.doc-contact dd {
-  margin: 0;
-  font-weight: 700;
-}
-
-/* 공통 */
-.doc-kicker {
-  font-family: var(--font-mono), monospace;
-  font-size: 8pt;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  color: var(--doc-muted);
-  margin: 0 0 1.5mm !important;
-}
-.doc-strong {
-  font-weight: 700;
-}
-.doc-muted {
-  color: var(--doc-muted);
-}
-.doc-nowrap {
-  white-space: nowrap;
-}
-.doc-break {
-  break-before: page;
-}
-
-.doc-section {
-  margin-bottom: 9mm;
-}
-.doc-section > h2 {
-  display: flex;
-  align-items: center;
-  gap: 3mm;
-  font-size: 15pt;
-  margin-bottom: 4mm;
-}
-.doc-section > h2::before {
-  content: "";
-  width: 4mm;
-  height: 4mm;
-  border-radius: 1mm;
-  background: var(--color-block-lime);
-  border: 1px solid var(--doc-ink);
-}
-
-.doc-item {
-  margin-bottom: 4mm;
-  break-inside: avoid;
-}
-.doc-item h3 {
-  font-size: 11pt;
-  margin-bottom: 1mm;
-}
-
-.doc-bullets {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-.doc-bullets li {
-  position: relative;
-  padding-left: 4mm;
-  margin-bottom: 1mm;
-  break-inside: avoid;
-}
-.doc-bullets li::before {
-  content: "";
-  position: absolute;
-  left: 0.6mm;
-  top: 0.72em;
-  width: 1.3mm;
-  height: 1.3mm;
-  border-radius: 50%;
-  background: var(--doc-ink);
-}
-
-/* 표 */
-.doc-table {
-  width: 100%;
-  border-collapse: collapse;
-  border-top: 1.5px solid var(--doc-ink);
-  margin-bottom: 2mm;
-}
-.doc-table th,
-.doc-table td {
-  padding: 2.4mm 3mm 2.4mm 0;
-  border-bottom: 1px solid var(--doc-line);
-  text-align: left;
-  vertical-align: top;
-}
-.doc-table tr {
-  break-inside: avoid;
-}
-.doc-table thead th {
-  font-family: var(--font-mono), monospace;
-  font-size: 8pt;
-  font-weight: 600;
-  text-transform: uppercase;
-  color: var(--doc-muted);
-}
-.doc-table tbody th {
-  width: 38mm;
-  font-weight: 700;
-}
-.doc-compare td {
-  width: 50%;
-}
-.doc-compare td:first-child {
-  color: #444;
-}
-
-/* 핵심 성과 */
-.doc-metric-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  border-top: 1.5px solid var(--doc-ink);
-}
-.doc-metric-grid > div {
-  padding: 3.5mm 3mm 3mm 0;
-  border-bottom: 1px solid var(--doc-line);
-  break-inside: avoid;
-}
-.doc-metric-grid p {
-  margin: 0 !important;
-}
-.doc-metric-value {
-  font-size: 18pt;
-  font-weight: 700;
-  letter-spacing: -0.01em;
-  line-height: 1.2;
-  margin-bottom: 1mm !important;
-}
-
-/* 경력 */
-.doc-company {
-  padding: 4mm 0;
-  border-top: 1px solid var(--doc-line);
-  break-inside: avoid;
-}
-.doc-company:first-of-type {
-  border-top: 1.5px solid var(--doc-ink);
-}
-.doc-company-head {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  gap: 4mm;
-  margin-bottom: 2mm;
-}
-.doc-company-head h3 {
-  font-size: 11.5pt;
-}
-.doc-company-head p {
-  margin: 0;
-  white-space: nowrap;
-}
-.doc-stack {
-  margin-top: 2mm !important;
-  font-size: 9pt;
-  color: #333;
-}
-.doc-stack span {
-  font-family: var(--font-mono), monospace;
-  font-size: 7.5pt;
-  text-transform: uppercase;
-  color: var(--doc-muted);
-  margin-right: 2.5mm;
-}
-
-/* 프로젝트 목차 */
-.doc-toc {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  border-top: 1.5px solid var(--doc-ink);
-}
-.doc-toc {
-  break-inside: avoid;
-}
-.doc-toc li {
-  display: grid;
-  grid-template-columns: 9mm 1fr auto;
-  gap: 3mm;
-  padding: 2.4mm 0;
-  border-bottom: 1px solid var(--doc-line);
-}
-
-/* 프로젝트 상세 */
-.doc-project {
-  margin-bottom: 10mm;
-}
-.doc-project:not(.doc-break) {
-  padding-top: 8mm;
-  border-top: 2px solid var(--doc-ink);
-}
-.doc-project-head {
-  margin-bottom: 5mm;
-  break-inside: avoid;
-}
-.doc-project-head h3 {
-  font-size: 16pt;
-  letter-spacing: -0.01em;
-  margin-bottom: 2mm;
-}
-.doc-project-head .doc-lead {
-  padding: 3mm 4mm;
-  background: var(--color-surface-soft);
-  border-left: 3px solid var(--color-block-lilac);
-}
-.doc-metrics {
-  margin-bottom: 5mm;
-}
-.doc-block {
-  margin-bottom: 5mm;
-}
-.doc-block > h4 {
-  font-size: 11pt;
-  padding-bottom: 1.5mm;
-  margin-bottom: 2mm;
-  border-bottom: 1px solid var(--doc-line);
-}
-.doc-cols {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 4mm;
-}
-.doc-card {
-  padding: 3.5mm 4mm;
-  border: 1px solid var(--doc-ink);
-  border-radius: 2mm;
-  break-inside: avoid;
-}
-.doc-card .doc-strong {
-  margin-bottom: 2mm;
-}
-
-/* 커리어 타임라인 */
-.doc-career {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 4mm;
-  margin: 6mm 0 0;
-  padding: 0;
-  list-style: none;
-}
-.doc-career li {
-  position: relative;
-  padding-top: 3.5mm;
-  border-top: 1.5px solid var(--doc-ink);
-  font-size: 9pt;
-  line-height: 1.5;
-}
-.doc-career li::before {
-  content: "";
-  position: absolute;
-  top: -1.6mm;
-  left: 0;
-  width: 2.6mm;
-  height: 2.6mm;
-  border-radius: 50%;
-  background: var(--doc-ink);
-}
-.doc-career li:last-child::before {
-  background: var(--color-block-lime);
-  border: 1.5px solid var(--doc-ink);
-  box-sizing: border-box;
-}
-.doc-career p {
-  margin: 0 0 0.5mm !important;
-}
-
-/* 도식 */
-.doc-figure {
-  margin: 4mm 0 2mm;
-  break-inside: avoid;
 }

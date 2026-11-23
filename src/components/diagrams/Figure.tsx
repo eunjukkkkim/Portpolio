@@ -3,7 +3,7 @@ import type { ReactNode } from "react";
 export function Figure({ caption, children }: { caption: string; children: ReactNode }) {
   return (
     <figure className="min-w-0">
-      <figcaption className="mb-3 text-[15px] font-[540] leading-snug">{caption}</figcaption>
+      <figcaption className="mb-3 text-[15px] font-[600] leading-snug">{caption}</figcaption>
       {children}
     </figure>
   );
@@ -13,7 +13,7 @@ export function Figure({ caption, children }: { caption: string; children: React
 export function PainNote({ children, tilt = -1 }: { children: ReactNode; tilt?: number }) {
   return (
     <p
-      className="self-start rounded-sm bg-block-coral px-2.5 py-1.5 text-[14px] font-[480]"
+      className="self-start rounded-sm bg-block-coral px-2.5 py-1.5 text-[14px] font-[500]"
       style={{ transform: `rotate(${tilt}deg)` }}
     >
       {children}

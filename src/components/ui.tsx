@@ -2,6 +2,7 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import type { BlockColor } from "@/data/resume";
 
+// 상세 페이지의 결과 영역 배경. 다이어그램과 같은 연한 색을 쓴다.
 export const blockClass: Record<BlockColor, string> = {
   lime: "bg-block-lime text-ink",
   lilac: "bg-block-lilac text-ink",
@@ -13,49 +14,31 @@ export const blockClass: Record<BlockColor, string> = {
 };
 
 export function Container({ children, className = "" }: { children: ReactNode; className?: string }) {
-  return <div className={`mx-auto w-full max-w-[1280px] px-4 sm:px-6 lg:px-12 ${className}`}>{children}</div>;
+  return <div className={`mx-auto w-full max-w-[1120px] px-4 sm:px-6 ${className}`}>{children}</div>;
 }
 
 export function Eyebrow({ children, className = "" }: { children: ReactNode; className?: string }) {
   return <p className={`text-eyebrow ${className}`}>{children}</p>;
 }
 
-type PillVariant = "primary" | "secondary" | "inverse";
-
-const pillClass: Record<PillVariant, string> = {
-  primary: "bg-ink text-white hover:bg-ink/85",
-  secondary: "bg-canvas text-ink ring-1 ring-inset ring-ink hover:bg-surface-soft",
-  inverse: "bg-white text-ink hover:bg-white/85",
-};
-
-export function PillLink({
-  href,
-  children,
-  variant = "primary",
-  className = "",
-  download,
-}: {
-  href: string;
-  children: ReactNode;
-  variant?: PillVariant;
-  className?: string;
-  // 파일 다운로드 링크일 때 저장될 파일명
-  download?: string;
-}) {
-  const cls = `inline-flex min-h-11 items-center justify-center gap-2 rounded-pill px-5 py-2.5 text-[17px] font-[480] transition-[background-color,transform] duration-150 active:scale-[0.97] ${pillClass[variant]} ${className}`;
-  const external = download !== undefined || /^(https?:|mailto:|tel:)/.test(href);
-  return external ? (
-    <a href={href} className={cls} download={download}>
-      {children}
-    </a>
-  ) : (
+// 본문 안의 글자 링크. 외부 주소는 새 탭으로 연다.
+export function TextLink({ href, children, className = "" }: { href: string; children: ReactNode; className?: string }) {
+  const cls = `font-[500] text-accent underline decoration-accent/40 hover:decoration-accent ${className}`;
+  if (/^(https?:|mailto:|tel:)/.test(href) || href.endsWith(".pdf")) {
+    const external = href.startsWith("http");
+    return (
+      <a href={href} className={cls} {...(external ? { target: "_blank", rel: "noreferrer" } : {})}>
+        {children}
+      </a>
+    );
+  }
+  return (
     <Link href={href} className={cls}>
       {children}
     </Link>
   );
 }
 
-// 시그니처 컬러 블록 섹션: 768px 미만에서는 모서리 없이 풀블리드
 export function ColorBlock({
   color,
   children,
@@ -68,10 +51,8 @@ export function ColorBlock({
   id?: string;
 }) {
   return (
-    <section id={id} className="md:px-6 lg:px-12">
-      <div
-        className={`mx-auto max-w-[1280px] px-4 py-14 sm:px-8 md:rounded-lg md:px-12 md:py-16 lg:py-20 ${blockClass[color]} ${className}`}
-      >
+    <section id={id} className="px-4 sm:px-6">
+      <div className={`mx-auto max-w-[1120px] rounded-lg px-5 py-10 sm:px-10 md:py-12 ${blockClass[color]} ${className}`}>
         {children}
       </div>
     </section>
@@ -81,8 +62,8 @@ export function ColorBlock({
 export function Chip({ children, inverse = false }: { children: ReactNode; inverse?: boolean }) {
   return (
     <span
-      className={`inline-flex items-center rounded-sm px-2.5 py-1 text-[14px] font-[450] ${
-        inverse ? "bg-white/15 text-white" : "bg-canvas ring-1 ring-inset ring-hairline"
+      className={`inline-flex items-center rounded-sm px-2 py-0.5 text-[14px] ${
+        inverse ? "bg-white/15 text-white" : "bg-paper text-ink ring-1 ring-inset ring-hairline"
       }`}
     >
       {children}

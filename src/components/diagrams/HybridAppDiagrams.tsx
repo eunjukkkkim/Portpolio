@@ -16,7 +16,7 @@ export function PaymentFlowDiagram() {
           ]}
         />
         <p className="mt-4 rounded-md bg-block-lime p-4 text-body-sm">
-          <span className="font-[540]">Bridge Interface 명세:</span> 구간마다 Web과 App이 주고받는 인터페이스를 하나의 명세로 정의해 두
+          <span className="font-[600]">Bridge Interface 명세:</span> 구간마다 Web과 App이 주고받는 인터페이스를 하나의 명세로 정의해 두
           플랫폼이 같은 기준으로 개발
         </p>
       </Figure>
@@ -60,13 +60,13 @@ export function BridgeDiagram() {
       <div className="grid items-stretch gap-3 lg:grid-cols-[1fr_2fr_1fr]">
         <div className="flex flex-col justify-center rounded-md bg-surface-soft p-5">
           <p className="text-caption">Native App</p>
-          <p className="mt-2 text-[20px] font-[540]">iOS, Android</p>
+          <p className="mt-2 text-[20px] font-[600]">iOS, Android</p>
         </div>
         <ul className="flex flex-col gap-2">
           {channels.map((c) => (
             <li key={c.dir} className="rounded-md border border-ink p-3.5">
               <div className="flex flex-wrap items-baseline justify-between gap-x-3">
-                <span className="text-[15px] font-[540]">{c.dir}</span>
+                <span className="text-[15px] font-[600]">{c.dir}</span>
                 <span className="text-caption normal-case">{c.obj}</span>
               </div>
               <p className="mt-1 text-body-sm">{c.desc}</p>
@@ -75,13 +75,13 @@ export function BridgeDiagram() {
         </ul>
         <div className="flex flex-col justify-center rounded-md bg-surface-soft p-5">
           <p className="text-caption">Web App</p>
-          <p className="mt-2 text-[20px] font-[540]">Next.js</p>
+          <p className="mt-2 text-[20px] font-[600]">Next.js</p>
         </div>
       </div>
       <div className="mt-3 flex flex-wrap items-center gap-2 rounded-md bg-block-lime p-4">
-        <span className="mr-1 text-[15px] font-[540]">iOS, Android 공통 인터페이스</span>
+        <span className="mr-1 text-[15px] font-[600]">iOS, Android 공통 인터페이스</span>
         {sharedApis.map((a) => (
-          <span key={a} className="rounded-sm bg-white/60 px-2.5 py-1 text-[14px] font-[480]">
+          <span key={a} className="rounded-sm bg-white/60 px-2.5 py-1 text-[14px] font-[500]">
             {a}
           </span>
         ))}
@@ -107,13 +107,13 @@ export function PlatformAbstraction() {
     <Figure caption="플랫폼 추상화: 호출하는 쪽은 한 함수만 부르고 분기는 레이어 안에서 처리">
       <div className="flex flex-col items-center">
         <div className="rounded-md bg-ink px-5 py-3 text-white">
-          <span className="text-[15px] font-[540]">공통 화면 이동 호출</span>
+          <span className="text-[15px] font-[600]">공통 화면 이동 호출</span>
         </div>
         <span aria-hidden="true" className="py-1 text-[18px]">
           ↓
         </span>
         <div className="rounded-md bg-surface-soft px-5 py-3 text-center">
-          <p className="text-[15px] font-[540]">플랫폼 판별</p>
+          <p className="text-[15px] font-[600]">플랫폼 판별</p>
           <p className="text-body-sm">User-Agent로 판별, SSR 지원</p>
         </div>
         <span aria-hidden="true" className="py-1 text-[18px]">
@@ -125,21 +125,21 @@ export function PlatformAbstraction() {
               key={b.platform}
               className={`rounded-md p-4 text-center ${b.platform === "Web" ? "border border-ink" : "bg-block-lime"}`}
             >
-              <p className="text-[17px] font-[540]">{b.platform}</p>
+              <p className="text-[17px] font-[600]">{b.platform}</p>
               <p className="mt-1 text-body-sm">{b.how}</p>
             </li>
           ))}
         </ul>
       </div>
       <div className="mt-6 overflow-hidden rounded-md border border-hairline">
-        <div className="grid grid-cols-[1fr_1fr_1fr] border-b border-hairline bg-surface-soft text-[14px] font-[540]">
+        <div className="grid grid-cols-[1fr_1fr_1fr] border-b border-hairline bg-surface-soft text-[14px] font-[600]">
           <span className="p-3">기능</span>
           <span className="p-3">앱</span>
           <span className="p-3">웹</span>
         </div>
         {fallbacks.map((f) => (
           <div key={f.fn} className="grid grid-cols-[1fr_1fr_1fr] border-b border-hairline text-body-sm last:border-b-0">
-            <span className="p-3 font-[540]">{f.fn}</span>
+            <span className="p-3 font-[600]">{f.fn}</span>
             <span className="p-3">{f.app}</span>
             <span className="p-3">{f.web}</span>
           </div>
@@ -171,12 +171,12 @@ export function TwoStepPayment() {
           ]}
         />
         <div className="mt-3 flex flex-wrap items-center gap-2 rounded-md bg-block-lime p-4 text-[14px]">
-          <span className="mr-1 text-[15px] font-[540]">sessionStorage 단계별 상태</span>
+          <span className="mr-1 text-[15px] font-[600]">sessionStorage 단계별 상태</span>
           <span className="rounded-sm bg-white/60 px-2 py-1">1단계 결제 요청</span>
           <span aria-hidden="true">→</span>
           <span className="rounded-sm bg-white/60 px-2 py-1">1단계 결제 완료</span>
           <span aria-hidden="true">→</span>
-          <span className="font-[480]">2단계 완료 페이지에서 1단계 결제 여부 검증</span>
+          <span className="font-[500]">2단계 완료 페이지에서 1단계 결제 여부 검증</span>
         </div>
       </Figure>
 
@@ -184,7 +184,7 @@ export function TwoStepPayment() {
         <div className="overflow-hidden rounded-md border border-hairline">
           {recovery.map((r) => (
             <div key={r.when} className="grid border-b border-hairline last:border-b-0 sm:grid-cols-[220px_1fr]">
-              <span className="px-4 pt-3 text-[15px] font-[540] sm:py-3">{r.when}</span>
+              <span className="px-4 pt-3 text-[15px] font-[600] sm:py-3">{r.when}</span>
               <span className="px-4 pt-1 pb-3 text-body-sm sm:py-3">{r.action}</span>
             </div>
           ))}
