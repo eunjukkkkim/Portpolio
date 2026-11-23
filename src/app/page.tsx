@@ -168,22 +168,18 @@ export default function Home() {
       <Panel as="div" className="min-w-0 p-5 sm:p-8 xl:p-10">
         <header>
           <h1 className="text-display-xl">
-            <span className="block">화면과 구조를</span>
-            <span className="block pl-[0.9em]">함께 보는 개발자</span>
+            <span className="block">측정하고, 작게 나누고,</span>
+            <span className="block pl-[0.9em]">끝까지 적용합니다</span>
           </h1>
+          <p className="mt-6 max-w-[42em] text-[18px] font-[500] leading-[1.7]">
+            빌드 시간, 배포 시간, 작업 시간처럼 바뀐 것을 숫자로 확인하고, 운영을 멈추지 않도록 작은 단위로 나눠 고쳐 왔습니다.
+            새 시스템은 프로토타입과 부서별 리뷰, 테스트 지점을 거친 뒤에 전체로 넓혔습니다.
+          </p>
           <div className="mt-6 max-w-[46em] space-y-3 text-[16px] leading-[1.8] text-ink-soft">
-            <p className="text-ink">{base.intro}</p>
-            <details className="group">
-              <summary className="cursor-pointer list-none text-[15px] font-[600] text-accent-strong">
-                <span className="group-open:hidden">소개 더 보기</span>
-                <span className="hidden group-open:inline">접기</span>
-              </summary>
-              <div className="mt-3 space-y-3">
-                {introductionRest.map((p) => (
-                  <p key={p.slice(0, 20)}>{p}</p>
-                ))}
-              </div>
-            </details>
+            <p>{base.intro}</p>
+            {introductionRest.map((p) => (
+              <p key={p.slice(0, 20)}>{p}</p>
+            ))}
           </div>
         </header>
 

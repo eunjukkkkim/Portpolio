@@ -28,7 +28,7 @@ export function ProjectTabs({ tabs }: { tabs: TabItem[] }) {
               aria-selected={on}
               aria-controls={`tab-${t.key}`}
               onClick={() => setActive(t.key)}
-              className={`flex shrink-0 items-center gap-3 rounded-lg py-1.5 pl-1.5 pr-5 text-[15px] font-[600] transition-colors ${
+              className={`flex shrink-0 cursor-pointer items-center gap-3 rounded-lg py-1.5 pl-1.5 pr-5 text-[15px] font-[600] transition-colors ${
                 on ? "bg-accent text-white" : "bg-surface-soft text-ink hover:bg-hairline-soft"
               }`}
             >
