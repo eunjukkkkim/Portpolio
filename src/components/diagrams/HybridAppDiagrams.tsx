@@ -57,14 +57,14 @@ const sharedApis = ["로딩 완료 신호", "앱 화면 이동", "외부 브라�
 export function BridgeDiagram() {
   return (
     <Figure caption="window 객체를 매개로 한 3채널 양방향 브릿지">
-      <div className="grid items-stretch gap-3 lg:grid-cols-[1fr_2fr_1fr]">
+      <div className="grid items-stretch gap-3 @3xl:grid-cols-[1fr_2fr_1fr]">
         <div className="flex flex-col justify-center rounded-md bg-surface-soft p-5">
           <p className="text-caption">Native App</p>
           <p className="mt-2 text-[20px] font-[600]">iOS, Android</p>
         </div>
         <ul className="flex flex-col gap-2">
           {channels.map((c) => (
-            <li key={c.dir} className="rounded-md border border-ink p-3.5">
+            <li key={c.dir} className="rounded-md border border-hairline p-3.5">
               <div className="flex flex-wrap items-baseline justify-between gap-x-3">
                 <span className="text-[15px] font-[600]">{c.dir}</span>
                 <span className="text-caption normal-case">{c.obj}</span>
@@ -106,7 +106,7 @@ export function PlatformAbstraction() {
   return (
     <Figure caption="플랫폼 추상화: 호출하는 쪽은 한 함수만 부르고 분기는 레이어 안에서 처리">
       <div className="flex flex-col items-center">
-        <div className="rounded-md bg-ink px-5 py-3 text-white">
+        <div className="rounded-md bg-navy px-5 py-3 text-white">
           <span className="text-[15px] font-[600]">공통 화면 이동 호출</span>
         </div>
         <span aria-hidden="true" className="py-1 text-[18px]">
@@ -119,11 +119,11 @@ export function PlatformAbstraction() {
         <span aria-hidden="true" className="py-1 text-[18px]">
           ↓
         </span>
-        <ul className="grid w-full gap-3 sm:grid-cols-3">
+        <ul className="grid w-full gap-3 @lg:grid-cols-3">
           {branches.map((b) => (
             <li
               key={b.platform}
-              className={`rounded-md p-4 text-center ${b.platform === "Web" ? "border border-ink" : "bg-block-lime"}`}
+              className={`rounded-md p-4 text-center ${b.platform === "Web" ? "border border-hairline" : "bg-block-lime"}`}
             >
               <p className="text-[17px] font-[600]">{b.platform}</p>
               <p className="mt-1 text-body-sm">{b.how}</p>
@@ -183,9 +183,9 @@ export function TwoStepPayment() {
       <Figure caption="실패, 취소 복구 규칙: 돈만 빠져나가고 계약은 안 된 상태를 남기지 않기">
         <div className="overflow-hidden rounded-md border border-hairline">
           {recovery.map((r) => (
-            <div key={r.when} className="grid border-b border-hairline last:border-b-0 sm:grid-cols-[220px_1fr]">
-              <span className="px-4 pt-3 text-[15px] font-[600] sm:py-3">{r.when}</span>
-              <span className="px-4 pt-1 pb-3 text-body-sm sm:py-3">{r.action}</span>
+            <div key={r.when} className="grid border-b border-hairline last:border-b-0 @lg:grid-cols-[220px_1fr]">
+              <span className="px-4 pt-3 text-[15px] font-[600] @lg:py-3">{r.when}</span>
+              <span className="px-4 pt-1 pb-3 text-body-sm @lg:py-3">{r.action}</span>
             </div>
           ))}
         </div>

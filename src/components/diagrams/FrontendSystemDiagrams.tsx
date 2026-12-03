@@ -6,22 +6,22 @@ type Node = { name: string; desc: string; pain?: string; accent?: boolean };
 
 export function FlowRow({ nodes, edges }: { nodes: Node[]; edges: string[] }) {
   return (
-    <ol className="flex flex-col items-stretch lg:flex-row lg:items-start">
+    <ol className="flex flex-col items-stretch @3xl:flex-row @3xl:items-start">
       {nodes.map((n, i) => (
-        <li key={n.name} className="flex flex-col items-stretch lg:flex-1 lg:flex-row lg:items-start">
-          <div className="flex flex-col gap-2 lg:flex-1">
-            <div className={`rounded-md p-4 lg:min-h-28 ${n.accent ? "bg-block-lime" : "bg-surface-soft"}`}>
+        <li key={n.name} className="flex flex-col items-stretch @3xl:flex-1 @3xl:flex-row @3xl:items-start">
+          <div className="flex flex-col gap-2 @3xl:flex-1">
+            <div className={`rounded-md p-4 @3xl:min-h-28 ${n.accent ? "bg-block-lime" : "bg-surface-soft"}`}>
               <p className="text-[17px] font-[600]">{n.name}</p>
               <p className="mt-1 text-body-sm">{n.desc}</p>
             </div>
             {n.pain && <PainNote tilt={i % 2 ? 1.2 : -1.2}>{n.pain}</PainNote>}
           </div>
           {i < nodes.length - 1 && (
-            <div className="flex items-center justify-center gap-2 py-2 lg:w-20 lg:flex-col lg:gap-1 lg:pt-10 lg:pb-0">
-              <span aria-hidden="true" className="text-[18px] lg:hidden">
+            <div className="flex items-center justify-center gap-2 py-2 @3xl:w-20 @3xl:flex-col @3xl:gap-1 @3xl:pt-10 @3xl:pb-0">
+              <span aria-hidden="true" className="text-[18px] @3xl:hidden">
                 ↓
               </span>
-              <span aria-hidden="true" className="hidden text-[18px] lg:block">
+              <span aria-hidden="true" className="hidden text-[18px] @3xl:block">
                 →
               </span>
               <span className="text-caption">{edges[i]}</span>
@@ -94,19 +94,19 @@ const alternatives = [
 export function AlternativesDecision() {
   return (
     <Figure caption="배포 구조 대안 검토: 테스트 후 비용, 권한 범위, 배포 시간, 유지보수 기준으로 판단">
-      <ol className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+      <ol className="grid gap-3 @lg:grid-cols-2 @4xl:grid-cols-4">
         {alternatives.map((a, i) => {
           const chosen = a.verdict === "채택";
           return (
             <li
               key={a.name}
-              className={`flex flex-col rounded-md p-5 ${chosen ? "bg-block-lime ring-1 ring-inset ring-ink" : "border border-dashed border-ink/40"}`}
+              className={`flex flex-col rounded-md p-5 ${chosen ? "bg-accent-soft ring-1 ring-inset ring-accent" : "border border-dashed border-ink-soft/50"}`}
             >
               <div className="flex items-center justify-between gap-2">
                 <p className="text-caption">Option 0{i + 1}</p>
                 <span
                   className={`rounded-pill px-2.5 py-0.5 text-[13px] font-[600] ${
-                    chosen ? "bg-ink text-white" : "ring-1 ring-inset ring-ink/50"
+                    chosen ? "bg-accent-strong text-white" : "bg-surface-soft text-ink-soft"
                   }`}
                 >
                   {a.verdict}
@@ -140,33 +140,33 @@ export function TradeoffTable() {
   return (
     <Figure caption="Docker(ECR, ECS) vs Vercel: 세 가지 축의 트레이드오프">
       <div className="overflow-hidden rounded-md border border-hairline">
-        <div className="hidden grid-cols-[160px_1fr_1fr] border-b border-hairline bg-surface-soft text-[15px] font-[600] md:grid">
+        <div className="hidden grid-cols-[160px_1fr_1fr] border-b border-hairline bg-surface-soft text-[15px] font-[600] @2xl:grid">
           <span className="p-4">기준</span>
           <span className="p-4">Docker + ECR + ECS</span>
           <span className="bg-block-lime p-4">Vercel (채택)</span>
         </div>
         {tradeoffs.map((t) => (
-          <div key={t.axis} className="grid border-b border-hairline md:grid-cols-[160px_1fr_1fr]">
-            <span className="px-4 pt-4 text-[15px] font-[600] md:p-4">{t.axis}</span>
-            <span className="px-4 pt-2 text-body-sm md:p-4">
-              <span className="font-[600] md:hidden">Docker, </span>
+          <div key={t.axis} className="grid border-b border-hairline @2xl:grid-cols-[160px_1fr_1fr]">
+            <span className="px-4 pt-4 text-[15px] font-[600] @2xl:p-4">{t.axis}</span>
+            <span className="px-4 pt-2 text-body-sm @2xl:p-4">
+              <span className="font-[600] @2xl:hidden">Docker, </span>
               {t.docker}
             </span>
-            <span className="px-4 pt-1 pb-4 text-body-sm md:bg-block-lime/30 md:p-4">
-              <span className="font-[600] md:hidden">Vercel, </span>
+            <span className="px-4 pt-1 pb-4 text-body-sm @2xl:bg-block-lime/30 @2xl:p-4">
+              <span className="font-[600] @2xl:hidden">Vercel, </span>
               {t.vercel}
             </span>
           </div>
         ))}
-        <div className="grid gap-3 p-4 md:grid-cols-2 md:gap-6 md:p-5">
+        <div className="grid gap-3 p-4 @2xl:grid-cols-2 @2xl:gap-6 @2xl:p-5">
           <p className="text-body-sm">
-            <span className="mr-2 inline-flex rounded-sm px-2 py-0.5 text-[13px] font-[600] ring-1 ring-inset ring-ink/50">
+            <span className="mr-2 inline-flex rounded-sm px-2 py-0.5 text-[13px] font-[600] bg-surface-soft text-ink-soft">
               후순위로 둔 것
             </span>
             인프라 직접 제어, 규모가 커졌을 때의 잠재적인 비용 절감
           </p>
           <p className="text-body-sm">
-            <span className="mr-2 inline-flex rounded-sm bg-ink px-2 py-0.5 text-[13px] font-[600] text-white">
+            <span className="mr-2 inline-flex rounded-sm bg-accent-strong px-2 py-0.5 text-[13px] font-[600] text-white">
               우선한 것
             </span>
             당시 팀 규모와 운영 리소스에 맞는 개발 생산성, 낮은 운영 부담
@@ -190,14 +190,14 @@ const DEPLOY_MAX = 30;
 export function DeployTimeChart() {
   return (
     <Figure caption="단계별 배포 시간 (분, 캐시 무효화, 태그 생성 시간 제외)">
-      <div className="rounded-md border border-hairline p-5 md:p-6">
+      <div className="rounded-md border border-hairline p-5 @2xl:p-6">
         <ul className="space-y-4" aria-hidden="true">
           {deployTimes.map((d) => (
-            <li key={d.label} className="grid gap-1.5 md:grid-cols-[220px_1fr] md:items-center md:gap-4">
+            <li key={d.label} className="grid gap-1.5 @2xl:grid-cols-[220px_1fr] @2xl:items-center @2xl:gap-4">
               <span className={`text-body-sm ${d.final ? "font-[700]" : ""}`}>{d.label}</span>
               <div className="flex items-center gap-3" title={`${d.label}: ${d.text}`}>
                 <div
-                  className={`h-4 rounded-r-[4px] ${d.final ? "bg-ink" : "bg-ink/25"}`}
+                  className={`h-4 rounded-r-[4px] ${d.final ? "bg-accent-strong" : "bg-accent/30"}`}
                   style={{ width: `${(d.value / DEPLOY_MAX) * 100}%`, minWidth: 8 }}
                 />
                 <span className={`shrink-0 text-[14px] ${d.final ? "font-[700]" : "font-[500]"}`}>{d.text}</span>
@@ -232,31 +232,31 @@ const BUNDLE_MAX = 500;
 export function BundleChart() {
   return (
     <Figure caption="빌드 결과 번들 크기 전후 비교 (kB, yarn build 출력 기준)">
-      <div className="rounded-md border border-hairline p-5 md:p-6">
+      <div className="rounded-md border border-hairline p-5 @2xl:p-6">
         <div className="flex justify-end">
           <ul className="flex gap-4 text-[14px]" aria-label="범례">
             <li className="flex items-center gap-2">
-              <span className="inline-block h-3 w-5 rounded-r-[3px] border border-ink" /> Before
+              <span className="inline-block h-3 w-5 rounded-r-[3px] bg-hairline" /> Before
             </li>
             <li className="flex items-center gap-2">
-              <span className="inline-block h-3 w-5 rounded-r-[3px] bg-ink" /> After
+              <span className="inline-block h-3 w-5 rounded-r-[3px] bg-accent-strong" /> After
             </li>
           </ul>
         </div>
         <ul className="mt-5 space-y-5" aria-hidden="true">
           {bundles.map((b) => (
-            <li key={b.label} className="grid gap-2 md:grid-cols-[220px_1fr] md:items-center md:gap-4">
+            <li key={b.label} className="grid gap-2 @2xl:grid-cols-[220px_1fr] @2xl:items-center @2xl:gap-4">
               <span className="text-body-sm">{b.label}</span>
               <div className="space-y-[2px]">
                 <div className="flex items-center gap-3" title={`${b.label} Before: ${b.before}kB`}>
                   <div
-                    className="h-3.5 rounded-r-[4px] border border-ink"
+                    className="h-3.5 rounded-r-[4px] bg-hairline"
                     style={{ width: `${(b.before / BUNDLE_MAX) * 85}%` }}
                   />
                   <span className="text-[14px] font-[500]">{b.before}</span>
                 </div>
                 <div className="flex items-center gap-3" title={`${b.label} After: ${b.after}kB`}>
-                  <div className="h-3.5 rounded-r-[4px] bg-ink" style={{ width: `${(b.after / BUNDLE_MAX) * 85}%` }} />
+                  <div className="h-3.5 rounded-r-[4px] bg-accent-strong" style={{ width: `${(b.after / BUNDLE_MAX) * 85}%` }} />
                   <span className="text-[14px] font-[700]">
                     {b.after} <span className="font-[500]">(−{Math.round((1 - b.after / b.before) * 100)}%)</span>
                   </span>
@@ -298,7 +298,7 @@ export const frontendSystemDiagrams = {
     </div>
   ),
   results: (
-    <div className="grid gap-8 xl:grid-cols-2">
+    <div className="grid gap-8 @5xl:grid-cols-2">
       <DeployTimeChart />
       <BundleChart />
     </div>

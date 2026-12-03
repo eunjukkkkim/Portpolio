@@ -14,7 +14,7 @@ const screens = [
 export function ScreenMap() {
   return (
     <Figure caption="화면 구성: 실시간 확인부터 분석, 공유, 기준 설정까지">
-      <ol className="grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
+      <ol className="grid gap-3 @lg:grid-cols-2 @4xl:grid-cols-5">
         {screens.map((s, i) => (
           <li key={s.name} className={`rounded-md p-4 ${i === 3 ? "bg-block-lime" : "bg-surface-soft"}`}>
             <p className="text-caption">0{i + 1}</p>
@@ -42,7 +42,7 @@ export function FsdLayers() {
         {layers.map((l, i) => (
           <li
             key={l.name}
-            className="grid items-center gap-2 rounded-md bg-surface-soft p-3.5 sm:grid-cols-[140px_1fr]"
+            className="grid items-center gap-2 rounded-md bg-surface-soft p-3.5 @lg:grid-cols-[140px_1fr]"
             style={{ marginLeft: `${i * 2}%`, marginRight: `${i * 2}%` }}
           >
             <code className="text-[16px] font-[600]">{l.name}</code>

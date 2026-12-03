@@ -30,7 +30,7 @@ export function AuditCategories() {
   const total = categories.reduce((n, c) => n + c.count, 0);
   return (
     <Figure caption={`직접 사용, 테스트하며 정리한 UI/UX 개선 과제 ${total}건: 영역별 분류와 대표 사례`}>
-      <ol className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+      <ol className="grid gap-3 @lg:grid-cols-2 @4xl:grid-cols-4">
         {categories.map((c) => (
           <li key={c.name} className="flex flex-col rounded-md bg-surface-soft p-5">
             <div className="flex items-baseline justify-between gap-2">

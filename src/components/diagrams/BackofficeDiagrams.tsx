@@ -27,13 +27,13 @@ export function PermissionMapping() {
             { name: "권한 코드 ↔ URL 매핑", desc: "코드별 접근 가능 URL을 하나의 상수로 관리", accent: true },
           ]}
         />
-        <div className="mt-3 grid gap-3 md:grid-cols-2">
-          <div className="rounded-md border border-ink p-4">
+        <div className="mt-3 grid gap-3 @2xl:grid-cols-2">
+          <div className="rounded-md border border-hairline p-4">
             <p className="text-caption">파생 1</p>
             <p className="mt-2 text-[17px] font-[600]">middleware: URL 접근 판단</p>
             <p className="mt-1 text-body-sm">허용 URL 목록에 없으면 403, 로그인 직후에는 허용된 첫 URL로 진입</p>
           </div>
-          <div className="rounded-md border border-ink p-4">
+          <div className="rounded-md border border-hairline p-4">
             <p className="text-caption">파생 2</p>
             <p className="mt-2 text-[17px] font-[600]">LNB: 메뉴 필터링</p>
             <p className="mt-1 text-body-sm">같은 권한 코드가 있는 메뉴만 렌더링, 클릭 시 해당 코드의 대표 URL로 이동</p>

@@ -1,7 +1,5 @@
 import type { Metadata } from "next";
 import { Outfit } from "next/font/google";
-import { SideNav } from "@/components/ds/SideNav";
-import { Footer } from "@/components/Footer";
 import { profile } from "@/data/resume";
 import "./globals.css";
 
@@ -32,11 +30,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         />
       </head>
       <body>
-        <SideNav />
-        <div className="lg:pl-[96px]">
-          <main>{children}</main>
-          <Footer />
-        </div>
+        <main>{children}</main>
       </body>
     </html>
   );

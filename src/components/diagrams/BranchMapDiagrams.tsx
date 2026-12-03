@@ -13,7 +13,7 @@ const journey = [
 export function JourneyDiagram() {
   return (
     <Figure caption="계약 후 내 유닛을 찾기까지의 사용자 여정 (AS-IS)">
-      <ol className="grid gap-3 md:grid-cols-4">
+      <ol className="grid gap-3 @lg:grid-cols-2 @4xl:grid-cols-4">
         {journey.map((s, i) => (
           <li key={s.title} className="relative flex flex-col">
             <div className="rounded-md bg-surface-soft p-4">
@@ -31,7 +31,7 @@ export function JourneyDiagram() {
               </p>
             )}
             {i < journey.length - 1 && (
-              <span aria-hidden="true" className="absolute top-8 -right-3 z-10 hidden text-[15px] md:block">
+              <span aria-hidden="true" className="absolute top-8 -right-3 z-10 hidden text-[15px] @4xl:block">
                 →
               </span>
             )}
@@ -64,8 +64,8 @@ function Units({ highlight }: { highlight: boolean }) {
             y={y}
             width={UW}
             height={UH}
-            fill={isTarget ? "#000" : highlight ? "#fff" : "#e9e9e6"}
-            stroke={highlight ? "#000" : "#bdbdb8"}
+            fill={isTarget ? "#2f6fd0" : highlight ? "#fff" : "#e5e7eb"}
+            stroke={highlight ? "#2f6fd0" : "#c3c8d0"}
             strokeWidth={highlight ? 0.8 : 0.6}
           />,
         );
@@ -79,7 +79,7 @@ export function MapBeforeAfter() {
   const tx = COLS[TARGET.col] + TARGET.sub * UW;
   const ty = 44 + TARGET.row * UH;
   return (
-    <div className="grid gap-6 md:grid-cols-2">
+    <div className="grid gap-6 @2xl:grid-cols-2">
       <Figure caption="이미지 지점맵: 번호와 위치가 분리됨">
         <div className="rounded-md border border-hairline p-4">
           <p className="mb-3 inline-flex rounded-sm bg-surface-soft px-2.5 py-1 text-[14px] font-[500]">
@@ -87,10 +87,10 @@ export function MapBeforeAfter() {
           </p>
           <svg viewBox="0 0 300 230" className="w-full" role="img" aria-label="유닛이 표시되지 않은 흐릿한 이미지 지점맵">
             <g style={{ filter: "blur(0.7px)" }}>
-              <rect x="20" y="24" width="260" height="180" fill="#f7f7f5" stroke="#9a9a96" strokeWidth="1.2" />
+              <rect x="20" y="24" width="260" height="180" fill="#f5f6f8" stroke="#c3c8d0" strokeWidth="1.2" />
               <Units highlight={false} />
             </g>
-            <text x="150" y="222" textAnchor="middle" fontSize="10" fill="#000">
+            <text x="150" y="222" textAnchor="middle" fontSize="10" fill="#6b7280">
               S07은 어디에 있지?
             </text>
           </svg>
@@ -98,18 +98,18 @@ export function MapBeforeAfter() {
       </Figure>
 
       <Figure caption="데이터화된 SVG 지점맵: 유닛 데이터를 매핑해 내 유닛 위치를 직접 표현">
-        <div className="rounded-md border border-ink p-4">
+        <div className="rounded-md border border-accent p-4">
           <p className="mb-3 inline-flex rounded-sm bg-block-lime px-2.5 py-1 text-[14px] font-[500]">
             유닛 데이터 매핑, 위치 하이라이트
           </p>
           <svg viewBox="0 0 300 230" className="w-full" role="img" aria-label="내 유닛 위치가 하이라이트된 SVG 지점맵">
-            <rect x="20" y="24" width="260" height="180" fill="#fff" stroke="#000" strokeWidth="1.4" />
+            <rect x="20" y="24" width="260" height="180" fill="#fff" stroke="#2f6fd0" strokeWidth="1.4" />
             <Units highlight />
             <text x={tx + UW / 2} y={ty + 13.5} textAnchor="middle" fontSize="8" fontWeight="700" fill="#fff">
               S07
             </text>
             <g transform={`translate(${tx + UW + 4}, ${ty - 18})`}>
-              <rect width="50" height="16" rx="8" fill="#000" />
+              <rect width="50" height="16" rx="8" fill="#2f6fd0" />
               <text x="25" y="11" textAnchor="middle" fontSize="8" fill="#fff">
                 내 유닛
               </text>
@@ -140,9 +140,9 @@ export function ResourceFlowDiagram() {
   return (
     <div className="space-y-12">
       <Figure caption="AS-IS: 부서, 도구별로 흩어진 지점맵 리소스">
-        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="grid gap-3 @lg:grid-cols-2 @4xl:grid-cols-4">
           {sources.map((s) => (
-            <div key={s.name} className="rounded-md border border-dashed border-ink/40 p-4">
+            <div key={s.name} className="rounded-md border border-dashed border-ink-soft/50 p-4">
               <p className="text-eyebrow">{s.name}</p>
               <p className="mt-2 text-body-sm">{s.desc}</p>
             </div>
@@ -154,19 +154,19 @@ export function ResourceFlowDiagram() {
       </Figure>
 
       <Figure caption="TO-BE: 하나의 원천에서 관리하고 어디서든 가져다 쓰는 구조">
-        <ol className="flex flex-col items-stretch gap-0 lg:flex-row lg:items-center">
+        <ol className="flex flex-col items-stretch gap-0 @3xl:flex-row @3xl:items-center">
           {flow.map((n, i) => (
-            <li key={n.name} className="flex flex-col items-stretch lg:flex-1 lg:flex-row lg:items-center">
-              <div className={`rounded-md p-4 lg:min-h-32 lg:flex-1 ${n.tone}`}>
+            <li key={n.name} className="flex flex-col items-stretch @3xl:flex-1 @3xl:flex-row @3xl:items-center">
+              <div className={`rounded-md p-4 @3xl:min-h-32 @3xl:flex-1 ${n.tone}`}>
                 <p className="text-[17px] font-[600]">{n.name}</p>
                 <p className="mt-1 text-body-sm">{n.desc}</p>
               </div>
               {i < flow.length - 1 && (
-                <div className="flex items-center justify-center gap-2 py-2 lg:w-20 lg:flex-col lg:gap-1 lg:py-0">
-                  <span aria-hidden="true" className="text-[18px] lg:hidden">
+                <div className="flex items-center justify-center gap-2 py-2 @3xl:w-20 @3xl:flex-col @3xl:gap-1 @3xl:py-0">
+                  <span aria-hidden="true" className="text-[18px] @3xl:hidden">
                     ↓
                   </span>
-                  <span aria-hidden="true" className="hidden text-[18px] lg:block">
+                  <span aria-hidden="true" className="hidden text-[18px] @3xl:block">
                     →
                   </span>
                   <span className="text-caption">{flowEdges[i]}</span>

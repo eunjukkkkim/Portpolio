@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getProject, projects } from "@/data/resume";
-import { Chip, ColorBlock, Container, Eyebrow } from "@/components/ui";
+import { Panel, SectionHead, StatTile, Tag } from "@/components/ds";
 import { branchMapDiagrams } from "@/components/diagrams/BranchMapDiagrams";
 import { frontendSystemDiagrams } from "@/components/diagrams/FrontendSystemDiagrams";
 import { hybridAppDiagrams } from "@/components/diagrams/HybridAppDiagrams";
@@ -48,16 +48,11 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   return project ? { title: project.title, description: project.summary } : {};
 }
 
-function BulletList({ items, inverse = false }: { items: string[]; inverse?: boolean }) {
+function BulletList({ items }: { items: string[] }) {
   return (
-    <ul className="space-y-3 text-body-lg">
+    <ul className="space-y-2.5 text-[16px] leading-[1.8]">
       {items.map((it) => (
-        <li
-          key={it}
-          className={`relative pl-5 before:absolute before:left-0 before:top-[0.75em] before:size-1.5 before:rounded-full ${
-            inverse ? "before:bg-white" : "before:bg-ink"
-          }`}
-        >
+        <li key={it} className="relative pl-4 before:absolute before:left-0 before:top-[0.75em] before:size-1.5 before:rounded-full before:bg-accent">
           {it}
         </li>
       ))}
@@ -72,56 +67,77 @@ export default async function ProjectPage({ params }: Params) {
   const idx = projects.findIndex((p) => p.slug === project.slug);
   const prev = projects[idx - 1];
   const next = projects[idx + 1];
-  const inverse = false;
-  const hasMetrics = !!project.metrics?.length;
   const diagrams = projectDiagrams[project.slug] ?? {};
 
   return (
-    <article>
-      {/* Header */}
-      <Container className="pt-10 pb-14 md:pt-14 md:pb-20">
-        <Link href="/#projects" className="no-print inline-flex min-h-10 items-center gap-2 text-[15px] text-ink-soft hover:text-ink hover:underline">
+    <div className="mx-auto grid max-w-[1440px] gap-6 p-4 sm:p-6 lg:grid-cols-[340px_minmax(0,1fr)] lg:p-8 xl:grid-cols-[360px_minmax(0,1fr)]">
+      <aside className="contents lg:sticky lg:top-8 lg:block lg:space-y-6 lg:self-start">
+        <Link
+          href="/#projects"
+          className="no-print order-1 inline-flex min-h-10 justify-self-start lg:order-none items-center gap-2 rounded-pill bg-paper px-4 text-[15px] font-[500] shadow-[var(--shadow-panel)] hover:text-accent-strong"
+        >
           <span aria-hidden="true">←</span> 전체 프로젝트
         </Link>
-        <Eyebrow className="mt-10">
-          {project.company}
-        </Eyebrow>
-        <h1 className="mt-4 max-w-[22em] text-display-xl">{project.title}</h1>
-        <p className="mt-6 max-w-[40em] text-body-lg text-ink-soft">{project.summary}</p>
-      </Container>
 
-      {/* Key results 또는 역할 요약 */}
-      <ColorBlock color={project.color}>
-        <Eyebrow>{hasMetrics ? "결과" : "한 일"}</Eyebrow>
-        {hasMetrics ? (
-          <dl className="mt-8 grid gap-x-10 sm:grid-cols-2 lg:grid-cols-3">
-            {project.metrics!.map((m) => (
-              <div key={m.label} className={`border-t py-6 ${inverse ? "border-white/30" : "border-ink"}`}>
-                <dt className="text-body-sm font-[500]">{m.label}</dt>
-                <dd className="mt-3 flex flex-wrap items-baseline gap-x-3">
-                  {m.before && (
-                    <span className="text-[20px] text-ink-soft line-through decoration-1">{m.before}</span>
-                  )}
-                  {m.before && <span aria-hidden="true">→</span>}
-                  <span className="text-[clamp(30px,3.4vw,40px)] font-[600] leading-none text-accent">{m.after}</span>
+        {project.metrics && project.metrics.length > 0 && (
+          <div className="order-2 grid grid-cols-2 gap-3 lg:order-none">
+            {project.metrics.map((m) => (
+              <StatTile key={m.label} value={m.after} label={m.label} note={m.before ? `${m.before}에서` : undefined} />
+            ))}
+          </div>
+        )}
+
+        <Panel className="order-4 p-5 lg:order-none" as="div">
+          <SectionHead title="기술 스택" />
+          <dl className="space-y-4">
+            {project.stack.map((s) => (
+              <div key={s.category}>
+                <dt className="text-[13px] font-[600] text-ink-soft">{s.category}</dt>
+                <dd className="mt-2 flex flex-wrap gap-1.5">
+                  {s.items.map((t) => (
+                    <span key={t} className="rounded-pill bg-surface-soft px-3 py-1 text-[13px]">
+                      {t}
+                    </span>
+                  ))}
                 </dd>
               </div>
             ))}
           </dl>
-        ) : (
-          <div className="mt-8 max-w-4xl">
-            <BulletList items={project.highlights} inverse={inverse} />
-          </div>
-        )}
-      </ColorBlock>
+        </Panel>
 
-      <Container className="py-20 md:py-24">
-        <div className="space-y-20">
+        {(prev || next) && (
+          <nav aria-label="다른 프로젝트" className="no-print order-5 lg:order-none">
+            <Panel className="space-y-2 p-5" as="div">
+              {prev && (
+                <Link href={`/projects/${prev.slug}/`} className="block rounded-md bg-surface-soft px-4 py-3 hover:bg-accent-soft">
+                  <span className="block text-[13px] text-ink-soft">← 이전 프로젝트</span>
+                  <span className="mt-0.5 block text-[15px] font-[600]">{prev.title}</span>
+                </Link>
+              )}
+              {next && (
+                <Link href={`/projects/${next.slug}/`} className="block rounded-md bg-surface-soft px-4 py-3 hover:bg-accent-soft">
+                  <span className="block text-[13px] text-ink-soft">다음 프로젝트 →</span>
+                  <span className="mt-0.5 block text-[15px] font-[600]">{next.title}</span>
+                </Link>
+              )}
+            </Panel>
+          </nav>
+        )}
+      </aside>
+
+      <Panel as="article" className="@container order-3 min-w-0 lg:order-none p-5 sm:p-8 xl:p-10">
+        <header>
+          <Tag>{project.company}</Tag>
+          <h1 className="mt-4 max-w-[22em] text-[clamp(28px,3vw,40px)] font-[700] leading-[1.3] tracking-[-0.02em]">{project.title}</h1>
+          <p className="mt-4 max-w-[42em] text-[17px] leading-[1.8] text-ink-soft">{project.summary}</p>
+        </header>
+
+        <div className="mt-12 space-y-14">
           {project.background && (
-            <section className="space-y-10">
-              <div className="grid gap-6 md:grid-cols-[240px_1fr] md:gap-10">
-                <h2 className="text-headline">시작 배경</h2>
-                <div className="space-y-5 text-body-lg">
+            <section className="space-y-8">
+              <div>
+                <SectionHead title="시작 배경" />
+                <div className="max-w-[46em] space-y-4 text-[16px] leading-[1.8]">
                   {project.background.map((p) => (
                     <p key={p.slice(0, 16)}>{p}</p>
                   ))}
@@ -132,16 +148,16 @@ export default async function ProjectPage({ params }: Params) {
           )}
 
           {project.goals && (
-            <section className="grid gap-6 md:grid-cols-[240px_1fr] md:gap-10">
-              <h2 className="text-headline">단기, 장기 목표</h2>
+            <section>
+              <SectionHead title="단기, 장기 목표" />
               <div className="grid gap-4 md:grid-cols-2">
                 {project.goals.map((g) => (
-                  <div key={g.label} className="flex flex-col rounded-lg border border-ink p-6">
-                    <p className="text-eyebrow">{g.label}</p>
+                  <div key={g.label} className="flex flex-col rounded-lg bg-surface-soft p-6">
+                    <Tag tone="gray">{g.label}</Tag>
                     <p className="mt-3 text-headline">{g.goal}</p>
-                    <ul className="mt-5 space-y-2 border-t border-hairline pt-5 text-body">
+                    <ul className="mt-5 space-y-2 border-t border-hairline pt-5 text-[15px] leading-relaxed">
                       {g.approach.map((a) => (
-                        <li key={a} className="relative pl-4 before:absolute before:left-0 before:top-[0.8em] before:size-1 before:rounded-full before:bg-ink">
+                        <li key={a} className="relative pl-4 before:absolute before:left-0 before:top-[0.7em] before:size-1.5 before:rounded-full before:bg-accent">
                           {a}
                         </li>
                       ))}
@@ -152,44 +168,42 @@ export default async function ProjectPage({ params }: Params) {
             </section>
           )}
 
-          {hasMetrics && (
-            <section className="grid gap-6 md:grid-cols-[240px_1fr] md:gap-10">
-              <h2 className="text-headline">역할 & 주요 작업</h2>
-              <BulletList items={project.highlights} />
-            </section>
-          )}
+          <section>
+            <SectionHead title="역할과 주요 작업" />
+            <BulletList items={project.highlights} />
+          </section>
 
           {project.asIs && project.toBe && (
-            <section className="space-y-12">
-            <div className="grid gap-6 md:grid-cols-[240px_1fr] md:gap-10">
-              <h2 className="text-headline">문제 정의 → 해결</h2>
-              <div className="grid gap-4 lg:grid-cols-2">
-                <div className="rounded-lg bg-surface-soft p-6 md:p-8">
-                  <p className="text-eyebrow">AS-IS</p>
-                  <ul className="mt-5 space-y-3 text-body">
-                    {project.asIs.map((t) => (
-                      <li key={t}>{t}</li>
-                    ))}
-                  </ul>
-                </div>
-                <div className="rounded-lg border border-ink p-6 md:p-8">
-                  <p className="text-eyebrow">TO-BE</p>
-                  <ul className="mt-5 space-y-3 text-body">
-                    {project.toBe.map((t) => (
-                      <li key={t}>{t}</li>
-                    ))}
-                  </ul>
+            <section className="space-y-8">
+              <div>
+                <SectionHead title="문제 정의 → 해결" />
+                <div className="grid gap-4 lg:grid-cols-2">
+                  <div className="rounded-lg bg-surface-soft p-6">
+                    <Tag tone="gray">AS-IS</Tag>
+                    <ul className="mt-4 space-y-3 text-[15px] leading-relaxed">
+                      {project.asIs.map((t) => (
+                        <li key={t}>{t}</li>
+                      ))}
+                    </ul>
+                  </div>
+                  <div className="rounded-lg bg-accent-soft p-6">
+                    <Tag>TO-BE</Tag>
+                    <ul className="mt-4 space-y-3 text-[15px] leading-relaxed">
+                      {project.toBe.map((t) => (
+                        <li key={t}>{t}</li>
+                      ))}
+                    </ul>
+                  </div>
                 </div>
               </div>
-            </div>
-            {diagrams.problem}
+              {diagrams.problem}
             </section>
           )}
 
           {project.sections?.map((s) => (
-            <section key={s.title} className="space-y-10">
-              <div className="grid gap-6 md:grid-cols-[240px_1fr] md:gap-10">
-                <h2 className="text-headline">{s.title}</h2>
+            <section key={s.title} className="space-y-8">
+              <div>
+                <SectionHead title={s.title} />
                 <BulletList items={s.items} />
               </div>
               {diagrams.sections?.[s.title]}
@@ -198,26 +212,21 @@ export default async function ProjectPage({ params }: Params) {
 
           {diagrams.results && (
             <section>
-              <h2 className="text-headline">개선 결과</h2>
-              <div className="mt-8">{diagrams.results}</div>
+              <SectionHead title="개선 결과" />
+              {diagrams.results}
             </section>
           )}
 
           {project.timeline && (
             <section>
-              <h2 className="text-headline">진행 과정</h2>
-              <ol className="mt-8 grid gap-6 border-t-2 border-ink sm:grid-cols-2 lg:grid-cols-4">
+              <SectionHead title="진행 과정" />
+              <ol className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
                 {project.timeline.map((t, i) => (
-                  <li key={t.phase} className="relative pt-6">
-                    <span
-                      aria-hidden="true"
-                      className={`absolute -top-[7px] left-0 size-3 rounded-full ${
-                        i === project.timeline!.length - 1 ? "bg-block-lime ring-2 ring-ink" : "bg-ink"
-                      }`}
-                    />
-                    <p className="text-caption">{t.phase}</p>
-                    <p className="mt-2 text-card-title">{t.title}</p>
-                    <ul className="mt-3 space-y-2 text-body-sm">
+                  <li key={t.phase} className="rounded-lg bg-surface-soft p-5">
+                    <span className="text-number grid size-8 place-items-center rounded-full bg-accent text-[14px] text-white">{i + 1}</span>
+                    <p className="mt-3 text-[13px] text-ink-soft">{t.phase}</p>
+                    <p className="mt-1 text-[17px] font-[700] leading-snug">{t.title}</p>
+                    <ul className="mt-3 space-y-1.5 text-[14px] leading-relaxed">
                       {t.items.map((it) => (
                         <li key={it}>{it}</li>
                       ))}
@@ -227,41 +236,8 @@ export default async function ProjectPage({ params }: Params) {
               </ol>
             </section>
           )}
-
-          <section className="grid gap-6 md:grid-cols-[240px_1fr] md:gap-10">
-            <h2 className="text-headline">기술 스택</h2>
-            <dl className="border-t border-ink">
-              {project.stack.map((s) => (
-                <div key={s.category} className="grid gap-3 border-b border-hairline py-5 sm:grid-cols-[180px_1fr]">
-                  <dt className="text-caption pt-1.5">{s.category}</dt>
-                  <dd className="flex flex-wrap gap-2">
-                    {s.items.map((t) => (
-                      <Chip key={t}>{t}</Chip>
-                    ))}
-                  </dd>
-                </div>
-              ))}
-            </dl>
-          </section>
         </div>
-
-        <nav aria-label="다른 프로젝트" className="no-print mt-24 grid gap-4 border-t border-ink pt-8 sm:grid-cols-2">
-          {prev ? (
-            <Link href={`/projects/${prev.slug}/`} className="group rounded-lg p-4 hover:bg-surface-soft">
-              <p className="text-caption">← 이전 프로젝트</p>
-              <p className="mt-2 text-[19px] font-[600]">{prev.title}</p>
-            </Link>
-          ) : (
-            <span />
-          )}
-          {next && (
-            <Link href={`/projects/${next.slug}/`} className="group rounded-lg p-4 text-right hover:bg-surface-soft">
-              <p className="text-caption">다음 프로젝트 →</p>
-              <p className="mt-2 text-[19px] font-[600]">{next.title}</p>
-            </Link>
-          )}
-        </nav>
-      </Container>
-    </article>
+      </Panel>
+    </div>
   );
 }

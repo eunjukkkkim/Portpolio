@@ -3,21 +3,22 @@ import {
   certifications,
   companies,
   education,
+  highSchool,
   getCoreProject,
   getProject,
   getRole,
-  introductionRest,
   personalProject,
   profile,
+  siteIntroduction,
+  siteStrengths,
   projects,
   skills,
   type CoreProject,
 } from "@/data/resume";
-import { IconChip, Panel, SectionHead, StatTile, Tag } from "@/components/ds";
-import { ProjectTabs } from "@/components/ds/ProjectTabs";
-import { Icon, type IconName } from "@/components/ds/icons";
+import { IconChip, Panel, SectionHead, Tag } from "@/components/ds";
+import type { IconName } from "@/components/ds/icons";
 import { ProjectCard } from "@/components/ProjectCard";
-import { LinkTile, TextLink } from "@/components/ui";
+import { LinkTile } from "@/components/ui";
 
 const base = getRole("base")!;
 const core = base.projectKeys.map((k) => getCoreProject(k)!);
@@ -98,92 +99,91 @@ function ProjectGrid({ items }: { items: typeof projects }) {
 }
 
 export default function Home() {
-  const coreDetails = core.map((c) => getProject(c.detailSlug!)!);
   return (
     <div className="mx-auto grid max-w-[1440px] gap-6 p-4 sm:p-6 lg:grid-cols-[340px_minmax(0,1fr)] lg:p-8 xl:grid-cols-[360px_minmax(0,1fr)]">
       <aside className="space-y-6 lg:sticky lg:top-8 lg:self-start">
-        <div>
-          <p className="text-[28px] font-[700] leading-tight tracking-[-0.02em]">안녕하세요, {profile.name}입니다</p>
-          <p className="mt-1 text-[16px] text-ink-soft">프론트엔드 개발자</p>
-        </div>
-
         <div className="relative pr-10">
           <div className="absolute inset-y-3 right-0 w-[72%] rotate-[4deg] rounded-xl bg-hairline" aria-hidden="true" />
-          <div className="relative rounded-xl bg-accent p-6 text-white shadow-[0_12px_30px_rgb(47_111_208/0.25)]">
-            <p className="text-[13px] text-white/80">경력</p>
-            <p className="text-number mt-1 text-[34px] leading-none">{profile.totalCareer}</p>
-            <p className="mt-6 text-[14px] text-white/85">최근: 세컨신드롬 프론트엔드 리드</p>
-            <p className="mt-1 text-[18px] font-[700]">{profile.name}</p>
+          <div className="relative rounded-xl bg-accent-strong p-6 text-white shadow-[0_12px_30px_rgb(47_111_208/0.25)]">
+            <h1 className="text-[28px] font-[700] leading-tight tracking-[-0.02em]">{profile.name}</h1>
+            <p className="mt-1 text-[15px] text-white/90">
+              경력 <span className="text-number">{profile.totalCareer}</span>
+            </p>
+            <dl className="mt-5 space-y-1 text-[14px]">
+              <div className="flex gap-3">
+                <dt className="w-10 shrink-0 text-white/75">이메일</dt>
+                <dd className="min-w-0 break-all">
+                  <a href={`mailto:${profile.email}`} className="font-[500] underline decoration-white/50 hover:decoration-white">
+                    {profile.email}
+                  </a>
+                </dd>
+              </div>
+              <div className="flex gap-3">
+                <dt className="w-10 shrink-0 text-white/75">전화</dt>
+                <dd>
+                  <a href={`tel:${profile.phone.replace(/\s/g, "")}`} className="font-[500] underline decoration-white/50 hover:decoration-white">
+                    {profile.phone}
+                  </a>
+                </dd>
+              </div>
+            </dl>
+            <p className="mt-5 text-[14px] text-white/75" id="card-stack">기술 스택</p>
+            <ul className="mt-1.5 flex flex-wrap gap-1.5" aria-labelledby="card-stack">
+              {["React", "Next.js", "TypeScript", "TanStack Query", "Java", "SQL", "AWS", "Supabase"].map((t) => (
+                <li key={t} className="rounded-pill bg-white/15 px-3 py-1 text-[13px] font-[500]">
+                  {t}
+                </li>
+              ))}
+            </ul>
+            <dl className="mt-5 space-y-3 text-[14px]">
+              <div>
+                <dt className="text-white/75">학력</dt>
+                {[...education, highSchool].map((e) => (
+                  <dd key={e.name} className="mt-1.5">
+                    <span className="text-number block text-[13px] text-white/75">{e.period}</span>
+                    {e.name} {e.major}
+                  </dd>
+                ))}
+              </div>
+              <div>
+                <dt className="text-white/75">자격증</dt>
+                {certifications.map((c) => (
+                  <dd key={c.name} className="mt-0.5 flex items-baseline justify-between gap-3">
+                    {c.name}
+                    <span className="text-number text-[13px] text-white/75">{c.date}</span>
+                  </dd>
+                ))}
+              </div>
+            </dl>
           </div>
         </div>
-
-        <div className="grid grid-cols-2 gap-3">
-          <StatTile value="27초" label="빌드 시간" note="64초에서" />
-          <StatTile value="3분 이내" label="배포 시간" note="13분대에서" />
-          <StatTile value="30분" label="지점맵 작업" note="약 2시간에서" />
-          <StatTile value="약 100개" label="지점맵 적용 지점" />
-        </div>
-
-        <Panel className="p-5" as="div">
-          <SectionHead title="최근 활동" />
-          <ul className="space-y-2">
-            {[
-              { title: "차곡차곡 v1.2.0 출시", note: "2026.11, 일본어 지원", href: personalProject.links.detail },
-              { title: "경기도서관 관리자 대시보드", note: "2025.10 – 2026.01, 프리랜서", href: "/projects/library-dashboard/" },
-            ].map((a) => (
-              <li key={a.title}>
-                <Link href={a.href} className="flex items-center justify-between gap-3 rounded-md bg-surface-soft px-4 py-3 hover:bg-accent-soft">
-                  <span>
-                    <span className="block text-[15px] font-[600]">{a.title}</span>
-                    <span className="block text-[13px] text-ink-soft">{a.note}</span>
-                  </span>
-                  <span className="grid size-7 shrink-0 place-items-center rounded-full bg-success text-white">
-                    <Icon.check />
-                  </span>
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </Panel>
-
-        <Panel className="p-5" as="div" id="contact">
-          <SectionHead title="연락처" />
-          <dl className="space-y-1 text-[14px]">
-            <div className="flex gap-3">
-              <dt className="w-12 shrink-0 text-ink-soft">이메일</dt>
-              <dd>
-                <TextLink href={`mailto:${profile.email}`}>{profile.email}</TextLink>
-              </dd>
-            </div>
-            <div className="flex gap-3">
-              <dt className="w-12 shrink-0 text-ink-soft">전화</dt>
-              <dd>
-                <TextLink href={`tel:${profile.phone.replace(/\s/g, "")}`}>{profile.phone}</TextLink>
-              </dd>
-            </div>
-          </dl>
-        </Panel>
       </aside>
 
       <Panel as="div" className="min-w-0 p-5 sm:p-8 xl:p-10">
-        <header>
-          <h1 className="text-display-xl">
-            <span className="block">측정하고, 작게 나누고,</span>
-            <span className="block pl-[0.9em]">끝까지 적용합니다</span>
-          </h1>
-          <p className="mt-6 max-w-[42em] text-[18px] font-[500] leading-[1.7]">
-            빌드 시간, 배포 시간, 작업 시간처럼 바뀐 것을 숫자로 확인하고, 운영을 멈추지 않도록 작은 단위로 나눠 고쳐 왔습니다.
-            새 시스템은 프로토타입과 부서별 리뷰, 테스트 지점을 거친 뒤에 전체로 넓혔습니다.
-          </p>
-          <div className="mt-6 max-w-[46em] space-y-3 text-[16px] leading-[1.8] text-ink-soft">
-            <p>{base.intro}</p>
-            {introductionRest.map((p) => (
+        <section aria-labelledby="intro">
+          <SectionHead title="소개" id="intro" />
+          <div className="max-w-[46em] space-y-3 text-[16px] leading-[1.8]">
+            {siteIntroduction.map((p) => (
               <p key={p.slice(0, 20)}>{p}</p>
             ))}
           </div>
-        </header>
+          <div className="mt-8 grid gap-x-10 gap-y-7 md:grid-cols-2">
+            {siteStrengths.map((g) => (
+              <div key={g.title}>
+                <h3 className="text-[16px] font-[700]">{g.title}</h3>
+                <ul className="mt-2.5 space-y-1.5 text-[15px] leading-relaxed">
+                  {g.items.map((it) => (
+                    <li key={it} className="relative pl-4 before:absolute before:left-0 before:top-[0.7em] before:size-1.5 before:rounded-full before:bg-accent">
+                      {it}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+        </section>
 
-        <section className="mt-12" aria-labelledby="core">
+        <section className="mt-12 scroll-mt-8" id="projects" aria-labelledby="core">
           <SectionHead title="핵심 프로젝트" id="core" />
           <ol className="-mx-5 flex gap-4 overflow-x-auto px-5 pb-2 sm:mx-0 sm:grid sm:grid-cols-3 sm:overflow-visible sm:px-0">
             {core.map((p) => (
@@ -194,26 +194,14 @@ export default function Home() {
           </ol>
         </section>
 
-        <section className="mt-12 scroll-mt-24" id="projects" aria-labelledby="all-projects">
-          <SectionHead title="프로젝트" id="all-projects" />
-          <ProjectTabs
-            tabs={[
-              {
-                key: "all",
-                label: "전체",
-                icon: "home",
-                content: (
-                  <div className="space-y-4">
-                    <ProjectGrid items={[...coreDetails, ...otherProjects]} />
-                    <ChagokCard />
-                  </div>
-                ),
-              },
-              { key: "core", label: "핵심 프로젝트", icon: "layers", content: <ProjectGrid items={coreDetails} /> },
-              { key: "personal", label: "개인 프로젝트", icon: "phone", content: <ChagokCard /> },
-              { key: "other", label: "다른 프로젝트", icon: "timeline", content: <ProjectGrid items={otherProjects} /> },
-            ]}
-          />
+        <section className="mt-12" aria-labelledby="personal">
+          <SectionHead title="개인 프로젝트" id="personal" />
+          <ChagokCard />
+        </section>
+
+        <section className="mt-12" aria-labelledby="other">
+          <SectionHead title="다른 프로젝트" id="other" />
+          <ProjectGrid items={otherProjects} />
         </section>
 
         <section className="mt-14 scroll-mt-24" id="experience" aria-labelledby="exp">
@@ -225,7 +213,6 @@ export default function Home() {
                   <summary className="flex cursor-pointer list-none flex-wrap items-center justify-between gap-x-4 gap-y-1 px-5 py-4">
                     <span className="flex flex-wrap items-center gap-2">
                       <span className="text-[16px] font-[700]">{c.name}</span>
-                      <Tag tone={c.role.includes("리드") || c.role.includes("PL") ? "blue" : "gray"}>{c.role}</Tag>
                     </span>
                     <span className="flex items-center gap-3 text-[13px] text-ink-soft">
                       <span className="text-number">{c.period}</span>
@@ -278,18 +265,6 @@ export default function Home() {
               </div>
             ))}
           </dl>
-          <div className="mt-8 flex flex-wrap gap-x-8 gap-y-2 text-[14px] text-ink-soft">
-            {education.map((e) => (
-              <span key={e.name}>
-                {e.name} {e.detail} ({e.period})
-              </span>
-            ))}
-            {certifications.map((c) => (
-              <span key={c.name}>
-                {c.name} ({c.date})
-              </span>
-            ))}
-          </div>
         </section>
       </Panel>
     </div>

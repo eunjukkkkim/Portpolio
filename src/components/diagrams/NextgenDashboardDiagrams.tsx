@@ -24,7 +24,7 @@ const phases = [
 export function WidgetPhases() {
   return (
     <Figure caption="단계별로 개발한 위젯 구성">
-      <div className="grid gap-3 lg:grid-cols-[1.6fr_1fr]">
+      <div className="grid gap-3 @3xl:grid-cols-[1.6fr_1fr]">
         {phases.map((p) => (
           <div key={p.label} className="rounded-md bg-surface-soft p-5">
             <div className="flex items-baseline justify-between gap-2">
@@ -34,9 +34,9 @@ export function WidgetPhases() {
                 <span className="ml-0.5 text-[14px]">종</span>
               </p>
             </div>
-            <div className="mt-4 grid gap-4 border-t border-hairline pt-4 sm:grid-cols-2">
+            <div className="mt-4 grid gap-4 border-t border-hairline pt-4 @lg:grid-cols-2">
               {p.groups.map((g) => (
-                <div key={g.name} className={p.groups.length === 1 ? "sm:col-span-2" : ""}>
+                <div key={g.name} className={p.groups.length === 1 ? "@lg:col-span-2" : ""}>
                   <p className="text-caption">{g.name}</p>
                   <ul className="mt-2 flex flex-wrap gap-1.5">
                     {g.items.map((it) => (
