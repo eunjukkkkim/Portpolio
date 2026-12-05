@@ -40,7 +40,12 @@ function CoreCard({ p }: { p: CoreProject }) {
       href={`/projects/${detail.slug}/`}
       className="group flex w-[280px] shrink-0 flex-col rounded-xl bg-surface-soft p-6 transition-shadow hover:shadow-[0_0_0_2px_var(--color-accent)] sm:w-full"
     >
-      <IconChip name={meta.icon} />
+      <div className="flex items-start justify-between">
+        <IconChip name={meta.icon} />
+        <span aria-hidden="true" className="text-[18px] text-ink-soft transition-colors group-hover:text-accent-strong">
+          ↗
+        </span>
+      </div>
       <h3 className="mt-5 text-[19px] font-[700] leading-snug group-hover:text-accent-strong">{p.title}</h3>
       <p className="mt-1 text-[13px] text-ink-soft">{p.company}</p>
       <div className="mt-auto pt-6">

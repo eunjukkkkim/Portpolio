@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Outfit } from "next/font/google";
 import { profile } from "@/data/resume";
+import { FeedbackLayer } from "@/components/feedback/FeedbackLayer";
 import "./globals.css";
 
 // 숫자와 영문 제목용 기하학 산세리프. 한글은 Pretendard(아래 link)
@@ -31,6 +32,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       </head>
       <body>
         <main>{children}</main>
+        {/* 화면 피드백 오버레이: 개발 서버에서만 */}
+        {process.env.NODE_ENV === "development" && <FeedbackLayer />}
       </body>
     </html>
   );

@@ -91,7 +91,12 @@ export function ProjectCard({
   const first = project.metrics?.[0];
   return (
     <Link href={href} className={`${base} flex h-full flex-col gap-3 p-5`}>
-      <p className="text-caption">{project.company}</p>
+      <div className="flex items-start justify-between gap-3">
+        <p className="text-caption">{project.company}</p>
+        <span aria-hidden="true" className="text-ink-soft transition-colors group-hover:text-accent-strong">
+          ↗
+        </span>
+      </div>
       <h4 className="text-[17px] font-[600] leading-snug group-hover:text-accent-strong">{project.title}</h4>
       <p className="line-clamp-3 text-[14px] leading-relaxed text-ink-soft">{project.summary}</p>
       {first && (
