@@ -74,8 +74,6 @@ export type RoleKey = "base" | "frontend" | "product" | "fde";
 export interface RoleVariant {
   key: RoleKey;
   label: string;
-  // 소개의 첫 문단만 직군별로 바뀐다
-  intro: string;
   projectKeys: string[];
 }
 
@@ -93,7 +91,7 @@ export const profile = {
     "Next.js 기반의 B2B와 B2C 서비스, 백오피스, 하이브리드 앱 WebView를 개발하며 빌드와 배포 구조, 개발 컨벤션, 업무 프로세스 같은 기반 작업을 꾸준히 맡아 왔습니다.",
 };
 
-// 사이트 홈의 소개. 직군을 가리지 않는 글이라 직군별 PDF의 소개(RoleVariant.intro + introductionRest)와 따로 둔다.
+// 소개. 사이트 홈과 직군별 PDF가 같은 글을 쓴다. 직군별 PDF는 핵심 프로젝트 구성만 다르다.
 export const siteIntroduction: string[] = [
   "경계를 두지 않고 제품과 고객의 문제를 끝까지 해결하는 엔지니어입니다. 현장에서 마주치는 문제를 정확하게 파악해 상황에 맞는 방법을 찾는 데 집중하며, 운영 중인 서비스에서는 안정성이 가장 중요하다고 생각합니다. 새로운 기능이나 기술 선택도 안정성이 뒷받침될 때 온전한 사용자 경험이 되기 때문입니다.",
 ];
@@ -131,12 +129,6 @@ export const siteStrengths: { title: string; items: string[] }[] = [
   },
 ];
 
-// 소개의 공통 문단(2~4). 첫 문단은 RoleVariant.intro를 쓴다.
-export const introductionRest: string[] = [
-  "문제를 풀 때는 원인과 영향 범위부터 정리하고, 바로 고칠 과제와 시간을 두고 구조를 바꿀 과제를 나눕니다. 미니창고 다락에서는 기능 개발과 병행할 수 있게 개선 과제를 작게 나눠, 빌드 시간을 64초에서 27초로, 배포 시간을 13분에서 3분 이내로 줄였습니다.",
-  "여러 직군과 일할 때는 요구사항과 제약을 먼저 맞춥니다. 운영, 인테리어, 디자인, 개발 4개 부서가 따로 관리하던 지점맵을 부서별 업무 흐름 정리부터 시작해 하나의 기준으로 묶었고, 약 100개 지점에 순차 적용했습니다.",
-  "기술은 새로움보다 제품과 팀에 남기는 결과를 기준으로 고르고, 정한 기준은 명세와 컨벤션으로 남겨 팀이 같은 방식으로 일할 수 있게 합니다.",
-];
 
 export const coreProjects: CoreProject[] = [
   {
@@ -186,7 +178,7 @@ export const coreProjects: CoreProject[] = [
     company: "넷앤드",
     bullets: [
       "삼성증권에 상주하며 본사 담당자와 함께 고객 요구를 정리하고 솔루션을 고객의 사용 방식에 맞게 커스터마이징",
-      "기존 시스템의 로직과 별도로 결재 프로세스를 다시 설계해 ExtJS로 새로 개발하고 Flex로 된 기존 결재 시스템(v1)의 유지보수도 병행",
+      "사용자 맞춤형 대시보드와 위젯형 화면, 결재 프로세스 화면을 개발하고 고객사 운영 이슈에 대응",
       "계정관리와 결재 화면, Java Restful API, 쿼리 작성과 튜닝까지 함께 담당",
     ],
   },
@@ -196,29 +188,21 @@ export const roles: RoleVariant[] = [
   {
     key: "base",
     label: "기본",
-    intro:
-      "Next.js 기반의 B2B와 B2C 서비스, 백오피스, 하이브리드 앱 WebView를 개발해 온 11년 차 개발자입니다. 화면이 만들어지는 구조까지 함께 보며 빌드와 배포 구조, 개발 컨벤션, 업무 프로세스 같은 기반 작업을 꾸준히 맡아 왔습니다.",
     projectKeys: ["frontend-system", "hybrid-app", "branch-map"],
   },
   {
     key: "frontend",
     label: "프론트엔드",
-    intro:
-      "Next.js와 React로 B2B와 B2C 서비스, 백오피스, 하이브리드 앱 WebView를 만들어 온 11년 차 프론트엔드 개발자입니다. 화면과 그 화면이 만들어지는 구조를 함께 보며 빌드와 배포, 성능, 개발 컨벤션 같은 기반 작업을 꾸준히 맡아 왔고, 3년 넘게 프론트엔드 업무를 리딩했습니다.",
     projectKeys: ["frontend-system", "hybrid-app", "branch-map"],
   },
   {
     key: "product",
     label: "프로덕트 엔지니어",
-    intro:
-      "화면과 API, 데이터를 함께 다뤄 온 11년 차 개발자입니다. 보안 솔루션 회사에서 Java API와 쿼리를 직접 작성하며 화면을 만들었고, 최근에는 Next.js 기반 서비스와 백오피스를 개발했습니다. 개인 프로젝트로 iOS 앱을 기획부터 출시까지 혼자 만들었습니다.",
     projectKeys: ["branch-map", "frontend-system", "hybrid-app"],
   },
   {
     key: "fde",
     label: "FDE",
-    intro:
-      "고객사에 상주하며 솔루션을 구축하고 여러 부서가 따로 하던 업무를 시스템으로 묶어 온 11년 차 개발자입니다. 보안 솔루션 회사에서는 증권사에 상주하며 고객 요구에 맞춰 결재 프로세스를 다시 설계했고, Java API와 쿼리까지 직접 작성했습니다. 최근에는 Next.js 기반 서비스와 백오피스를 만들며 운영 부서의 수작업을 줄이는 일을 해 왔습니다.",
     projectKeys: ["branch-map", "securities-iam", "frontend-system"],
   },
 ];
@@ -254,8 +238,10 @@ export const personalProject = {
     "기획, 디자인, 개발, 출시를 혼자 맡아 App Store에 출시했고, 7개 국가에서 한국어, 영어, 일본어로 운영하고 있습니다.",
   bullets: [
     "기술: React Native, TypeScript, Swift(Apple Watch), Supabase, Storybook",
-    "Storybook으로 디자인 컴포넌트 관리, RevenueCat 인앱 결제와 AdMob 광고 연동, Sentry와 PostHog로 오류와 사용 흐름 추적",
-    "AI 협업 개발 체계: Claude Code로 설계 문서와 구현 계획을 먼저 쓰고 컴포넌트 단위로 구현. 구현과 분리한 QA 에이전트와 읽기 전용 보안 에이전트로 1차 검토하고 최종 확인은 직접 한 뒤 출시 자동화 흐름으로 배포",
+    "디자인 토큰과 Storybook으로 컴포넌트를 관리해 스티커부터 겨울 테마까지 기능이 늘어도 화면 일관성 유지",
+    "기기 저장을 원본으로, 서버를 백업으로 두고 앱, 위젯, Apple Watch가 동시에 기록해도 결과가 어긋나지 않도록 반영 순서를 한 곳에서 관리",
+    "브랜치, 검증, 빌드, 태그를 같은 순서로 거치는 출시 흐름을 자동화해 공개 후 한 달 동안 7번 업데이트",
+    "AI 협업: 결정은 직접 내리고 구현은 AI에 맡기되, 구현과 분리한 검토 에이전트를 먼저 거치고 실기기에서 확인한 뒤 출시",
   ],
   links: {
     landing: "https://chagok.novum-lab.com",
@@ -972,7 +958,7 @@ export const companies: Company[] = [
     duties: [
       "온프레미스 접근통제, 계정관리, 결재 솔루션의 화면과 API를 함께 개발: Flex(ActionScript)와 ExtJS 화면, Java Restful API, Oracle과 MySQL, MariaDB 쿼리 작성과 튜닝(iBATIS, MyBatis)",
       "기존 솔루션: ActionScript 화면에 섞여 있던 비즈니스 로직을 Java 백엔드로 옮겨 분리하고, 영문과 중문(간체, 번체) 다국어와 고객사 이슈 대응",
-      "삼성증권 전용 통합 계정관리 시스템 구축: 고객사에 상주하며 본사 담당자와 고객 요구를 정리하고, 결재 프로세스를 다시 설계해 ExtJS로 새로 개발. 기존 결재 시스템(v1) 유지보수 병행",
+      "삼성증권 통합 계정관리 시스템 구축: 고객사에 상주하며 본사 담당자와 고객 요구를 정리하고, 사용자 맞춤형 대시보드와 위젯형 화면, 결재 프로세스 화면 개발. 고객사 요구에 맞춘 솔루션 커스터마이징과 운영 이슈 대응",
       "차세대 솔루션 개발: 화면을 통일하려고 컴포넌트와 레이아웃을 모듈화하고, 이 라이브러리를 다른 팀에 교육. IE와 Chrome, Firefox, Safari, Opera 크로스 브라우징 테스트",
       "메인 대시보드: 디자이너 없이 요구사항 정리, UI 설계, 프로토타입 피드백부터 진행. 사용자별 위젯 구성과 Drag & Drop, 주기적으로 갱신되는 차트 위젯을 만들고, 메모리 누수를 Chrome DevTools로 측정하며 단계별로 최적화",
       "라이선스 발급 시스템 리뉴얼: 그리드뿐이던 로그인, 메인 화면을 위젯형으로 UI/UX 설계하고 개발",
