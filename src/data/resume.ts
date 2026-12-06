@@ -247,7 +247,7 @@ export const personalProject = {
     landing: "https://chagok.novum-lab.com",
     detail: "/projects/chagok/",
     // 배포 후 채운다. 비어 있으면 표시하지 않는다.
-    storybook: "",
+    storybook: "https://novum-lab-kr.github.io/chagok-storybook/?path=/docs/design-system-overview--docs",
   },
 };
 

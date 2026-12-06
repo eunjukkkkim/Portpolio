@@ -167,6 +167,11 @@ export function ChagokPage() {
               <div key={d.title} className={s.card}>
                 <h3 className={s.h3}>{d.title}</h3>
                 <p>{d.text}</p>
+                {d.href && (
+                  <p className={s.cardLink}>
+                    <External href={d.href}>화면 흐름도 보기 ↗</External>
+                  </p>
+                )}
               </div>
             ))}
           </div>

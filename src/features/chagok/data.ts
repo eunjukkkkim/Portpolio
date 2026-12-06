@@ -10,7 +10,7 @@ export const chagok = {
     appStore: "https://apps.apple.com/kr/app/id6824725721",
     landing: "https://chagok.novum-lab.com",
     // 배포 후 채운다. 비어 있으면 표시하지 않는다.
-    storybook: "",
+    storybook: "https://novum-lab-kr.github.io/chagok-storybook/?path=/docs/design-system-overview--docs",
     portfolio: "/",
   },
 };
@@ -62,6 +62,8 @@ export const designSystem = {
     {
       title: "화면 흐름도까지 Storybook에",
       text: "앱의 모든 화면을 실제 스토리로 한 판에 깔고 화면 사이 이동을 화살표로 이었습니다. 화면마다 기획 문서의 절 번호를 붙여 기획과 화면을 함께 따라갈 수 있게 했습니다.",
+      // 보조 링크: Storybook의 앱 전체 흐름도
+      href: "https://novum-lab-kr.github.io/chagok-storybook/?path=/docs/flows-%EC%95%B1-%EC%A0%84%EC%B2%B4--docs",
     },
     {
       title: "데이터와 분리된 컴포넌트",

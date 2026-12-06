@@ -662,3 +662,9 @@
     display: none;
   }
 }
+
+/* 디자인 시스템 카드의 보조 링크 */
+.cardLink {
+  margin-top: 12px;
+  font-size: 14px;
+}
