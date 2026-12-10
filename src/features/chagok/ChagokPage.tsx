@@ -182,7 +182,7 @@ export function ChagokPage() {
         </Section>
 
         <Section title="설계에서 내린 결정" lead="데이터가 어긋나거나 사라지면 되돌리기 어려운 곳부터 규칙을 정했습니다.">
-          <div className={s.cards}>
+          <div className={`${s.cards} ${s.cardsTwo}`}>
             {decisions.map((d) => (
               <div key={d.title} className={s.card}>
                 <h3 className={s.h3}>{d.title}</h3>
