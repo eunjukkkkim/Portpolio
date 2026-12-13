@@ -84,8 +84,8 @@ export const profile = {
   totalCareer: "10년 11개월",
   email: "kimeunju14@naver.com",
   phone: "+82 10 4107 4416",
-  // 배포 주소가 정해지면 채운다. 비어 있으면 PDF 상단에 표시하지 않는다.
-  siteUrl: "",
+  // Vercel 운영 주소. 비우면 PDF 상단과 상세 링크를 표시하지 않는다.
+  siteUrl: "https://portfolio-eunju.vercel.app",
   headline: "화면과 그 화면이 만들어지는 구조를 함께 보는 11년 차 개발자",
   // 검색 결과와 링크 미리보기에 쓰는 설명. 홈 소개의 첫 문장과 같다.
   lead: "경계를 두지 않고 제품과 고객의 문제를 끝까지 해결하는 엔지니어입니다.",
