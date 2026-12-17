@@ -5,12 +5,12 @@ import {
   companies,
   education,
   getCoreProject,
+  getIntroduction,
   getRole,
+  getStrengths,
   personalProject,
   profile,
   roles,
-  siteIntroduction,
-  siteStrengths,
   skills,
 } from "@/data/resume";
 import "../print.css";
@@ -76,11 +76,11 @@ export default async function PrintPage({ params }: Params) {
 
       <section className="doc-section doc-intro">
         <h2>소개</h2>
-        {siteIntroduction.map((p) => (
+        {getIntroduction(role).map((p) => (
           <p key={p.slice(0, 20)}>{p}</p>
         ))}
         <div className="doc-strengths">
-          {siteStrengths.map((g) => (
+          {getStrengths(role).map((g) => (
             <div key={g.title}>
               <p className="doc-strength-title">{g.title}</p>
               <List items={g.items} />

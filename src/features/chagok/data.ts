@@ -179,7 +179,7 @@ export const aiPrinciples: { title: string; why: string; practice: string[]; cau
     why: "AI는 비어 있는 결정을 그럴듯한 값으로 채우기 쉽습니다.",
     practice: [
       "결정이 필요한 것을 먼저 모아 정한 뒤에 작성하게 했습니다",
-      "애매한 부분은 AI가 선택지와 추천안을 정리하고, 방향을 정해 결과물로 완성하는 일은 직접 맡습니다",
+      "애매한 부분은 AI가 선택지와 추천안을 정리하고, 방향을 정해 결과물로 완성하는 일은 직접 맡았습니다",
     ],
   },
   {

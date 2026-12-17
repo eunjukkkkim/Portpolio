@@ -4,20 +4,33 @@ import { Figure, PainNote } from "./Figure";
 
 type Node = { name: string; desc: string; pain?: string; accent?: boolean };
 
+// requestAnimationFrame 같은 긴 API 이름은 대문자 앞에서 줄을 바꿀 수 있게 한다
+function camelBreaks(text: string) {
+  return text.split(/(?<=[a-z])(?=[A-Z])/).flatMap((part, i) => (i ? [<wbr key={i} />, part] : [part]));
+}
+
 export function FlowRow({ nodes, edges }: { nodes: Node[]; edges: string[] }) {
+  // 화살표는 칸 사이 간격에 두어 모든 칸이 같은 너비를 갖게 한다. 화살표 설명이 없으면 간격을 좁힌다
+  const labeled = edges.some(Boolean);
   return (
-    <ol className="flex flex-col items-stretch @3xl:flex-row @3xl:items-start">
+    <ol className={`flex flex-col items-stretch @3xl:flex-row @3xl:items-start ${labeled ? "@3xl:gap-20" : "@3xl:gap-8"}`}>
       {nodes.map((n, i) => (
-        <li key={n.name} className="flex flex-col items-stretch @3xl:flex-1 @3xl:flex-row @3xl:items-start">
-          <div className="flex flex-col gap-2 @3xl:flex-1">
-            <div className={`rounded-md p-4 @3xl:min-h-28 ${n.accent ? "bg-block-lime" : "bg-surface-soft"}`}>
+        <li key={n.name} className="relative flex flex-col items-stretch @3xl:min-w-0 @3xl:flex-1">
+          <div className="flex flex-col gap-2">
+            <div
+              className={`rounded-md p-4 break-keep [overflow-wrap:anywhere] @3xl:min-h-28 ${n.accent ? "bg-block-lime" : "bg-surface-soft"}`}
+            >
               <p className="text-[17px] font-[600]">{n.name}</p>
-              <p className="mt-1 text-body-sm">{n.desc}</p>
+              <p className="mt-1 text-body-sm">{camelBreaks(n.desc)}</p>
             </div>
             {n.pain && <PainNote tilt={i % 2 ? 1.2 : -1.2}>{n.pain}</PainNote>}
           </div>
           {i < nodes.length - 1 && (
-            <div className="flex items-center justify-center gap-2 py-2 @3xl:w-20 @3xl:flex-col @3xl:gap-1 @3xl:pt-10 @3xl:pb-0">
+            <div
+              className={`flex items-center justify-center gap-2 py-2 @3xl:absolute @3xl:top-0 @3xl:left-full @3xl:flex-col @3xl:gap-1 @3xl:pt-10 @3xl:pb-0 ${
+                labeled ? "@3xl:w-20" : "@3xl:w-8"
+              }`}
+            >
               <span aria-hidden="true" className="text-[18px] @3xl:hidden">
                 ↓
               </span>

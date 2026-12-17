@@ -62,7 +62,7 @@ export function ImprovementProcess() {
           { name: "문제 정리, 개선안", desc: "원인과 개선 방향을 함께 제안" },
           { name: "관련 팀 공유, 피드백", desc: "타 팀 관점의 의견을 듣고 개선 방향 조율" },
           { name: "수용, 반영", desc: "공통 컴포넌트와 화면 구조 개선" },
-          { name: "공통 패턴 확장", desc: "K8s Monitoring에 먼저 적용 후 플랫폼 전반으로", accent: true },
+          { name: "공통 패턴 확장", desc: "Kubernetes Monitoring 메뉴에 먼저 적용 후 플랫폼 전반으로", accent: true },
         ]}
       />
     </Figure>

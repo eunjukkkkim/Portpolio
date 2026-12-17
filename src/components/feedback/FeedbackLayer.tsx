@@ -183,10 +183,17 @@ export function FeedbackLayer() {
       })}
 
       {/* 의견 입력 */}
+      {/* 휴대폰 폭에서는 큰 블록을 눌러도 화면 밖에 생기지 않도록 화면 위쪽에 고정한다(키보드에 가리지 않게 위쪽) */}
       {picked && pr && (
         <div
-          className="absolute z-[95] w-[340px] rounded-lg bg-white p-4 text-[14px] text-[#1b2230] shadow-[0_8px_30px_rgb(0_0_0/0.18)]"
-          style={{ top: pr.top + Math.min(pr.height, 40) + 8, left: Math.max(8, Math.min(pr.left, window.innerWidth - 360)) }}
+          className={`z-[95] rounded-lg bg-white p-4 text-[14px] text-[#1b2230] shadow-[0_8px_30px_rgb(0_0_0/0.18)] ${
+            window.innerWidth < 640 ? "fixed inset-x-2 top-2" : "absolute w-[340px]"
+          }`}
+          style={
+            window.innerWidth < 640
+              ? undefined
+              : { top: pr.top + Math.min(pr.height, 40) + 8, left: Math.max(8, Math.min(pr.left, window.innerWidth - 360)) }
+          }
         >
           <p className="text-[12px] text-[#6b7280]">{sectionTitle(picked) || "섹션 없음"}</p>
           <p className="mt-0.5 line-clamp-2 font-[600]">{snippet(picked) || picked.tagName.toLowerCase()}</p>

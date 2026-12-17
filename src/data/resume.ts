@@ -75,6 +75,10 @@ export interface RoleVariant {
   key: RoleKey;
   label: string;
   projectKeys: string[];
+  // 있으면 소개 첫 문장(profile.lead)을 이 문단으로 바꾸고, 홈 소개의 나머지 문장은 다음 문단으로 둔다
+  intro?: string;
+  // 있으면 홈의 역량 요약(siteStrengths) 대신 쓴다
+  strengths?: { title: string; items: string[] }[];
 }
 
 export const profile = {
@@ -91,41 +95,33 @@ export const profile = {
   lead: "경계를 두지 않고 제품과 고객의 문제를 끝까지 해결하는 엔지니어입니다.",
 };
 
-// 소개. 사이트 홈과 직군별 PDF가 같은 글을 쓴다. 직군별 PDF는 핵심 프로젝트 구성만 다르다.
+// 소개. 사이트 홈과 기본 PDF가 쓴다. 다른 직군 PDF는 RoleVariant.intro 뒤에 첫 문장을 뺀 나머지를 붙인다.
 export const siteIntroduction: string[] = [
   "경계를 두지 않고 제품과 고객의 문제를 끝까지 해결하는 엔지니어입니다. 현장에서 마주치는 문제를 정확하게 파악해 상황에 맞는 방법을 찾는 데 집중하며, 운영 중인 서비스에서는 안정성이 가장 중요하다고 생각합니다. 새로운 기능이나 기술 선택도 안정성이 뒷받침될 때 온전한 사용자 경험이 되기 때문입니다.",
 ];
 
-// 홈 소개 아래 역량별 경험 요약 (사이트 전용)
+// 홈 소개 아래 역량별 경험 요약. 핵심 프로젝트와 개인 프로젝트에 이미 있는 내용은 넣지 않는다.
 export const siteStrengths: { title: string; items: string[] }[] = [
   {
     title: "풀스택 기본기와 협업",
     items: [
       "커리어 초반 화면과 서버를 함께 다룬 경험을 바탕으로, API를 맞출 때 화면에 필요한 데이터와 구조를 먼저 정리해 백엔드 개발자와 논의",
-      "Android, iOS 개발자와 Bridge Interface 명세를 함께 관리하며 앱 전환 뒤에도 결제와 인증 흐름이 끊기지 않도록 협업 주도",
     ],
   },
   {
-    title: "사용자와 현장 중심의 문제 해결",
-    items: [
-      "증권사에 상주하며 고객사 요구사항에 맞춰 솔루션을 커스터마이징하고 운영 이슈에 대응",
-      "이미지였던 지점 배치도(지점맵)를 데이터로 바꿔, 사용자는 유닛 번호와 지도를 대조하지 않고도 내 유닛 위치를 지점맵 위에서 바로 확인하고 4개 부서가 따로 하던 지점맵 작업은 약 2시간에서 30분으로 단축",
-    ],
+    title: "고객 현장의 문제 해결",
+    items: ["증권사에 상주하며 고객사 요구사항에 맞춰 솔루션을 커스터마이징하고 운영 이슈에 대응"],
   },
   {
     title: "개발 환경 구축과 리딩",
     items: [
       "프로젝트 초기 셋업부터 배포 환경 구축까지 담당",
       "컨벤션과 브랜치 전략, 배포 흐름을 구성원들의 방식을 존중하며 논의하고 시험 단계를 거쳐 정착",
-      "수동 배포 작업을 자동화하고 CI/CD 파이프라인을 정비했으며 AI와 함께 기존 AWS 구성을 분석해 레거시 개선",
     ],
   },
   {
-    title: "새로운 영역과 AI 활용",
-    items: [
-      "웹 중심으로 일하다 습관 기록 iOS 앱 차곡차곡을 기획부터 다국어 App Store 출시까지 혼자 완성",
-      "AI로 구현 속도를 높이되, 결정과 실제 동작 확인, 검증 기준은 직접 챙기는 방식으로 개발",
-    ],
+    title: "AI 활용",
+    items: ["AI로 구현 속도를 높이되, 결정과 실제 동작 확인, 검증 기준은 직접 챙기는 방식으로 개발"],
   },
 ];
 
@@ -138,11 +134,11 @@ export const coreProjects: CoreProject[] = [
     detailSlug: "frontend-system",
     bullets: [
       "기능 개발과 병행할 수 있게 개선 과제를 작은 단위로 나눠 단계별로 검증",
-      "Babel을 SWC로 전환(완전 적용이 어려운 부분은 Babel 병행), Dynamic Import 코드 스플리팅, Bundle Analyzer로 찾은 무거운 패키지 교체: 빌드 64초 → 27초, 공통 번들 489kb → 339kb",
-      "배포 라이브러리가 Next.js 13 이상을 지원하지 않아 SST, Docker, ECR, ECS 대안을 테스트하고 인프라 비용과 개발 생산성, 유지보수를 따져 Vercel로 전환: 배포 13분대 → 3분 이내",
+      "Babel을 SWC로 전환(완전 적용이 어려운 부분은 Babel 병행), Dynamic Import 코드 스플리팅, Bundle Analyzer로 찾은 무거운 패키지 교체: 빌드 64초 → 27초, 공통 번들 489kB → 339kB",
+      "배포 라이브러리가 Next.js v13 이상을 지원하지 않아 SST, Docker, ECR, ECS 대안을 테스트하고 인프라 비용과 개발 생산성, 유지보수를 따져 Vercel로 전환. 빌드 최적화를 더해 배포 13분대 → 3분 이내",
       "Lambda 버전이 쌓여 배포가 실패하던 문제를 네이밍 규칙과 일괄 삭제 스크립트로 해결(저장소 용량 99% 확보), CloudFront 캐시 무효화와 Git 태깅 자동화",
       "AI로 기존 AWS 인프라 구성을 분석해 쓰지 않는 Replica, CloudFront, 개발과 스테이징 환경 같은 레거시 리소스를 정리하고 Vercel 단일 배포 구조로 옮김",
-      "prefetchQuery와 dehydrate, Promise.all 병렬 요청, 불필요한 리렌더 차단: Lighthouse(모바일) 34 → 50, FCP 3.4s → 1.6s, TBT 1530ms → 630ms",
+      "prefetchQuery와 dehydrate, Promise.all 병렬 요청, 불필요한 리렌더 차단: Lighthouse(모바일) 34 → 50, FCP 3.4s → 1.6s, TBT 1530ms → 630ms. 50점 이상은 코드 구조를 바꿔야 해서 공수를 따져 우선순위를 낮추고 다음 단계 과제로 계획",
     ],
   },
   {
@@ -160,7 +156,7 @@ export const coreProjects: CoreProject[] = [
   },
   {
     key: "branch-map",
-    title: "지점맵 시스템 구축과 업무 표준화",
+    title: "지점맵 시스템 구축과 업무 프로세스 표준화",
     company: "세컨신드롬",
     detailSlug: "branch-map",
     bullets: [
@@ -179,7 +175,7 @@ export const coreProjects: CoreProject[] = [
     bullets: [
       "삼성증권에 상주하며 본사 담당자와 함께 고객 요구를 정리하고 솔루션을 고객의 사용 방식에 맞게 커스터마이징",
       "사용자 맞춤형 대시보드와 위젯형 화면, 결재 프로세스 화면을 개발하고 고객사 운영 이슈에 대응",
-      "계정관리와 결재 화면, Java Restful API, 쿼리 작성과 튜닝까지 함께 담당",
+      "계정관리와 결재 화면, Java RESTful API, 쿼리 작성과 튜닝까지 함께 담당",
     ],
   },
 ];
@@ -188,27 +184,119 @@ export const roles: RoleVariant[] = [
   {
     key: "base",
     label: "기본",
-    projectKeys: ["frontend-system", "hybrid-app", "branch-map"],
+    // 홈도 이 순서를 쓴다. 판단이 가장 잘 보이는 지점맵을 먼저 둔다.
+    projectKeys: ["branch-map", "frontend-system", "hybrid-app"],
   },
   {
     key: "frontend",
     label: "프론트엔드",
     projectKeys: ["frontend-system", "hybrid-app", "branch-map"],
+    // 근거: 원본 이력서 문서의 프론트엔드 탭 소개. 리딩 기간 합산(3년 이상)은 쓰지 않는다
+    intro:
+      "화면과 그 화면이 만들어지는 구조를 함께 보는 프론트엔드 엔지니어입니다. Next.js와 React로 B2B와 B2C 서비스, 백오피스, 하이브리드 앱 WebView를 만들며 빌드와 배포, 성능, 개발 컨벤션 같은 기반 작업을 꾸준히 맡아 왔습니다. 개선 과제는 기능 개발과 함께 갈 수 있게 작게 나누고 바꾼 뒤에는 수치로 효과를 확인합니다.",
+    strengths: [
+      {
+        title: "프론트엔드 리딩",
+        items: [
+          "세컨신드롬 프론트엔드 리드와 더화이트커뮤니케이션 PL로 일정과 우선순위, 업무 분배를 맡음",
+          "컨벤션과 브랜치 전략, 배포 흐름을 구성원들의 방식을 존중하며 논의하고 시험 단계를 거쳐 정착",
+        ],
+      },
+      {
+        title: "측정에서 시작하는 성능 개선",
+        items: [
+          "대량 데이터를 그리는 차트가 느린 문제를 측정해 탐색 로직과 API 응답 구조를 함께 고침",
+          "위젯 대시보드의 메모리 누수를 Chrome DevTools로 측정하며 단계별로 최적화",
+        ],
+      },
+      {
+        title: "화면 일관성과 공통 컴포넌트",
+        items: [
+          "디자이너 없이 Ant Design을 커스텀해 백오피스 화면을 통일하고 주니어 개발자에게 가이드",
+          "컴포넌트와 레이아웃을 모듈화해 화면을 통일하고 이 라이브러리를 다른 팀에 교육",
+        ],
+      },
+      {
+        title: "AI 활용",
+        items: ["AI로 구현 속도를 높이되, 결정과 실제 동작 확인, 검증 기준은 직접 챙기는 방식으로 개발"],
+      },
+    ],
   },
   {
     key: "product",
     label: "프로덕트 엔지니어",
     projectKeys: ["branch-map", "frontend-system", "hybrid-app"],
+    // 근거: 원본 이력서 문서의 프로덕트 엔지니어 탭(소개, GA와 Clarity, B2B 홈페이지 자동화, 가입 승인 자동화)
+    intro:
+      "문제 정의부터 현장 적용까지 끝내는 엔지니어입니다. 최근에는 네 부서가 따로 관리하던 지점맵을 업무 흐름 정리부터 시작해 약 100개 지점에 적용했습니다. 개인 프로젝트로 iOS 앱을 기획부터 출시까지 혼자 만들어 운영하고 있습니다.",
+    strengths: [
+      {
+        title: "화면 기준의 API 협업",
+        items: [
+          "커리어 초반 화면과 서버를 함께 다룬 경험을 바탕으로, API를 맞출 때 화면에 필요한 데이터와 구조를 먼저 정리해 백엔드 개발자와 논의",
+        ],
+      },
+      {
+        title: "사용자 행동을 보고 고치기",
+        items: ["GA와 Clarity로 사용자 행동을 추적해 기획 파트와 함께 UI를 고치고 Sentry로 오류 추적"],
+      },
+      {
+        title: "반복 업무 자동화",
+        items: [
+          "상담 인입 데이터를 Firestore에 쌓고 Google Apps Script로 스프레드시트 적재와 JIRA 티켓 생성을 자동화",
+          "관리자가 손으로 확인하던 가입 승인과 반려 흐름을 자동화",
+        ],
+      },
+      {
+        title: "AI 활용",
+        items: ["AI로 구현 속도를 높이되, 결정과 실제 동작 확인, 검증 기준은 직접 챙기는 방식으로 개발"],
+      },
+    ],
   },
   {
     key: "fde",
     label: "FDE",
     projectKeys: ["branch-map", "securities-iam", "frontend-system"],
+    // 근거: 원본 이력서 문서의 FDE 탭(소개, 네이버페이 연동), 넷앤드 경력(2013.12 – 2018.04, 다국어와 고객사 이슈 대응)
+    intro:
+      "고객과 현업의 업무 안에서 문제를 찾아 시스템으로 바꾸는 엔지니어입니다. 보안 솔루션 회사에서는 증권사에 상주하며 고객 요구에 맞춰 솔루션을 커스터마이징했습니다. 최근에는 Next.js 기반 서비스와 백오피스를 만들며 운영 부서의 수작업을 줄이는 일을 해 왔습니다.",
+    strengths: [
+      {
+        title: "설치형 솔루션과 고객 대응",
+        items: ["온프레미스 접근통제, 계정관리, 결재 솔루션을 4년 넘게 개발하며 영문과 중문 다국어 지원과 고객사 이슈에 대응"],
+      },
+      {
+        title: "여러 조직 사이의 조율",
+        items: ["네이버페이 연동에서 백엔드, Android와 iOS 개발자, 네이버페이 담당자 사이의 소통을 맡아 오픈 일정을 맞춤"],
+      },
+      {
+        title: "현업 업무 자동화",
+        items: [
+          "상담 인입 데이터를 Firestore에 쌓고 Google Apps Script로 스프레드시트 적재와 JIRA 티켓 생성을 자동화",
+          "관리자가 손으로 확인하던 가입 승인과 반려 흐름을 자동화",
+        ],
+      },
+      {
+        title: "AI 활용",
+        items: ["AI로 구현 속도를 높이되, 결정과 실제 동작 확인, 검증 기준은 직접 챙기는 방식으로 개발"],
+      },
+    ],
   },
 ];
 
 export function getRole(key: string) {
   return roles.find((r) => r.key === key);
+}
+
+// 직군별 소개. 직군 문단 뒤에 홈 소개에서 첫 문장을 뺀 나머지(일하는 기준)를 붙인다.
+export function getIntroduction(role?: RoleVariant): string[] {
+  if (!role?.intro) return siteIntroduction;
+  const [first, ...rest] = siteIntroduction;
+  return [role.intro, first.replace(profile.lead, "").trim(), ...rest];
+}
+
+export function getStrengths(role?: RoleVariant) {
+  return role?.strengths ?? siteStrengths;
 }
 
 export function getCoreProject(key: string) {
@@ -235,7 +323,9 @@ export const personalProject = {
   subtitle: "습관 기록 iOS 앱",
   meta: "1인 개발, 개발 기간 1개월 (기획부터 배포까지)",
   summary:
-    "기획, 디자인, 개발, 출시를 혼자 맡아 App Store에 출시했고, 7개 국가에서 한국어, 영어, 일본어로 운영하고 있습니다.",
+    "기획, 디자인, 개발, 출시를 혼자 맡아 App Store에 출시했고, 7개국에서 한국어, 영어, 일본어로 운영하고 있습니다.",
+  // 홈 카드에만 쓰는 운영 판단 한 줄
+  homeNote: "한 달에 7번 업데이트하면서도 기록이 사라지지 않도록 매일 백업과 복구 테스트를 함께 돌렸습니다.",
   bullets: [
     "기술: React Native, TypeScript, Swift(Apple Watch), Supabase, Storybook",
     "디자인 토큰과 Storybook으로 컴포넌트를 관리해 스티커부터 겨울 테마까지 기능이 늘어도 화면 일관성 유지",
@@ -256,15 +346,16 @@ export const skills: StackGroup[] = [
   { category: "Frontend", items: ["React", "Next.js(App Router, Pages Router)", "TypeScript", "JavaScript(ES6+)", "Vue.js", "Nuxt.js"] },
   { category: "State & Data", items: ["TanStack Query", "Zustand", "Redux", "Vuex"] },
   { category: "UI & 시각화", items: ["TailwindCSS", "SCSS", "Ant Design", "Highcharts", "Recharts", "ApexCharts", "SVG"] },
-  { category: "Backend & DB", items: ["Java", "SQL(Oracle, MySQL, MariaDB)", "iBATIS", "MyBatis", "Supabase(PostgreSQL)"] },
   { category: "Infra & CI/CD", items: ["AWS(CloudFront, Lambda, S3, EC2)", "Vercel", "GitHub Actions", "Jenkins", "Nginx"] },
   { category: "Mobile & Test", items: ["React Native", "Cypress"] },
+  // Java, iBATIS, MyBatis는 초반 경력(넷앤드)에서 쓴 기술이라 뒤에 둔다
+  { category: "Backend & DB", items: ["Supabase(PostgreSQL)", "SQL(Oracle, MySQL, MariaDB)", "Java", "iBATIS", "MyBatis"] },
 ];
 
 export const projects: Project[] = [
   {
     slug: "branch-map",
-    title: "지점맵 시스템 구축 및 업무 프로세스 표준화",
+    title: "지점맵 시스템 구축과 업무 프로세스 표준화",
     company: "세컨신드롬",
     period: "2023.03 ~ 2024.03",
     color: "lime",
@@ -307,7 +398,7 @@ export const projects: Project[] = [
     ],
     asIs: [
       "지점맵을 운영, 인테리어, 디자인, 개발 등 여러 부서가 따로 관리해 같은 리소스가 중복됨",
-      "부서마다 편한 Tool을 써서 리소스 구조가 통일되지 않아 관리 혼선과 반복 확인 작업 발생",
+      "부서마다 편한 도구를 써서 리소스 구조가 통일되지 않아 관리 혼선과 반복 확인 작업 발생",
       "사용자 화면에서는 지점맵이 단순 이미지로 제공되어 유닛 위치와 관련 정보를 직관적으로 표현하기 어려움",
       "신규 지점 오픈 시 지점맵 제작, 검수, 사용자 화면 반영 과정이 표준화되지 않아 휴먼에러가 생기기 쉬움",
     ],
@@ -330,7 +421,7 @@ export const projects: Project[] = [
       },
     ],
     stack: [
-      { category: "Frontend", items: ["React.js", "Next.js", "TypeScript", "JavaScript(ES6+)"] },
+      { category: "Frontend", items: ["React", "Next.js", "TypeScript", "JavaScript(ES6+)"] },
       { category: "UI & Styling", items: ["SCSS", "Ant Design", "TailwindCSS"] },
       { category: "State & Data", items: ["TanStack Query", "Redux"] },
       { category: "Infrastructure", items: ["GitHub Actions", "AWS(CloudFront, Lambda, S3)", "Vercel"] },
@@ -353,7 +444,7 @@ export const projects: Project[] = [
     metrics: [
       { label: "배포 시간", before: "13분대", after: "3분 이내" },
       { label: "로컬 빌드 시간", before: "64.3초", after: "26.9초" },
-      { label: "공통 번들 (First Load JS)", before: "489kb", after: "339kb" },
+      { label: "공통 번들 (First Load JS)", before: "489kB", after: "339kB" },
       { label: "Lambda 저장소 확보", after: "99%" },
       { label: "Lighthouse Performance (모바일)", before: "34점", after: "50점" },
       { label: "FCP", before: "3.4s", after: "1.6s" },
@@ -405,22 +496,23 @@ export const projects: Project[] = [
       {
         title: "4. 빌드, 번들 최적화",
         items: [
-          "Babel이 500kb를 넘는 파일은 최적화 없이 변환만 한다는 점을 확인. 대부분의 페이지가 이 크기를 넘어 빌드가 느려지던 상황이라 트랜스파일러를 SWC로 전환",
+          "Babel이 500kB를 넘는 파일은 최적화 없이 변환만 한다는 점을 확인. 대부분의 페이지가 이 크기를 넘어 빌드가 느려지던 상황이라 트랜스파일러를 SWC로 전환",
           "스타일에 쓰던 twin.macro는 SWC가 지원하지 않는 babel-plugin-macros에 의존함. 그래서 이 부분만 Babel로 처리하고 나머지는 SWC로 컴파일하는 Hybrid 구성을 설계해 스타일 빌드 안정성과 SWC의 빌드 속도 이점을 함께 확보",
           "modal, footer 등 로딩 우선순위가 낮은 컴포넌트에 Dynamic Import 적용",
           "Bundle Analyzer로 분석해 lottie → lottie-light, moment/moment-timezone → dayjs로 교체하고 미사용 패키지 제거",
-          "_app 청크 395kb → 243kb, 대부분 페이지의 First Load JS 470~500kb → 320~380kb로 감소",
+          "_app 청크 395kB → 243kB, 대부분 페이지의 First Load JS 470~500kB → 320~380kB로 감소",
         ],
       },
       {
         title: "5. 서비스 성능 최적화",
         items: [
           "GA 분석 결과 모바일 사용자 비중이 높아, 실제 사용 환경에 맞춰 Lighthouse 모바일 지표를 성능 개선의 기준점으로 설정",
-          "React Query의 prefetchQuery, dehydrate 적용",
+          "TanStack Query의 prefetchQuery, dehydrate 적용",
           "불필요한 async/await 제거와 Promise.all 전환으로 blocking time 단축",
           "Chrome DevTools Coverage 측정 후 불필요한 CSS, 리소스 제거",
           "useMemo, useCallback 활용과 컴포넌트 분리로 불필요한 리렌더 차단",
           "Total Blocking Time 1530ms → 630ms로 단축",
+          "50점 이상은 코드 구조를 바꿔야 해서 공수를 따져 우선순위를 낮추고 다음 단계 과제로 계획",
         ],
       },
       {
@@ -450,7 +542,7 @@ export const projects: Project[] = [
       },
     ],
     stack: [
-      { category: "Frontend", items: ["React.js", "Next.js", "TypeScript", "JavaScript(ES6+)"] },
+      { category: "Frontend", items: ["React", "Next.js", "TypeScript", "JavaScript(ES6+)"] },
       { category: "UI & Styling", items: ["SCSS", "TailwindCSS", "Ant Design"] },
       { category: "State & Data", items: ["TanStack Query", "Redux"] },
       { category: "Build", items: ["SWC", "Bundle Analyzer"] },
@@ -460,7 +552,7 @@ export const projects: Project[] = [
   },
   {
     slug: "hybrid-app",
-    title: "하이브리드 앱 전환 & WebView 개발",
+    title: "하이브리드 앱 전환과 WebView 개발",
     company: "세컨신드롬",
     period: "2023.12 ~ 2024.05",
     color: "lilac",
@@ -473,8 +565,8 @@ export const projects: Project[] = [
     ],
     highlights: [
       "Native(Android, iOS) 개발자와의 협업 주도, 프로젝트 일정 관리",
-      "Web/App 개발 우선순위 정립, 이슈 관리",
-      "Bridge Interface 설계/개발/연동 & 명세서 관리",
+      "Web과 App의 개발 우선순위 정립, 이슈 관리",
+      "Bridge Interface 설계, 개발, 연동과 명세서 관리",
       "iOS, Android, Web 분기를 하나의 함수로 다루는 플랫폼 추상화 레이어 구현",
       "네이버페이 2단계 결제의 단계별 상태 추적과 실패 시 자동 취소로 결제 흐름 안정화",
     ],
@@ -509,7 +601,7 @@ export const projects: Project[] = [
       },
     ],
     stack: [
-      { category: "Frontend", items: ["React.js", "Next.js", "TypeScript", "JavaScript(ES6+)", "TailwindCSS"] },
+      { category: "Frontend", items: ["React", "Next.js", "TypeScript", "JavaScript(ES6+)", "TailwindCSS"] },
       { category: "State & Data", items: ["TanStack Query", "Redux", "Zustand"] },
       { category: "WebView", items: ["Native ↔ Web Bridge (iOS, Android)"] },
       { category: "Payment", items: ["Iamport(PortOne)", "KCP", "네이버페이"] },
@@ -527,7 +619,7 @@ export const projects: Project[] = [
       "도서관 방문자와 혼잡도를 실시간, 통계, 월간 리포트로 확인하는 관리자 대시보드를 Next.js App Router와 FSD 아키텍처로 개발했습니다. 무거운 차트와 SVG 지도의 렌더링, PDF 출력 안정성까지 다뤘습니다.",
     highlights: [
       "React, Next.js App Router, TypeScript 기반 방문자 현황 모니터링 대시보드 개발",
-      "FSD (Feature-Sliced Design) 아키텍처를 도입해 도메인 단위로 모듈을 분리하고 유지보수성 확보",
+      "FSD(Feature-Sliced Design) 아키텍처를 도입해 도메인 단위로 모듈을 분리하고 유지보수성 확보",
       "층별, 구역별 혼잡도를 시각화하는 SVG 도서관 맵 컴포넌트 개발",
       "ApexCharts, Recharts, Sankey 차트로 방문자 통계 대시보드 개발",
       "월간 리포트 화면과 PDF 다운로드, 외부 공유용 리포트 페이지 개발",
@@ -577,8 +669,8 @@ export const projects: Project[] = [
       },
     ],
     stack: [
-      { category: "Frontend", items: ["React.js", "Next.js (App Router)", "TypeScript"] },
-      { category: "Architecture", items: ["FSD (Feature-Sliced Design)"] },
+      { category: "Frontend", items: ["React", "Next.js(App Router)", "TypeScript"] },
+      { category: "Architecture", items: ["FSD(Feature-Sliced Design)"] },
       { category: "State & Data", items: ["Zustand", "TanStack Query"] },
       { category: "Visualization", items: ["SVG", "ApexCharts", "Recharts", "Sankey"] },
       { category: "UI & Styling", items: ["Ant Design", "SCSS"] },
@@ -631,7 +723,7 @@ export const projects: Project[] = [
       },
     ],
     stack: [
-      { category: "Frontend", items: ["React.js", "Next.js", "TypeScript", "JavaScript(ES6+)"] },
+      { category: "Frontend", items: ["React", "Next.js", "TypeScript", "JavaScript(ES6+)"] },
       { category: "Access Control", items: ["Next.js Middleware", "Axios Interceptor", "Cookie 기반 세션"] },
       { category: "UI & Styling", items: ["TailwindCSS", "Ant Design"] },
       { category: "State & Data", items: ["TanStack Query", "Redux"] },
@@ -652,7 +744,7 @@ export const projects: Project[] = [
       "회원가입 뒤에는 관리자가 가입을 직접 확인해 승인하거나 반려했고, 그 뒤에 이어지는 상담 채널 흐름도 사람이 챙겨야 했습니다.",
     ],
     highlights: [
-      "한 레파지토리에 섞여 있던 사용자 화면과 관리자 화면을 화면 책임 기준으로 분리",
+      "한 레포지토리에 섞여 있던 사용자 화면과 관리자 화면을 화면 책임 기준으로 분리",
       "화면별 중복 분기 로직과 불필요한 코드를 정리해 서비스별 변경 영향 범위 축소",
       "중복 API 호출과 Vuex, EventBus로 이어지는 상태 관리 흐름을 점검해 화면 간 의존성 완화",
       "운영 이슈에 대응하며 확인한 레거시 코드도 정리해 유지보수성 개선",
@@ -698,7 +790,7 @@ export const projects: Project[] = [
     summary:
       "운영 플랫폼을 사용자 입장에서 직접 점검해 UI/UX 문제를 정리하고 관련 팀의 피드백을 반영했습니다. 이 작업을 Kubernetes Monitoring UI 리뉴얼과 플랫폼 공통 탐색 패턴으로 이어갔습니다.",
     background: [
-      "입사 직후, 인프라 자동화 플랫폼 SIP를 운영자 입장에서 직접 사용하고 테스트하며 불편한 지점을 기록했습니다. 목록 검색과 정렬, 모니터링 차트, 메뉴와 화면 흐름, 팝업, 버튼, 로딩 같은 공통 컴포넌트까지 살펴 UI/UX 개선 과제 17건을 정리했습니다.",
+      "입사 직후, 사내 인프라 자동화 플랫폼을 운영자 입장에서 직접 사용하고 테스트하며 불편한 지점을 기록했습니다. 목록 검색과 정렬, 모니터링 차트, 메뉴와 화면 흐름, 팝업, 버튼, 로딩 같은 공통 컴포넌트까지 살펴 UI/UX 개선 과제 17건을 정리했습니다.",
       "각 항목에는 '왜 불편한가'와 함께 개선 방향을 붙였습니다. 예를 들어 1depth 메뉴가 화면 이동과 접기/펼치기를 동시에 수행하는 문제는 '카테고리는 접기/펼치기만, 화면 이동은 2depth에서'로 액션을 분리하는 식입니다.",
       "정리한 내용은 관련 팀과 공유해 피드백을 받았고 수용한 의견을 반영하며 개발했습니다. 이 과정에서 Kubernetes Monitoring 리뉴얼과 Breadcrumb 공통 탐색 패턴을 만들었습니다.",
     ],
@@ -788,10 +880,10 @@ export const projects: Project[] = [
     period: "2016.03 ~ 2016.06",
     color: "mint",
     featured: false,
-    summary: "Grid 중심이던 보안 솔루션의 메인 화면을 사용자 맞춤형 위젯 대시보드로 전환했습니다.",
+    summary: "그리드 중심이던 보안 솔루션의 메인 화면을 사용자 맞춤형 위젯 대시보드로 전환했습니다.",
     highlights: [
       "ExtJS 기반 차세대 솔루션 메인 대시보드 개발",
-      "기존 Grid 중심 화면을 사용자 맞춤형 위젯형 대시보드 구조로 전환",
+      "기존 그리드 중심 화면을 사용자 맞춤형 위젯형 대시보드 구조로 전환",
       "Drag & Drop 위젯 배치와 통계, 모니터링 차트형 위젯, 주기적 데이터 갱신 구현",
     ],
     sections: [
@@ -912,10 +1004,8 @@ export const companies: Company[] = [
     role: "프론트엔드 PL",
     period: "2022.03 – 2023.01",
     duties: [
-      "Vue.js 기반 B2B SaaS 상담 솔루션 Cloudgate, Sellergate와 백오피스 개발. 일정 관리와 작업 분배",
-      "회원가입과 상담 채널 자동화: 관리자가 손으로 확인하던 가입 승인과 반려 흐름을 정책과 크로스 체크하며 자동화. 백엔드 개발자와의 소통을 맡고 프론트 작업을 주니어 개발자에게 나눠 진행",
-      "다른 서비스와 섞여 있던 코드와 사용자, 관리자 화면을 분리해 변경 영향 범위를 줄이고, 불필요한 API 호출과 Vuex, EventBus 사용 범위 정리",
-      "GitFlow, ESLint, Prettier, Vue.js와 JavaScript 코딩 컨벤션 도입. GitHub Actions 배포 자동화",
+      "Vue.js 기반 B2B SaaS 상담 솔루션 Cloudgate, Sellergate와 백오피스 개발. 관리자가 손으로 확인하던 가입 승인과 반려 흐름을 자동화하고 프론트 작업을 주니어 개발자에게 나눠 진행",
+      "섞여 있던 사용자 화면과 관리자 화면을 분리해 변경 영향 범위를 줄이고 GitFlow, ESLint, 코딩 컨벤션과 GitHub Actions 배포 자동화 도입",
     ],
     projectSlugs: ["cloudgate"],
   },
@@ -924,10 +1014,8 @@ export const companies: Company[] = [
     role: "프론트엔드 개발",
     period: "2021.04 – 2022.02",
     duties: [
-      "Vue.js, Nuxt.js 기반 인프라 자동화 플랫폼 SIP 개발과 유지보수. 프론트엔드 일정 관리, 개발 가이드라인과 코딩 컨벤션 정의",
-      "메트릭 모니터링: 대량 데이터를 그리는 차트가 느린 문제를 Chrome DevTools로 측정하고 프론트 탐색 로직의 시간 복잡도를 줄이며 API 개발자와 응답 구조를 협의해 개선",
-      "Kubernetes 모니터링 리뉴얼: KendoGrid를 커스텀해 그리드 안에 Highcharts 메트릭 트렌드를 넣고 깊은 상세 화면에 쓸 Breadcrumb를 만들어 플랫폼 공통 패턴으로 확장",
-      "기능 실행 전에 반복되던 선행 작업을 Cypress E2E 테스트로 줄이고 jQuery 레거시를 Bootstrap-Vue로 마이그레이션. Vue-i18n 국문과 영문 지원, 사용자 매뉴얼 작성",
+      "Vue.js, Nuxt.js 기반 사내 인프라 자동화 플랫폼 개발. 대량 데이터를 그리는 차트가 느린 문제를 측정해 탐색 로직과 API 응답 구조를 함께 고침",
+      "쿠버네티스 모니터링 리뉴얼: 그리드 안에 메트릭 트렌드 차트를 넣고 Breadcrumb를 만들어 플랫폼 공통 탐색 패턴으로 확장",
     ],
     projectSlugs: ["k8s-monitoring"],
   },
@@ -936,9 +1024,8 @@ export const companies: Company[] = [
     role: "프론트엔드 개발",
     period: "2020.04 – 2021.02",
     duties: [
-      "학습 앱 오답노트 WebView: WBS 작성과 일정 산출부터 Vue-cli 프로젝트 구축, 개발, 배포까지 담당. Android, iOS 개발자와 Client Interface를 연동하고, 시험지 데이터(고어, 특수문자, 이미지 크기)를 모바일에 맞게 처리",
-      "앱과 B2B 서비스 관리용 백오피스 개발. AWS EC2에 Nginx와 Jenkins, GitHub를 연동해 배포 환경 구축",
-      "프론트엔드 개발자가 혼자인 상황에서 백엔드 개발자에게 UI 개발 가이드라인을 만들어 교육하고, 기본 화면은 함께 만들고 고도화는 직접 맡는 방식으로 협업",
+      "학습 앱 오답노트 WebView를 일정 산출부터 프로젝트 구축, 개발, 배포까지 담당하고 Android, iOS 개발자와 Client Interface 연동",
+      "AWS EC2에 Nginx, Jenkins, GitHub를 연동해 배포 환경을 구축하고 백엔드 개발자에게 UI 개발 가이드라인을 만들어 교육",
     ],
     projectSlugs: ["wrong-answer-note"],
   },
@@ -947,8 +1034,8 @@ export const companies: Company[] = [
     role: "프론트엔드 개발",
     period: "2019.06 – 2020.04",
     duties: [
-      "TOAST Cloud Admin을 Vue.js로 리뉴얼하고 Restful API 개발. 본사에 상주하며 월 1회 정기 배포와 레거시 리팩토링",
-      "내부 직원 권한 관리와 메뉴, 기능별 권한 제어. 사용자 가이드 서버, 관리자 서버, 공공기관용 클라우드 관리자 서버 셋팅과 운영",
+      "TOAST Cloud Admin을 Vue.js로 리뉴얼하고 RESTful API 개발. 본사에 상주하며 월 1회 정기 배포와 레거시 리팩터링",
+      "내부 직원 권한 관리와 메뉴, 기능별 권한 제어. 사용자 가이드 서버, 관리자 서버, 공공기관용 클라우드 관리자 서버 세팅과 운영",
     ],
     projectSlugs: [],
   },
@@ -957,7 +1044,7 @@ export const companies: Company[] = [
     role: "솔루션 개발",
     period: "2013.12 – 2018.04",
     duties: [
-      "온프레미스 접근통제, 계정관리, 결재 솔루션의 화면과 API를 함께 개발: Flex(ActionScript)와 ExtJS 화면, Java Restful API, Oracle과 MySQL, MariaDB 쿼리 작성과 튜닝(iBATIS, MyBatis)",
+      "온프레미스 접근통제, 계정관리, 결재 솔루션의 화면과 API를 함께 개발: Flex(ActionScript)와 ExtJS 화면, Java RESTful API, Oracle과 MySQL, MariaDB 쿼리 작성과 튜닝(iBATIS, MyBatis)",
       "기존 솔루션: ActionScript 화면에 섞여 있던 비즈니스 로직을 Java 백엔드로 옮겨 분리하고, 영문과 중문(간체, 번체) 다국어와 고객사 이슈 대응",
       "삼성증권 통합 계정관리 시스템 구축: 고객사에 상주하며 본사 담당자와 고객 요구를 정리하고, 사용자 맞춤형 대시보드와 위젯형 화면, 결재 프로세스 화면 개발. 고객사 요구에 맞춘 솔루션 커스터마이징과 운영 이슈 대응",
       "차세대 솔루션 개발: 화면을 통일하려고 컴포넌트와 레이아웃을 모듈화하고, 이 라이브러리를 다른 팀에 교육. IE와 Chrome, Firefox, Safari, Opera 크로스 브라우징 테스트",

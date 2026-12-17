@@ -25,11 +25,26 @@ const core = base.projectKeys.map((k) => getCoreProject(k)!);
 const coreSlugs = new Set(core.map((p) => p.detailSlug));
 const otherProjects = projects.filter((p) => !coreSlugs.has(p.slug));
 
-// 핵심 프로젝트 카드의 아이콘과 대표 수치. 수치는 resume.ts의 metrics와 같은 값이다
-const coreMeta: Record<string, { icon: IconName; metric: string; caption: string; donut?: number }> = {
-  "frontend-system": { icon: "bolt", metric: "13분대 → 3분 이내", caption: "배포 시간" },
-  "hybrid-app": { icon: "bridge", metric: "결제와 인증 흐름 유지", caption: "Web과 App 협업 기준을 명세로" },
-  "branch-map": { icon: "map", metric: "약 2시간 → 30분", caption: "지점맵 작업 시간" },
+// 핵심 프로젝트 카드의 아이콘, 판단 한 줄, 대표 수치. 수치는 resume.ts의 metrics와 같은 값이고 판단 뒤에 둔다
+const coreMeta: Record<string, { icon: IconName; judgment: string; metric: string; caption: string }> = {
+  "frontend-system": {
+    icon: "bolt",
+    judgment: "도구의 기능보다 지금 팀이 유지보수할 수 있는지를 기준으로 배포 구조를 골랐습니다.",
+    metric: "13분대 → 3분 이내",
+    caption: "배포 시간",
+  },
+  "hybrid-app": {
+    icon: "bridge",
+    judgment: "화면 전환보다 결제와 인증이 끊기는 것을 더 큰 위험으로 보고 그 구간부터 정리하고 테스트했습니다.",
+    metric: "결제와 인증 흐름 유지",
+    caption: "Web과 App 협업 기준을 명세로",
+  },
+  "branch-map": {
+    icon: "map",
+    judgment: "사용자가 유닛 번호와 지도를 대조하지 않도록 이미지였던 지점맵을 데이터로 바꿨습니다.",
+    metric: "약 2시간 → 30분",
+    caption: "지점맵 작업 시간",
+  },
 };
 
 function CoreCard({ p }: { p: CoreProject }) {
@@ -48,6 +63,7 @@ function CoreCard({ p }: { p: CoreProject }) {
       </div>
       <h3 className="mt-5 text-[19px] font-[700] leading-snug group-hover:text-accent-strong">{p.title}</h3>
       <p className="mt-1 text-[13px] text-ink-soft">{p.company}</p>
+      <p className="mt-4 text-[15px] leading-relaxed">{meta.judgment}</p>
       <div className="mt-auto pt-6">
         <div className="border-t border-hairline pt-4">
           <p className="text-[13px] text-ink-soft">{meta.caption}</p>
@@ -70,6 +86,7 @@ function ChagokCard() {
           </div>
         </div>
         <p className="mt-4 text-[15px] leading-relaxed">{personalProject.summary}</p>
+        <p className="mt-2 text-[15px] leading-relaxed">{personalProject.homeNote}</p>
         <div className="mt-3 flex flex-wrap gap-2">
           <Tag>{personalProject.meta}</Tag>
         </div>
@@ -104,8 +121,9 @@ function ProjectGrid({ items }: { items: typeof projects }) {
 }
 
 export default function Home() {
+  // 프로필 카드 뒤 기울어진 장식이 휴대폰 폭에서 1px 넘쳐 가로 스크롤이 생기지 않게 자른다(clip은 sticky를 깨지 않는다)
   return (
-    <div className="mx-auto grid max-w-[1440px] gap-6 p-4 sm:p-6 lg:grid-cols-[340px_minmax(0,1fr)] lg:p-8 xl:grid-cols-[360px_minmax(0,1fr)]">
+    <div className="mx-auto grid max-w-[1440px] gap-6 overflow-x-clip p-4 sm:p-6 lg:grid-cols-[340px_minmax(0,1fr)] lg:p-8 xl:grid-cols-[360px_minmax(0,1fr)]">
       <aside className="space-y-6 lg:sticky lg:top-8 lg:self-start">
         <div className="relative pr-10">
           <div className="absolute inset-y-3 right-0 w-[72%] rotate-[4deg] rounded-xl bg-hairline" aria-hidden="true" />
@@ -134,7 +152,7 @@ export default function Home() {
             </dl>
             <p className="mt-5 text-[14px] text-white/75" id="card-stack">기술 스택</p>
             <ul className="mt-1.5 flex flex-wrap gap-1.5" aria-labelledby="card-stack">
-              {["React", "Next.js", "TypeScript", "TanStack Query", "Java", "SQL", "AWS", "Supabase"].map((t) => (
+              {["React", "Next.js", "TypeScript", "TanStack Query", "React Native", "AWS", "Vercel", "Supabase"].map((t) => (
                 <li key={t} className="rounded-pill bg-white/15 px-3 py-1 text-[13px] font-[500]">
                   {t}
                 </li>
