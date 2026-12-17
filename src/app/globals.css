@@ -12,15 +12,17 @@
   --color-surface-soft: #f5f6f8;
   --color-navy: #1b2230;
   --color-navy-soft: #2a3344;
-  --color-accent: #5b9deb;
-  --color-accent-strong: #2f6fd0;
-  --color-accent-soft: #e6f0fc;
+  --color-accent: #61bd74;
+  --color-accent-strong: #388548;
+  --color-accent-soft: #bee2c3;
+  /* accent-soft(#bee2c3) 위 작은 글씨용. 대비 5.28 */
+  --color-accent-ink: #21612f;
   --color-success: #22b573;
   --color-success-soft: #e4f6ec;
   --color-danger: #ef5350;
 
   /* 상세 페이지 다이어그램이 쓰는 색 이름. 값만 새 팔레트로 맞춘다 */
-  --color-block-lime: #e6f0fc;
+  --color-block-lime: #eaf6ec;
   --color-block-lilac: #ecebfa;
   --color-block-cream: #f5f2ea;
   --color-block-pink: #fbeaea;

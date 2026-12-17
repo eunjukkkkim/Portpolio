@@ -206,7 +206,7 @@ export function FeedbackLayer() {
             }}
             rows={4}
             placeholder="이 블록에 대한 피드백 (⌘+Enter로 저장)"
-            className="mt-3 w-full resize-y rounded-md border border-[#d0d4da] p-2 outline-none focus:border-[#2f6fd0]"
+            className="mt-3 w-full resize-y rounded-md border border-[#d0d4da] p-2 outline-none focus:border-[#388548]"
           />
           <div className="mt-2 flex items-center justify-between gap-2">
             <button
@@ -216,7 +216,7 @@ export function FeedbackLayer() {
                 const p = parentBlock(picked);
                 if (p) setPicked(p);
               }}
-              className="rounded-md px-2 py-1 text-[13px] text-[#2f6fd0] hover:bg-[#eef4fc] disabled:text-[#c3c8d0]"
+              className="rounded-md px-2 py-1 text-[13px] text-[#388548] hover:bg-[#eaf6ec] disabled:text-[#c3c8d0]"
             >
               ↑ 상위 블록
             </button>
@@ -228,7 +228,7 @@ export function FeedbackLayer() {
                 type="button"
                 onClick={submit}
                 disabled={!text.trim()}
-                className="rounded-md bg-[#2f6fd0] px-3 py-1 font-[600] text-white disabled:opacity-40"
+                className="rounded-md bg-[#388548] px-3 py-1 font-[600] text-white disabled:opacity-40"
               >
                 저장
               </button>
@@ -259,7 +259,7 @@ export function FeedbackLayer() {
                 <div className="mt-2 flex gap-3 text-[12px]">
                   <button
                     type="button"
-                    className="text-[#2f6fd0]"
+                    className="text-[#388548]"
                     onClick={() =>
                       call(`/${it.id}`, { method: "PATCH", body: JSON.stringify({ status: it.status === "open" ? "resolved" : "open" }) })
                     }

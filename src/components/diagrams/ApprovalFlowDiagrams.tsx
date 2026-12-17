@@ -39,7 +39,7 @@ export function ApprovalFlow() {
             {s.alerts.length > 0 && (
               <ul className="flex flex-wrap gap-1.5">
                 {s.alerts.map((a) => (
-                  <li key={a} className="rounded-pill bg-accent-soft px-2.5 py-1 text-[13px] font-[500] text-accent-strong">
+                  <li key={a} className="rounded-pill bg-accent-soft px-2.5 py-1 text-[13px] font-[500] text-accent-ink">
                     {a}
                   </li>
                 ))}
@@ -49,7 +49,7 @@ export function ApprovalFlow() {
         ))}
       </ol>
       <p className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-1 text-body-sm">
-        <span className="rounded-pill bg-accent-soft px-2.5 py-1 text-[13px] font-[500] text-accent-strong">알림</span>
+        <span className="rounded-pill bg-accent-soft px-2.5 py-1 text-[13px] font-[500] text-accent-ink">알림</span>
         결재 권한 위임, 회수 알림은 결재 위임 관리에서 별도로 발생
       </p>
     </Figure>

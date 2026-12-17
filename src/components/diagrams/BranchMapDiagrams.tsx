@@ -64,8 +64,8 @@ function Units({ highlight }: { highlight: boolean }) {
             y={y}
             width={UW}
             height={UH}
-            fill={isTarget ? "#2f6fd0" : highlight ? "#fff" : "#e5e7eb"}
-            stroke={highlight ? "#2f6fd0" : "#c3c8d0"}
+            fill={isTarget ? "#388548" : highlight ? "#fff" : "#e5e7eb"}
+            stroke={highlight ? "#388548" : "#c3c8d0"}
             strokeWidth={highlight ? 0.8 : 0.6}
           />,
         );
@@ -103,13 +103,13 @@ export function MapBeforeAfter() {
             유닛 데이터 매핑, 위치 하이라이트
           </p>
           <svg viewBox="0 0 300 230" className="w-full" role="img" aria-label="내 유닛 위치가 하이라이트된 SVG 지점맵">
-            <rect x="20" y="24" width="260" height="180" fill="#fff" stroke="#2f6fd0" strokeWidth="1.4" />
+            <rect x="20" y="24" width="260" height="180" fill="#fff" stroke="#388548" strokeWidth="1.4" />
             <Units highlight />
             <text x={tx + UW / 2} y={ty + 13.5} textAnchor="middle" fontSize="8" fontWeight="700" fill="#fff">
               S07
             </text>
             <g transform={`translate(${tx + UW + 4}, ${ty - 18})`}>
-              <rect width="50" height="16" rx="8" fill="#2f6fd0" />
+              <rect width="50" height="16" rx="8" fill="#388548" />
               <text x="25" y="11" textAnchor="middle" fontSize="8" fill="#fff">
                 내 유닛
               </text>

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import {
+  aiChatProject,
   certifications,
   companies,
   education,
@@ -79,14 +80,16 @@ export default async function PrintPage({ params }: Params) {
         {getIntroduction(role).map((p) => (
           <p key={p.slice(0, 20)}>{p}</p>
         ))}
-        <div className="doc-strengths">
-          {getStrengths(role).map((g) => (
-            <div key={g.title}>
-              <p className="doc-strength-title">{g.title}</p>
-              <List items={g.items} />
-            </div>
-          ))}
-        </div>
+        {getStrengths(role).length > 0 && (
+          <div className="doc-strengths">
+            {getStrengths(role).map((g) => (
+              <div key={g.title}>
+                <p className="doc-strength-title">{g.title}</p>
+                <List items={g.items} />
+              </div>
+            ))}
+          </div>
+        )}
       </section>
 
       <section className="doc-section">
@@ -141,6 +144,21 @@ export default async function PrintPage({ params }: Params) {
           </p>
           <p style={{ marginTop: "1.5mm" }}>{personalProject.summary}</p>
           <List items={personalProject.bullets} />
+        </div>
+        <div className="doc-item">
+          <div className="doc-item-head">
+            <p className="doc-item-title">
+              {aiChatProject.title}: {aiChatProject.subtitle}
+            </p>
+            <p className="doc-item-meta">{aiChatProject.meta}</p>
+          </div>
+          <p className="doc-item-sub">
+            <a href={aiChatProject.links.demo}>데모</a>
+            {" | "}
+            <a href={aiChatProject.links.repo}>GitHub</a>
+          </p>
+          <p style={{ marginTop: "1.5mm" }}>{aiChatProject.summary}</p>
+          <List items={aiChatProject.bullets} />
         </div>
       </section>
 

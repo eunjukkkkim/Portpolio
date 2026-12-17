@@ -44,7 +44,7 @@ export function IconChip({ name, tone = "accent" }: { name: IconName; tone?: "ac
 }
 
 export function Tag({ children, tone = "blue" }: { children: ReactNode; tone?: "blue" | "green" | "gray" }) {
-  const cls = { blue: "bg-accent-soft text-accent-strong", green: "bg-success-soft text-[#15803d]", gray: "bg-surface-soft text-ink-soft" }[tone];
+  const cls = { blue: "bg-accent-soft text-accent-ink", green: "bg-success-soft text-[#15803d]", gray: "bg-surface-soft text-ink-soft" }[tone];
   return <span className={`inline-flex items-center rounded-pill px-3 py-1 text-[13px] font-[500] ${cls}`}>{children}</span>;
 }
 

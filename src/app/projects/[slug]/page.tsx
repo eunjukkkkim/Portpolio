@@ -109,13 +109,13 @@ export default async function ProjectPage({ params }: Params) {
           <nav aria-label="다른 프로젝트" className="no-print order-5 lg:order-none">
             <Panel className="space-y-2 p-5" as="div">
               {prev && (
-                <Link href={`/projects/${prev.slug}/`} className="block rounded-md bg-surface-soft px-4 py-3 hover:bg-accent-soft">
+                <Link href={`/projects/${prev.slug}/`} className="block rounded-md bg-surface-soft px-4 py-3 hover:bg-block-lime">
                   <span className="block text-[13px] text-ink-soft">← 이전 프로젝트</span>
                   <span className="mt-0.5 block text-[15px] font-[600]">{prev.title}</span>
                 </Link>
               )}
               {next && (
-                <Link href={`/projects/${next.slug}/`} className="block rounded-md bg-surface-soft px-4 py-3 hover:bg-accent-soft">
+                <Link href={`/projects/${next.slug}/`} className="block rounded-md bg-surface-soft px-4 py-3 hover:bg-block-lime">
                   <span className="block text-[13px] text-ink-soft">다음 프로젝트 →</span>
                   <span className="mt-0.5 block text-[15px] font-[600]">{next.title}</span>
                 </Link>
@@ -186,7 +186,7 @@ export default async function ProjectPage({ params }: Params) {
                       ))}
                     </ul>
                   </div>
-                  <div className="rounded-lg bg-accent-soft p-6">
+                  <div className="rounded-lg bg-block-lime p-6">
                     <Tag>TO-BE</Tag>
                     <ul className="mt-4 space-y-3 text-[15px] leading-relaxed">
                       {project.toBe.map((t) => (

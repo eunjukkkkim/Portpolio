@@ -113,7 +113,7 @@ export function AlternativesDecision() {
           return (
             <li
               key={a.name}
-              className={`flex flex-col rounded-md p-5 ${chosen ? "bg-accent-soft ring-1 ring-inset ring-accent" : "border border-dashed border-ink-soft/50"}`}
+              className={`flex flex-col rounded-md p-5 ${chosen ? "bg-block-lime ring-1 ring-inset ring-accent" : "border border-dashed border-ink-soft/50"}`}
             >
               <div className="flex items-center justify-between gap-2">
                 <p className="text-caption">Option 0{i + 1}</p>

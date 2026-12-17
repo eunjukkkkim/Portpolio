@@ -4,7 +4,7 @@ import Link from "next/link";
 export function LinkTile({ href, label, note }: { href: string; label: string; note?: string }) {
   const external = href.startsWith("http");
   const cls =
-    "group flex items-center justify-between gap-3 rounded-md bg-surface-soft px-4 py-3 transition-colors hover:bg-accent-soft";
+    "group flex items-center justify-between gap-3 rounded-md bg-surface-soft px-4 py-3 transition-colors hover:bg-block-lime";
   const body = (
     <>
       <span>

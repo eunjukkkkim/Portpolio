@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import { Outfit } from "next/font/google";
-import { profile } from "@/data/resume";
+import { lead, profile } from "@/data/resume";
 import { FeedbackLayer } from "@/components/feedback/FeedbackLayer";
+import { TextEditLayer } from "@/components/feedback/TextEditLayer";
 import "./globals.css";
 
 // 숫자와 영문 제목용 기하학 산세리프. 한글은 Pretendard(아래 link)
@@ -12,10 +13,10 @@ export const metadata: Metadata = {
     default: `${profile.name} | 포트폴리오`,
     template: `%s | ${profile.name}`,
   },
-  description: profile.lead,
+  description: lead,
   openGraph: {
     title: `${profile.name} | 포트폴리오`,
-    description: profile.lead,
+    description: lead,
     type: "website",
     locale: "ko_KR",
   },
@@ -33,7 +34,12 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body>
         <main>{children}</main>
         {/* 화면 피드백 오버레이: 개발 서버에서만 */}
-        {process.env.NODE_ENV === "development" && <FeedbackLayer />}
+        {process.env.NODE_ENV === "development" && (
+          <>
+            <FeedbackLayer />
+            <TextEditLayer />
+          </>
+        )}
       </body>
     </html>
   );

@@ -75,7 +75,7 @@ export interface RoleVariant {
   key: RoleKey;
   label: string;
   projectKeys: string[];
-  // 있으면 소개 첫 문장(profile.lead)을 이 문단으로 바꾸고, 홈 소개의 나머지 문장은 다음 문단으로 둔다
+  // 있으면 홈 소개 대신 이 문단 하나를 소개로 쓴다
   intro?: string;
   // 있으면 홈의 역량 요약(siteStrengths) 대신 쓴다
   strengths?: { title: string; items: string[] }[];
@@ -90,41 +90,23 @@ export const profile = {
   phone: "+82 10 4107 4416",
   // Vercel 운영 주소. 비우면 PDF 상단과 상세 링크를 표시하지 않는다.
   siteUrl: "https://portfolio-eunju.vercel.app",
-  headline: "화면과 그 화면이 만들어지는 구조를 함께 보는 11년 차 개발자",
-  // 검색 결과와 링크 미리보기에 쓰는 설명. 홈 소개의 첫 문장과 같다.
-  lead: "경계를 두지 않고 제품과 고객의 문제를 끝까지 해결하는 엔지니어입니다.",
+  // 홈 프로필 카드 이름 아래 한 줄: 직무, 연차, 주력 스택
+  headline: "프론트엔드 엔지니어",
+  mainStack: "React, Next.js, TypeScript",
 };
 
-// 소개. 사이트 홈과 기본 PDF가 쓴다. 다른 직군 PDF는 RoleVariant.intro 뒤에 첫 문장을 뺀 나머지를 붙인다.
+// 소개. 사이트 홈과 기본, 프론트엔드 PDF가 쓴다. 프로덕트와 FDE PDF는 RoleVariant.intro를 쓴다.
 export const siteIntroduction: string[] = [
-  "경계를 두지 않고 제품과 고객의 문제를 끝까지 해결하는 엔지니어입니다. 현장에서 마주치는 문제를 정확하게 파악해 상황에 맞는 방법을 찾는 데 집중하며, 운영 중인 서비스에서는 안정성이 가장 중요하다고 생각합니다. 새로운 기능이나 기술 선택도 안정성이 뒷받침될 때 온전한 사용자 경험이 되기 때문입니다.",
+  "웹 화면을 만든 지 10년이 넘은 프론트엔드 엔지니어입니다. 보안 솔루션 회사에서 화면과 Java API를 함께 개발하며 일을 시작했고, 증권사에 상주하며 고객 요구에 맞춰 솔루션을 고치는 일도 했습니다.",
+  "이후에는 프론트엔드에 집중해 Vue.js로 클라우드 관리 콘솔과 사내 인프라 플랫폼, B2B SaaS를 만들었고, 학습 앱의 WebView를 Android, iOS 개발자와 함께 개발했습니다. 최근 2년 반은 세컨신드롬에서 프론트엔드 리드로 일하며 Next.js, React, TypeScript로 서비스와 백오피스, 하이브리드 앱을 맡았습니다.",
+  "화면과 서버를 모두 다뤄 본 경험이 있어, API를 정할 때는 화면에 필요한 데이터부터 정리해 백엔드 개발자와 함께 맞춰 갑니다. 배포 환경과 컨벤션은 팀 모두가 쓰는 것이라 구성원들의 방식을 존중하며 논의하고, 시험 단계를 거쳐 정착시켜 왔습니다. 앞으로도 팀과 함께 호흡을 맞추며, 오래 운영할 수 있는 서비스를 만들고 싶습니다.",
 ];
 
-// 홈 소개 아래 역량별 경험 요약. 핵심 프로젝트와 개인 프로젝트에 이미 있는 내용은 넣지 않는다.
-export const siteStrengths: { title: string; items: string[] }[] = [
-  {
-    title: "풀스택 기본기와 협업",
-    items: [
-      "커리어 초반 화면과 서버를 함께 다룬 경험을 바탕으로, API를 맞출 때 화면에 필요한 데이터와 구조를 먼저 정리해 백엔드 개발자와 논의",
-    ],
-  },
-  {
-    title: "고객 현장의 문제 해결",
-    items: ["증권사에 상주하며 고객사 요구사항에 맞춰 솔루션을 커스터마이징하고 운영 이슈에 대응"],
-  },
-  {
-    title: "개발 환경 구축과 리딩",
-    items: [
-      "프로젝트 초기 셋업부터 배포 환경 구축까지 담당",
-      "컨벤션과 브랜치 전략, 배포 흐름을 구성원들의 방식을 존중하며 논의하고 시험 단계를 거쳐 정착",
-    ],
-  },
-  {
-    title: "AI 활용",
-    items: ["AI로 구현 속도를 높이되, 결정과 실제 동작 확인, 검증 기준은 직접 챙기는 방식으로 개발"],
-  },
-];
+// 검색 결과와 링크 미리보기에 쓰는 설명. 홈 소개의 첫 문장을 그대로 쓴다(소개를 고치면 같이 바뀐다).
+export const lead = siteIntroduction[0].split(/(?<=다\.)\s/)[0];
 
+// 홈 소개 아래 역량별 경험 요약. 지금 소개가 경력 흐름과 협업 방식을 다 담고 있어 비워 둔다(비어 있으면 화면과 PDF에 나오지 않는다).
+export const siteStrengths: { title: string; items: string[] }[] = [];
 
 export const coreProjects: CoreProject[] = [
   {
@@ -134,11 +116,11 @@ export const coreProjects: CoreProject[] = [
     detailSlug: "frontend-system",
     bullets: [
       "기능 개발과 병행할 수 있게 개선 과제를 작은 단위로 나눠 단계별로 검증",
-      "Babel을 SWC로 전환(완전 적용이 어려운 부분은 Babel 병행), Dynamic Import 코드 스플리팅, Bundle Analyzer로 찾은 무거운 패키지 교체: 빌드 64초 → 27초, 공통 번들 489kB → 339kB",
-      "배포 라이브러리가 Next.js v13 이상을 지원하지 않아 SST, Docker, ECR, ECS 대안을 테스트하고 인프라 비용과 개발 생산성, 유지보수를 따져 Vercel로 전환. 빌드 최적화를 더해 배포 13분대 → 3분 이내",
+      "Babel을 SWC로 전환(완전 적용이 어려운 부분은 Babel 병행), Dynamic Import 코드 스플리팅, Bundle Analyzer로 찾은 무거운 패키지 교체: 로컬 빌드 64초 → 27초, 공통 번들(First Load JS) 489kB → 339kB",
+      "배포 라이브러리가 Next.js v13 이상을 지원하지 않아 SST, Docker, ECR, ECS 대안을 테스트하고 인프라 비용과 개발 생산성, 유지보수를 따져 Vercel로 전환. 빌드 최적화를 더해 배포 시간을 기존 AWS 평균 10분에서 3분 이내로 줄임(캐시 무효화와 태그 생성 시간 제외)",
       "Lambda 버전이 쌓여 배포가 실패하던 문제를 네이밍 규칙과 일괄 삭제 스크립트로 해결(저장소 용량 99% 확보), CloudFront 캐시 무효화와 Git 태깅 자동화",
       "AI로 기존 AWS 인프라 구성을 분석해 쓰지 않는 Replica, CloudFront, 개발과 스테이징 환경 같은 레거시 리소스를 정리하고 Vercel 단일 배포 구조로 옮김",
-      "prefetchQuery와 dehydrate, Promise.all 병렬 요청, 불필요한 리렌더 차단: Lighthouse(모바일) 34 → 50, FCP 3.4s → 1.6s, TBT 1530ms → 630ms. 50점 이상은 코드 구조를 바꿔야 해서 공수를 따져 우선순위를 낮추고 다음 단계 과제로 계획",
+      "prefetchQuery와 dehydrate, Promise.all 병렬 요청, 불필요한 리렌더 차단: Lighthouse(모바일) 34 → 50, FCP 3.4s → 1.6s, TBT 1530ms → 630ms",
     ],
   },
   {
@@ -165,7 +147,7 @@ export const coreProjects: CoreProject[] = [
       "디자인 리소스의 SVG export 규칙과 유닛 단위 데이터 매핑 구조를 설계해 리소스와 운영 데이터 연결",
       "조회, 수정, 리소스 업로드, 생성 규칙 검증까지 하는 백오피스를 만들고 앱 WebView에서 위치 확인과 유닛 제어까지 이어지게 연동",
       "프로토타입, 부서별 리뷰, 테스트 지점 적용을 거쳐 약 100개 지점에 순차 적용",
-      "결과: 지점맵 작업 시간 약 2시간 → 30분(75% 감소), 제작부터 화면 반영까지 전사 표준 프로세스로 전환",
+      "결과: 지점맵 평균 작업 시간 약 2시간 → 30분(75% 감소), 제작부터 화면 반영까지 전사 표준 프로세스로 전환",
     ],
   },
   {
@@ -191,34 +173,12 @@ export const roles: RoleVariant[] = [
     key: "frontend",
     label: "프론트엔드",
     projectKeys: ["frontend-system", "hybrid-app", "branch-map"],
-    // 근거: 원본 이력서 문서의 프론트엔드 탭 소개. 리딩 기간 합산(3년 이상)은 쓰지 않는다
-    intro:
-      "화면과 그 화면이 만들어지는 구조를 함께 보는 프론트엔드 엔지니어입니다. Next.js와 React로 B2B와 B2C 서비스, 백오피스, 하이브리드 앱 WebView를 만들며 빌드와 배포, 성능, 개발 컨벤션 같은 기반 작업을 꾸준히 맡아 왔습니다. 개선 과제는 기능 개발과 함께 갈 수 있게 작게 나누고 바꾼 뒤에는 수치로 효과를 확인합니다.",
     strengths: [
       {
         title: "프론트엔드 리딩",
         items: [
           "세컨신드롬 프론트엔드 리드와 더화이트커뮤니케이션 PL로 일정과 우선순위, 업무 분배를 맡음",
-          "컨벤션과 브랜치 전략, 배포 흐름을 구성원들의 방식을 존중하며 논의하고 시험 단계를 거쳐 정착",
         ],
-      },
-      {
-        title: "측정에서 시작하는 성능 개선",
-        items: [
-          "대량 데이터를 그리는 차트가 느린 문제를 측정해 탐색 로직과 API 응답 구조를 함께 고침",
-          "위젯 대시보드의 메모리 누수를 Chrome DevTools로 측정하며 단계별로 최적화",
-        ],
-      },
-      {
-        title: "화면 일관성과 공통 컴포넌트",
-        items: [
-          "디자이너 없이 Ant Design을 커스텀해 백오피스 화면을 통일하고 주니어 개발자에게 가이드",
-          "컴포넌트와 레이아웃을 모듈화해 화면을 통일하고 이 라이브러리를 다른 팀에 교육",
-        ],
-      },
-      {
-        title: "AI 활용",
-        items: ["AI로 구현 속도를 높이되, 결정과 실제 동작 확인, 검증 기준은 직접 챙기는 방식으로 개발"],
       },
     ],
   },
@@ -247,10 +207,6 @@ export const roles: RoleVariant[] = [
           "관리자가 손으로 확인하던 가입 승인과 반려 흐름을 자동화",
         ],
       },
-      {
-        title: "AI 활용",
-        items: ["AI로 구현 속도를 높이되, 결정과 실제 동작 확인, 검증 기준은 직접 챙기는 방식으로 개발"],
-      },
     ],
   },
   {
@@ -276,10 +232,6 @@ export const roles: RoleVariant[] = [
           "관리자가 손으로 확인하던 가입 승인과 반려 흐름을 자동화",
         ],
       },
-      {
-        title: "AI 활용",
-        items: ["AI로 구현 속도를 높이되, 결정과 실제 동작 확인, 검증 기준은 직접 챙기는 방식으로 개발"],
-      },
     ],
   },
 ];
@@ -288,11 +240,10 @@ export function getRole(key: string) {
   return roles.find((r) => r.key === key);
 }
 
-// 직군별 소개. 직군 문단 뒤에 홈 소개에서 첫 문장을 뺀 나머지(일하는 기준)를 붙인다.
+// 직군별 소개. 직군 문단이 있으면 그것만 쓰고(홈 소개와 내용이 겹치지 않게), 없으면 홈 소개를 그대로 쓴다.
 export function getIntroduction(role?: RoleVariant): string[] {
   if (!role?.intro) return siteIntroduction;
-  const [first, ...rest] = siteIntroduction;
-  return [role.intro, first.replace(profile.lead, "").trim(), ...rest];
+  return [role.intro];
 }
 
 export function getStrengths(role?: RoleVariant) {
@@ -312,8 +263,8 @@ export const measurements: {
   afterText: string;
   slug: string;
 }[] = [
-  { label: "빌드 시간", before: 64, after: 27, beforeText: "64초", afterText: "27초", slug: "frontend-system" },
-  { label: "배포 시간", before: 13, after: 3, beforeText: "13분대", afterText: "3분 이내", slug: "frontend-system" },
+  { label: "로컬 빌드 시간", before: 64, after: 27, beforeText: "64초", afterText: "27초", slug: "frontend-system" },
+  { label: "배포 시간", before: 10, after: 3, beforeText: "평균 10분", afterText: "3분 이내", slug: "frontend-system" },
   { label: "지점맵 작업 시간", before: 120, after: 30, beforeText: "약 2시간", afterText: "30분", slug: "branch-map" },
 ];
 
@@ -332,13 +283,32 @@ export const personalProject = {
     "기기 저장을 원본으로, 서버를 백업으로 두고 앱, 위젯, Apple Watch가 동시에 기록해도 결과가 어긋나지 않도록 반영 순서를 한 곳에서 관리",
     "브랜치, 검증, 빌드, 태그를 같은 순서로 거치는 출시 흐름을 자동화해 공개 후 한 달 동안 7번 업데이트",
     "관리자 대시보드는 사람 수 기준으로 집계해 지표 왜곡을 막고 개인정보 열은 DB 권한 단계에서 차단",
-    "AI 협업: 결정은 직접 내리고 구현은 AI에 맡기되, 구현과 분리한 검토 에이전트를 먼저 거치고 실기기에서 확인한 뒤 출시",
+    "AI 협업: 설계와 결정은 직접 하고, AI가 만든 코드는 구현과 분리한 검토 에이전트와 실기기 확인을 거친 뒤 출시",
   ],
   links: {
     landing: "https://chagok.novum-lab.com",
     detail: "/projects/chagok/",
     // 배포 후 채운다. 비어 있으면 표시하지 않는다.
     storybook: "https://novum-lab-kr.github.io/chagok-storybook/?path=/docs/design-system-overview--docs",
+  },
+};
+
+// 개인 프로젝트 ai-chat. 근거는 저장소 README(eunjukkkkim/ai-chat)의 구현 범위만 쓴다
+export const aiChatProject = {
+  title: "AI Chat",
+  subtitle: "LLM 응답 스트리밍 채팅 웹앱",
+  meta: "1인 개발, Next.js 16, OpenRouter, Prisma, Neon Postgres",
+  summary:
+    "OpenRouter가 보내는 SSE 스트림을 브라우저로 그대로 중계하면서 같은 스트림을 파싱해 응답을 DB에 저장하는 채팅 앱입니다.",
+  bullets: [
+    "네트워크 chunk와 SSE 이벤트의 경계가 달라도 완성된 이벤트만 꺼내는 파서를 만들어 서버와 클라이언트가 함께 사용. chunk 사이에 걸린 한글도 깨지지 않게 복원",
+    "스트림이 끝나는 방식(정상 종료, 에러, 사용자 중단)에 따라 응답 상태를 한 번만 저장하고 중단해도 그때까지 받은 내용은 보존",
+    "브라우저의 중단 요청을 OpenRouter 호출까지 전달해 모델 호출도 함께 정리",
+    "메시지 저장은 짧은 트랜잭션으로 끝내고 수십 초 걸리는 스트리밍은 트랜잭션 밖에서 실행",
+  ],
+  links: {
+    demo: "https://ai-chat-xi-six-54.vercel.app",
+    repo: "https://github.com/eunjukkkkim/ai-chat",
   },
 };
 
@@ -442,7 +412,7 @@ export const projects: Project[] = [
       "개선 이후 생기는 이슈를 트래킹하고 성능을 계속 모니터링",
     ],
     metrics: [
-      { label: "배포 시간", before: "13분대", after: "3분 이내" },
+      { label: "배포 시간 (기존 AWS 평균 대비)", before: "평균 10분", after: "3분 이내" },
       { label: "로컬 빌드 시간", before: "64.3초", after: "26.9초" },
       { label: "공통 번들 (First Load JS)", before: "489kB", after: "339kB" },
       { label: "Lambda 저장소 확보", after: "99%" },
@@ -512,7 +482,6 @@ export const projects: Project[] = [
           "Chrome DevTools Coverage 측정 후 불필요한 CSS, 리소스 제거",
           "useMemo, useCallback 활용과 컴포넌트 분리로 불필요한 리렌더 차단",
           "Total Blocking Time 1530ms → 630ms로 단축",
-          "50점 이상은 코드 구조를 바꿔야 해서 공수를 따져 우선순위를 낮추고 다음 단계 과제로 계획",
         ],
       },
       {
@@ -979,7 +948,6 @@ export const companies: Company[] = [
       "React, Next.js App Router, TypeScript로 방문자 현황 모니터링 대시보드 개발",
       "층별, 구역별 혼잡도를 보여 주는 SVG 도서관 맵 컴포넌트 개발",
       "FSD(Feature-Sliced Design)로 도메인 단위 모듈 분리, ApexCharts와 Recharts, Sankey 차트로 방문자 통계 화면 구성",
-      "AI 협업 개발: Cursor, ChatGPT, Claude Code로 기존 기능 구조를 분석해 신규 기능이 들어갈 자리를 먼저 설계하고 컴포넌트 단위로 작게 나눠 구현. 화면 구현과 리팩터링을 나눠 구조를 정리",
     ],
     projectSlugs: ["library-dashboard"],
   },
@@ -988,14 +956,14 @@ export const companies: Company[] = [
     role: "프론트엔드 리드",
     period: "2023.02 – 2025.08",
     summary:
-      "O2O 창고 서비스 미니창고 다락의 서비스, B2B 파트너 관리 시스템, 백오피스를 개발했고, 프론트엔드 일정과 우선순위, 업무 분배를 맡았습니다.",
+      "O2O 창고 서비스 미니창고 다락의 서비스, B2B 파트너 관리 시스템, 백오피스를 React, Next.js, TypeScript로 개발했고, 프론트엔드 일정과 우선순위, 업무 분배를 맡았습니다.",
     duties: [
       "핵심 프로젝트: 프론트 시스템 개선, 하이브리드 앱 전환, 지점맵 시스템",
       "네이버페이 연동 리딩: 백엔드, Android와 iOS 개발자, 네이버페이 담당자 사이의 소통을 맡아 오픈 일정을 맞추고, 아직 WebView로 바뀌지 않은 결제 페이지까지 함께 전환",
       "B2B 홈페이지: 상담 인입 데이터를 Firestore에 쌓고 Google Apps Script 트리거로 스프레드시트 적재와 JIRA 티켓 생성을 자동화. 자주 바뀌는 화면은 S3의 JSON만 바꾸면 갱신되게 템플릿화",
       "GA와 Clarity로 사용자 행동을 추적해 기획 파트와 함께 UI를 고치고, Sentry로 오류 추적",
       "백오피스: 지점과 유닛 운영 관리, 에어컨과 제습기를 제어하는 IoT 지점 대시보드, 권한 기반 접근 제어. 디자이너 없이 Ant Design을 커스텀해 화면을 통일하고 주니어 개발자에게 가이드",
-      "AI 협업 개발: Cursor, ChatGPT, Claude Code로 레거시 코드의 기존 로직과 영향 범위를 먼저 분석하고, 수정 계획을 세운 뒤 고치는 방식으로 개선 작업 진행. AI가 만든 변경은 직접 검증한 뒤 반영",
+      "레거시 수정은 AI로 기존 로직과 영향 범위를 먼저 분석하고 수정 계획을 세운 뒤 진행. AI가 만든 변경은 직접 검증한 뒤 반영",
     ],
     projectSlugs: ["frontend-system", "hybrid-app", "branch-map", "backoffice"],
   },
