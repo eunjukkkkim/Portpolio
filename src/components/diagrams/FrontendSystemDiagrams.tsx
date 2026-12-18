@@ -10,15 +10,18 @@ function camelBreaks(text: string) {
 }
 
 export function FlowRow({ nodes, edges }: { nodes: Node[]; edges: string[] }) {
+  // 단계가 5개 이상이면 가로로 놓았을 때 칸이 좁아 글이 잘게 끊긴다. 이때는 세로 단계로 두고, 넓은 화면에서는 이름과 설명을 한 줄에 놓는다
+  if (nodes.length >= 5) return <FlowSteps nodes={nodes} edges={edges} />;
   // 화살표는 칸 사이 간격에 두어 모든 칸이 같은 너비를 갖게 한다. 화살표 설명이 없으면 간격을 좁힌다
   const labeled = edges.some(Boolean);
   return (
-    <ol className={`flex flex-col items-stretch @3xl:flex-row @3xl:items-start ${labeled ? "@3xl:gap-20" : "@3xl:gap-8"}`}>
+    <ol className={`flex flex-col items-stretch @3xl:flex-row ${labeled ? "@3xl:gap-20" : "@3xl:gap-8"}`}>
       {nodes.map((n, i) => (
         <li key={n.name} className="relative flex flex-col items-stretch @3xl:min-w-0 @3xl:flex-1">
-          <div className="flex flex-col gap-2">
+          {/* 가로 배치에서 칸 높이를 같은 줄의 가장 긴 칸에 맞춘다 */}
+          <div className="flex flex-col gap-2 @3xl:flex-1">
             <div
-              className={`rounded-md p-4 break-keep [overflow-wrap:anywhere] @3xl:min-h-28 ${n.accent ? "bg-block-lime" : "bg-surface-soft"}`}
+              className={`rounded-md p-4 break-keep [overflow-wrap:anywhere] @3xl:min-h-28 @3xl:flex-1 ${n.accent ? "bg-block-lime" : "bg-surface-soft"}`}
             >
               <p className="text-[17px] font-[600]">{n.name}</p>
               <p className="mt-1 text-body-sm">{camelBreaks(n.desc)}</p>
@@ -38,6 +41,39 @@ export function FlowRow({ nodes, edges }: { nodes: Node[]; edges: string[] }) {
                 →
               </span>
               <span className="text-caption">{edges[i]}</span>
+            </div>
+          )}
+        </li>
+      ))}
+    </ol>
+  );
+}
+
+function FlowSteps({ nodes, edges }: { nodes: Node[]; edges: string[] }) {
+  return (
+    <ol className="flex flex-col">
+      {nodes.map((n, i) => (
+        <li key={n.name} className="flex flex-col">
+          <div
+            className={`grid gap-1 rounded-md px-5 py-4 break-keep @3xl:grid-cols-[2rem_11rem_minmax(0,1fr)] @3xl:items-baseline @3xl:gap-4 ${
+              n.accent ? "bg-block-lime" : "bg-surface-soft"
+            }`}
+          >
+            <span className="text-number hidden text-[15px] font-[600] text-accent-strong @3xl:block">{String(i + 1).padStart(2, "0")}</span>
+            <p className="text-[17px] font-[600]">{n.name}</p>
+            <p className="text-body-sm">{n.desc}</p>
+            {n.pain && (
+              <div className="@3xl:col-start-3">
+                <PainNote tilt={i % 2 ? 1.2 : -1.2}>{n.pain}</PainNote>
+              </div>
+            )}
+          </div>
+          {i < nodes.length - 1 && (
+            <div className="flex items-center justify-center gap-2 py-1.5 text-ink-soft">
+              <span aria-hidden="true" className="text-[16px]">
+                ↓
+              </span>
+              {edges[i] && <span className="text-caption">{edges[i]}</span>}
             </div>
           )}
         </li>

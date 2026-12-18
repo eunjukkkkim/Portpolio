@@ -88,7 +88,7 @@ export function PageChecklist() {
 export const backofficeDiagrams = {
   background: <PermissionMapping />,
   sections: {
-    "접근 제어 레이어 역할 분리": <AccessLayers />,
-    "신규 페이지 연동 체크리스트": <PageChecklist />,
+    "어느 단계에서 막아야 하는지 기준이 없던 문제": <AccessLayers />,
+    "새 화면을 추가할 때마다 연동이 빠지는 문제": <PageChecklist />,
   },
 };

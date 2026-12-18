@@ -13,7 +13,7 @@ export function Panel({ children, className = "", as: Tag = "section", id }: { c
 export function SectionHead({ title, id, action }: { title: string; id?: string; action?: ReactNode }) {
   return (
     <div className="mb-5 flex items-center justify-between gap-4">
-      <h2 id={id} className="text-[22px] font-[700] tracking-[-0.01em]">
+      <h2 id={id} className="scroll-mt-8 text-[22px] font-[700] tracking-[-0.01em]">
         {title}
       </h2>
       {action}

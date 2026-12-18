@@ -20,6 +20,7 @@ import { IconChip, Panel, SectionHead } from "@/components/ds";
 import type { IconName } from "@/components/ds/icons";
 import { ProjectCard } from "@/components/ProjectCard";
 import { LinkTile } from "@/components/ui";
+import { SectionNav } from "@/components/SectionNav";
 
 const base = getRole("base")!;
 const core = base.projectKeys.map((k) => getCoreProject(k)!);
@@ -167,19 +168,16 @@ export default function Home() {
       <aside className="space-y-6 lg:sticky lg:top-8 lg:self-start">
         <div>
           <div className="overflow-hidden rounded-xl bg-paper shadow-[var(--shadow-panel)]">
-            <div className="bg-accent-soft px-6 pb-5 pt-6">
+            <div className="bg-gradient-to-b from-block-lime to-paper px-6 pb-3 pt-7">
               <h1 className="text-[28px] font-[700] leading-tight tracking-[-0.02em]">{profile.name}</h1>
-              <p className="mt-1 text-[16px] font-[600] text-accent-ink">{profile.headline}</p>
-              <p className="mt-0.5 text-[14px] text-accent-ink">
-                경력 <span className="text-number">{profile.totalCareer}</span> · {profile.mainStack}
-              </p>
+              <p className="mt-1 text-[16px] font-[600] text-accent-strong">{profile.headline}</p>
             </div>
             <div className="p-6">
               <dl className="space-y-1 text-[14px]">
                 <div className="flex gap-3">
                   <dt className="w-10 shrink-0 text-ink-soft">이메일</dt>
                   <dd className="min-w-0 break-all">
-                    <a href={`mailto:${profile.email}`} className="font-[500] underline decoration-accent hover:decoration-accent-strong">
+                    <a href={`mailto:${profile.email}`} className="font-[500] transition-colors hover:text-accent-strong">
                       {profile.email}
                     </a>
                   </dd>
@@ -187,7 +185,7 @@ export default function Home() {
                 <div className="flex gap-3">
                   <dt className="w-10 shrink-0 text-ink-soft">전화</dt>
                   <dd>
-                    <a href={`tel:${profile.phone.replace(/\s/g, "")}`} className="font-[500] underline decoration-accent hover:decoration-accent-strong">
+                    <a href={`tel:${profile.phone.replace(/\s/g, "")}`} className="font-[500] transition-colors hover:text-accent-strong">
                       {profile.phone}
                     </a>
                   </dd>
@@ -201,12 +199,12 @@ export default function Home() {
                   </li>
                 ))}
               </ul>
-              <dl className="mt-5 space-y-3 text-[14px]">
+              <dl className="mt-6 space-y-6 text-[14px]">
                 <div>
                   <dt className="text-ink-soft">학력</dt>
                   {[...education, highSchool].map((e) => (
-                    <dd key={e.name} className="mt-1.5">
-                      <span className="text-number block text-[13px] text-ink-soft">{e.period}</span>
+                    <dd key={e.name} className="mt-2.5">
+                      <span className="text-number mb-0.5 block text-[13px] text-ink-soft">{e.period}</span>
                       {e.name} {e.major}
                     </dd>
                   ))}
@@ -214,7 +212,7 @@ export default function Home() {
                 <div>
                   <dt className="text-ink-soft">자격증</dt>
                   {certifications.map((c) => (
-                    <dd key={c.name} className="mt-0.5 flex items-baseline justify-between gap-3">
+                    <dd key={c.name} className="mt-2 flex items-baseline justify-between gap-3">
                       {c.name}
                       <span className="text-number text-[13px] text-ink-soft">{c.date}</span>
                     </dd>
@@ -224,6 +222,16 @@ export default function Home() {
             </div>
           </div>
         </div>
+        <SectionNav
+          items={[
+            ["intro", "소개"],
+            ["core", "핵심 프로젝트"],
+            ["personal", "개인 프로젝트"],
+            ["other", "다른 프로젝트"],
+            ["exp", "경력"],
+            ["skills", "기술 스택"],
+          ]}
+        />
       </aside>
 
       <Panel as="div" className="min-w-0 p-5 sm:p-8 xl:p-10">
@@ -279,10 +287,12 @@ export default function Home() {
         <section className="mt-14 scroll-mt-24" id="experience" aria-labelledby="exp">
           <SectionHead title={`경력 ${profile.totalCareer}`} id="exp" />
           {/* 회사별 한 줄 설명과 프로젝트 링크만 두고, 자세한 내용은 프로젝트 상세와 PDF에서 본다 */}
-          <ol className="relative ml-1.5 border-l-2 border-accent-soft">
+          <ol>
             {companies.map((c) => (
-              <li key={c.name} className="relative pb-8 pl-6 last:pb-0">
-                <span aria-hidden="true" className="absolute -left-[7px] top-1.5 size-3 rounded-full border-2 border-paper bg-accent" />
+              <li key={c.name} className="group relative pb-8 pl-7 last:pb-0">
+                {/* 세로선은 이 점의 중심에서 시작해 다음 점의 중심까지 이어진다. 점은 날짜 줄의 세로 중앙에 둔다 */}
+                <span aria-hidden="true" className="absolute left-[5px] top-[10px] -bottom-[10px] w-0.5 bg-accent-soft group-last:hidden" />
+                <span aria-hidden="true" className="absolute left-0 top-1 size-3 rounded-full bg-accent" />
                 <p className="text-number text-[13px] text-ink-soft">{c.period}</p>
                 <h3 className="mt-0.5 text-[16px] font-[700]">
                   {c.name}

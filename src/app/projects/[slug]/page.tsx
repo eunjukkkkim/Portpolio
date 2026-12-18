@@ -136,7 +136,7 @@ export default async function ProjectPage({ params }: Params) {
           {project.background && (
             <section className="space-y-8">
               <div>
-                <SectionHead title="시작 배경" />
+                <SectionHead title="문제" />
                 <div className="max-w-[46em] space-y-4 text-[16px] leading-[1.8]">
                   {project.background.map((p) => (
                     <p key={p.slice(0, 16)}>{p}</p>
@@ -167,11 +167,6 @@ export default async function ProjectPage({ params }: Params) {
               </div>
             </section>
           )}
-
-          <section>
-            <SectionHead title="역할과 주요 작업" />
-            <BulletList items={project.highlights} />
-          </section>
 
           {project.asIs && project.toBe && (
             <section className="space-y-8">
@@ -204,6 +199,7 @@ export default async function ProjectPage({ params }: Params) {
             <section key={s.title} className="space-y-8">
               <div>
                 <SectionHead title={s.title} />
+                {s.problem && <p className="mb-4 max-w-[46em] text-[16px] leading-[1.8]">{s.problem}</p>}
                 <BulletList items={s.items} />
               </div>
               {diagrams.sections?.[s.title]}
@@ -236,6 +232,12 @@ export default async function ProjectPage({ params }: Params) {
               </ol>
             </section>
           )}
+
+          {/* 기능 나열은 본문 흐름(문제 → 해결)을 가리지 않도록 맨 아래에 둔다 */}
+          <section>
+            <SectionHead title="맡은 역할" />
+            <BulletList items={project.highlights} />
+          </section>
         </div>
       </Panel>
     </div>

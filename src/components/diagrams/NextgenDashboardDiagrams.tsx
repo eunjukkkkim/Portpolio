@@ -73,7 +73,7 @@ export function WidgetRules() {
 
 export const nextgenDashboardDiagrams = {
   sections: {
-    "위젯 요구사항 정의": <WidgetRules />,
-    "단계별 위젯 개발": <WidgetPhases />,
+    "메인 화면에서 바로 판단할 수 없던 문제": <WidgetRules />,
+    "위젯이 늘어나도 같은 규칙으로 만들기": <WidgetPhases />,
   },
 };

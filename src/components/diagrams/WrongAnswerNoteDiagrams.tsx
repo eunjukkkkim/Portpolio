@@ -21,6 +21,6 @@ export function DeployPipeline() {
 
 export const wrongAnswerNoteDiagrams = {
   sections: {
-    "배포 환경 구축": <DeployPipeline />,
+    "배포 환경이 없던 새 프로젝트": <DeployPipeline />,
   },
 };

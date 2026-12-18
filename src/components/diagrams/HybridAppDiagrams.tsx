@@ -209,8 +209,8 @@ export function TwoStepPayment() {
 export const hybridAppDiagrams = {
   background: <PaymentFlowDiagram />,
   sections: {
-    "양방향 브릿지 설계": <BridgeDiagram />,
-    "플랫폼 추상화 레이어": <PlatformAbstraction />,
-    "결제 연동과 2단계 결제": <TwoStepPayment />,
+    "Web과 Native가 서로 다른 방식으로 신호를 주고받는 문제": <BridgeDiagram />,
+    "화면 코드마다 플랫폼 분기가 퍼지는 문제": <PlatformAbstraction />,
+    "결제 도중 페이지가 바뀌며 결제 상태를 잃는 문제": <TwoStepPayment />,
   },
 };

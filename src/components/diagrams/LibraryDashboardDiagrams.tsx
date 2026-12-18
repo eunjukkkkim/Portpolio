@@ -91,8 +91,8 @@ export function PdfPipeline() {
 export const libraryDashboardDiagrams = {
   background: <ScreenMap />,
   sections: {
-    "FSD 아키텍처": <FsdLayers />,
-    "차트 렌더링 최적화": <ChartPipeline />,
-    "월간 리포트와 PDF 출력": <PdfPipeline />,
+    "다섯 화면이 같은 데이터를 다르게 보여 주는 구조": <FsdLayers />,
+    "무거운 차트가 한 화면에 동시에 그려지는 문제": <ChartPipeline />,
+    "PDF가 화면과 다르게 나오는 문제": <PdfPipeline />,
   },
 };
