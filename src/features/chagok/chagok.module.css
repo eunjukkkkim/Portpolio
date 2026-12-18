@@ -81,7 +81,7 @@
 .lcd {
   margin-top: 36px;
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(3, 1fr);
   background: var(--ck-lcd);
   border: 3px solid var(--ck-ink);
   border-radius: 12px;
@@ -469,6 +469,7 @@
     grid-template-columns: 1fr 1fr;
   }
   .lcdCell:nth-child(3) {
+    grid-column: span 2;
     border-left: none;
   }
   .lcdCell:nth-child(n + 3) {

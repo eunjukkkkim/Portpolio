@@ -55,6 +55,8 @@ export interface Company {
   name: string;
   role: string;
   period: string;
+  // 홈 경력 타임라인에 쓰는 한 줄 설명
+  brief: string;
   summary?: string;
   duties: string[];
   projectSlugs: string[];
@@ -97,9 +99,10 @@ export const profile = {
 
 // 소개. 사이트 홈과 기본, 프론트엔드 PDF가 쓴다. 프로덕트와 FDE PDF는 RoleVariant.intro를 쓴다.
 export const siteIntroduction: string[] = [
-  "웹 화면을 만든 지 10년이 넘은 프론트엔드 엔지니어입니다. 보안 솔루션 회사에서 화면과 Java API를 함께 개발하며 일을 시작했고, 증권사에 상주하며 고객 요구에 맞춰 솔루션을 고치는 일도 했습니다.",
+  "온프레미스 기반의 보안 솔루션 회사에서 화면과 Java API를 함께 개발하며 일을 시작했고, 인하우스 회사이지만 특정 기간에는 고객사에 상주하며 요구사항에 맞춘 솔루션 커스텀 경험을 첫 회사에서 경험했습니다.",
   "이후에는 프론트엔드에 집중해 Vue.js로 클라우드 관리 콘솔과 사내 인프라 플랫폼, B2B SaaS를 만들었고, 학습 앱의 WebView를 Android, iOS 개발자와 함께 개발했습니다. 최근 2년 반은 세컨신드롬에서 프론트엔드 리드로 일하며 Next.js, React, TypeScript로 서비스와 백오피스, 하이브리드 앱을 맡았습니다.",
-  "화면과 서버를 모두 다뤄 본 경험이 있어, API를 정할 때는 화면에 필요한 데이터부터 정리해 백엔드 개발자와 함께 맞춰 갑니다. 배포 환경과 컨벤션은 팀 모두가 쓰는 것이라 구성원들의 방식을 존중하며 논의하고, 시험 단계를 거쳐 정착시켜 왔습니다. 앞으로도 팀과 함께 호흡을 맞추며, 오래 운영할 수 있는 서비스를 만들고 싶습니다.",
+  "화면과 서버를 모두 다뤄 본 경험이 있고, 인하우스와 고객사 상주 경험으로 고객의 니즈와 서비스의 방향을 넓은 시선으로 보고, 기술적인 부분의 균형을 맞춰갑니다. 백엔드를 초반에 경험해본 덕분에 좀 더 유연하게 커뮤니케이션이 가능하고 협의가 필요할때는 화면에 필요한 데이터부터 정리하여 협의하에 개발하는 방식으로 일해왔습니다. 서비스 개발 뿐만 아니라, 프론트의 개발환경을 함께 개선하며 변화가 필요할땐 팀이 함께 효율적으로 일할 수 있도록 비효율적인 부분에 대하여 논의하고, 시험 단계를 거쳐 정착시켜 왔습니다.",
+  "잘 모르는 인프라의 영역은 AI의 도움을 받아 분석, 개선하며 레거시를 개선해왔고, 실무에서 경험하지 못한 부분이나 부족한 부분은 개인 프로젝트를 통해 채우고 있습니다. 앞으로도 발전하는 기술에 맞춰 팀과 함께 호흡을 맞추며, 오랫동안 운영할 수 있는 서비스를 만들고 싶습니다.",
 ];
 
 // 검색 결과와 링크 미리보기에 쓰는 설명. 홈 소개의 첫 문장을 그대로 쓴다(소개를 고치면 같이 바뀐다).
@@ -138,7 +141,7 @@ export const coreProjects: CoreProject[] = [
   },
   {
     key: "branch-map",
-    title: "지점맵 시스템 구축과 업무 프로세스 표준화",
+    title: "지점맵 시스템 구축 & 업무 프로세스 표준화",
     company: "세컨신드롬",
     detailSlug: "branch-map",
     bullets: [
@@ -275,13 +278,13 @@ export const personalProject = {
   meta: "1인 개발, 개발 기간 1개월 (기획부터 배포까지)",
   summary:
     "기획, 디자인, 개발, 출시를 혼자 맡아 App Store에 출시했고, 7개국에서 한국어, 영어, 일본어로 운영하고 있습니다.",
-  // 홈 카드에만 쓰는 운영 판단 한 줄
-  homeNote: "한 달에 7번 업데이트하면서도 기록이 사라지지 않도록 매일 백업과 복구 테스트를 함께 돌렸습니다.",
+  // 홈 카드에만 쓰는 핵심 설계 한 줄
+  homeNote: "네트워크나 로그인 상태와 관계없이 기록이 남도록 기기 저장을 원본으로 두고, 매일 암호화 백업과 복구 테스트로 데이터를 지켰습니다.",
   bullets: [
     "기술: React Native, TypeScript, Swift(Apple Watch), Supabase, Storybook",
     "디자인 토큰과 Storybook으로 컴포넌트를 관리해 스티커부터 겨울 테마까지 기능이 늘어도 화면 일관성 유지",
     "기기 저장을 원본으로, 서버를 백업으로 두고 앱, 위젯, Apple Watch가 동시에 기록해도 결과가 어긋나지 않도록 반영 순서를 한 곳에서 관리",
-    "브랜치, 검증, 빌드, 태그를 같은 순서로 거치는 출시 흐름을 자동화해 공개 후 한 달 동안 7번 업데이트",
+    "매일 암호화 백업과 복구 테스트, 5분 단위 서버 점검으로 기록이 사라지지 않게 운영",
     "관리자 대시보드는 사람 수 기준으로 집계해 지표 왜곡을 막고 개인정보 열은 DB 권한 단계에서 차단",
     "AI 협업: 설계와 결정은 직접 하고, AI가 만든 코드는 구현과 분리한 검토 에이전트와 실기기 확인을 거친 뒤 출시",
   ],
@@ -297,7 +300,7 @@ export const personalProject = {
 export const aiChatProject = {
   title: "AI Chat",
   subtitle: "LLM 응답 스트리밍 채팅 웹앱",
-  meta: "1인 개발, Next.js 16, OpenRouter, Prisma, Neon Postgres",
+  meta: "1인 개발, 기획부터 배포까지",
   summary:
     "OpenRouter가 보내는 SSE 스트림을 브라우저로 그대로 중계하면서 같은 스트림을 파싱해 응답을 DB에 저장하는 채팅 앱입니다.",
   bullets: [
@@ -317,21 +320,21 @@ export const skills: StackGroup[] = [
   { category: "State & Data", items: ["TanStack Query", "Zustand", "Redux", "Vuex"] },
   { category: "UI & 시각화", items: ["TailwindCSS", "SCSS", "Ant Design", "Highcharts", "Recharts", "ApexCharts", "SVG"] },
   { category: "Infra & CI/CD", items: ["AWS(CloudFront, Lambda, S3, EC2)", "Vercel", "GitHub Actions", "Jenkins", "Nginx"] },
-  { category: "Mobile & Test", items: ["React Native", "Cypress"] },
-  // Java, iBATIS, MyBatis는 초반 경력(넷앤드)에서 쓴 기술이라 뒤에 둔다
-  { category: "Backend & DB", items: ["Supabase(PostgreSQL)", "SQL(Oracle, MySQL, MariaDB)", "Java", "iBATIS", "MyBatis"] },
+  { category: "Test & 모니터링", items: ["Cypress", "Sentry"] },
+  // 실무에서 쓴 기술만 둔다(개인 프로젝트에서만 쓴 React Native, Supabase는 제외). Java, MyBatis는 초반 경력(넷앤드)에서 쓴 기술이라 뒤에 둔다
+  { category: "Backend & DB", items: ["Java", "SQL(Oracle, MySQL, MariaDB)", "MyBatis", "iBATIS"] },
 ];
 
 export const projects: Project[] = [
   {
     slug: "branch-map",
-    title: "지점맵 시스템 구축과 업무 프로세스 표준화",
+    title: "지점맵 시스템 구축 & 업무 프로세스 표준화",
     company: "세컨신드롬",
     period: "2023.03 ~ 2024.03",
     color: "lime",
     featured: true,
     summary:
-      "부서마다 따로 관리하던 지점맵 리소스와 작업 방식을 백오피스 시스템으로 통합해 지점 개설 업무를 전사 표준 프로세스로 전환했습니다.",
+      "부서마다 따로 관리하던 지점맵 리소스와 작업 방식을 백오피스 시스템으로 통합해 지점 개설 업무를 전사 표준 프로세스로 전환하고, 앱의 사용자 화면에서 위치 확인과 유닛 제어까지 이어지게 했습니다.",
     highlights: [
       "React, Next.js, TypeScript 기반 SVG 지점맵 관리 시스템 구축",
       "어드민 UI/UX 설계와 지점맵 조회, 수정, 리소스 업로드, 생성 규칙 검증 기능 개발",
@@ -527,7 +530,7 @@ export const projects: Project[] = [
     color: "lilac",
     featured: true,
     summary:
-      "O2O 서비스 '미니창고 다락'을 WebView 앱으로 전환하면서 Native 개발자와의 협업을 주도했습니다. 양방향 Bridge Interface와 플랫폼 추상화 레이어, 결제 흐름의 상태 관리와 실패 복구 구조를 설계했습니다.",
+      "O2O 서비스 '미니창고 다락'을 WebView 앱으로 전환하면서, 결제와 인증이 Web과 Native를 오가는 사이에 끊기지 않게 하는 데 집중했습니다. 양쪽 개발자가 하나의 Bridge 명세를 기준으로 일하도록 협업을 이끌었습니다.",
     background: [
       "WebView 기반 앱 전환에서 가장 큰 위험 구간은 결제였습니다. 결제는 '결제 구간 진입 → 인증/결제 → 결제 완료 이후 구간'으로 이어집니다. 이 흐름이 WebView와 Native를 오가는 사이 컨텍스트가 끊기면 사용자가 결제 도중 이탈하거나 완료 상태를 받지 못할 수 있었습니다.",
       "Web과 App은 요구사항과 제약 조건도 서로 달랐습니다. 그래서 기능 개발에 앞서 양쪽이 같은 흐름을 이해하고 하나의 인터페이스 명세를 기준으로 일하게 하는 것을 과제로 삼았습니다.",
@@ -944,6 +947,7 @@ export const companies: Company[] = [
     name: "프리랜서",
     role: "경기도서관 관리자 대시보드",
     period: "2025.10 – 2026.01",
+    brief: "경기도서관 운영자가 층별 혼잡도와 방문 통계를 한눈에 보는 관리자 대시보드를 개발했습니다.",
     duties: [
       "React, Next.js App Router, TypeScript로 방문자 현황 모니터링 대시보드 개발",
       "층별, 구역별 혼잡도를 보여 주는 SVG 도서관 맵 컴포넌트 개발",
@@ -955,6 +959,7 @@ export const companies: Company[] = [
     name: "세컨신드롬 (미니창고 다락)",
     role: "프론트엔드 리드",
     period: "2023.02 – 2025.08",
+    brief: "프론트엔드 리드로 미니창고 다락의 서비스, B2B 파트너 시스템, 백오피스를 개발하고 일정과 업무 분배를 맡았습니다.",
     summary:
       "O2O 창고 서비스 미니창고 다락의 서비스, B2B 파트너 관리 시스템, 백오피스를 React, Next.js, TypeScript로 개발했고, 프론트엔드 일정과 우선순위, 업무 분배를 맡았습니다.",
     duties: [
@@ -971,6 +976,7 @@ export const companies: Company[] = [
     name: "더화이트커뮤니케이션",
     role: "프론트엔드 PL",
     period: "2022.03 – 2023.01",
+    brief: "B2B SaaS 상담 솔루션을 개발하며 가입 승인을 자동화하고, 팀의 컨벤션과 배포 자동화를 도입했습니다.",
     duties: [
       "Vue.js 기반 B2B SaaS 상담 솔루션 Cloudgate, Sellergate와 백오피스 개발. 관리자가 손으로 확인하던 가입 승인과 반려 흐름을 자동화하고 프론트 작업을 주니어 개발자에게 나눠 진행",
       "섞여 있던 사용자 화면과 관리자 화면을 분리해 변경 영향 범위를 줄이고 GitFlow, ESLint, 코딩 컨벤션과 GitHub Actions 배포 자동화 도입",
@@ -981,6 +987,7 @@ export const companies: Company[] = [
     name: "스마일게이트스토브",
     role: "프론트엔드 개발",
     period: "2021.04 – 2022.02",
+    brief: "사내 인프라 자동화 플랫폼과 쿠버네티스 모니터링 화면을 개발했습니다.",
     duties: [
       "Vue.js, Nuxt.js 기반 사내 인프라 자동화 플랫폼 개발. 대량 데이터를 그리는 차트가 느린 문제를 측정해 탐색 로직과 API 응답 구조를 함께 고침",
       "쿠버네티스 모니터링 리뉴얼: 그리드 안에 메트릭 트렌드 차트를 넣고 Breadcrumb를 만들어 플랫폼 공통 탐색 패턴으로 확장",
@@ -991,6 +998,7 @@ export const companies: Company[] = [
     name: "이감",
     role: "프론트엔드 개발",
     period: "2020.04 – 2021.02",
+    brief: "학습 앱의 오답노트 WebView를 구축부터 배포까지 맡고 Android, iOS 개발자와 연동했습니다.",
     duties: [
       "학습 앱 오답노트 WebView를 일정 산출부터 프로젝트 구축, 개발, 배포까지 담당하고 Android, iOS 개발자와 Client Interface 연동",
       "AWS EC2에 Nginx, Jenkins, GitHub를 연동해 배포 환경을 구축하고 백엔드 개발자에게 UI 개발 가이드라인을 만들어 교육",
@@ -1001,6 +1009,7 @@ export const companies: Company[] = [
     name: "NHN서비스",
     role: "프론트엔드 개발",
     period: "2019.06 – 2020.04",
+    brief: "클라우드 관리 콘솔(TOAST Cloud Admin)을 Vue.js로 리뉴얼하고 권한 관리 기능을 개발했습니다.",
     duties: [
       "TOAST Cloud Admin을 Vue.js로 리뉴얼하고 RESTful API 개발. 본사에 상주하며 월 1회 정기 배포와 레거시 리팩터링",
       "내부 직원 권한 관리와 메뉴, 기능별 권한 제어. 사용자 가이드 서버, 관리자 서버, 공공기관용 클라우드 관리자 서버 세팅과 운영",
@@ -1011,6 +1020,7 @@ export const companies: Company[] = [
     name: "넷앤드",
     role: "솔루션 개발",
     period: "2013.12 – 2018.04",
+    brief: "보안 솔루션의 화면과 Java API를 함께 개발하고, 증권사에 상주하며 통합 계정관리 시스템을 구축했습니다.",
     duties: [
       "온프레미스 접근통제, 계정관리, 결재 솔루션의 화면과 API를 함께 개발: Flex(ActionScript)와 ExtJS 화면, Java RESTful API, Oracle과 MySQL, MariaDB 쿼리 작성과 튜닝(iBATIS, MyBatis)",
       "기존 솔루션: ActionScript 화면에 섞여 있던 비즈니스 로직을 Java 백엔드로 옮겨 분리하고, 영문과 중문(간체, 번체) 다국어와 고객사 이슈 대응",

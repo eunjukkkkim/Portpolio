@@ -16,7 +16,7 @@ import {
   skills,
   type CoreProject,
 } from "@/data/resume";
-import { IconChip, Panel, SectionHead, Tag } from "@/components/ds";
+import { IconChip, Panel, SectionHead } from "@/components/ds";
 import type { IconName } from "@/components/ds/icons";
 import { ProjectCard } from "@/components/ProjectCard";
 import { LinkTile } from "@/components/ui";
@@ -26,23 +26,23 @@ const core = base.projectKeys.map((k) => getCoreProject(k)!);
 const coreSlugs = new Set(core.map((p) => p.detailSlug));
 const otherProjects = projects.filter((p) => !coreSlugs.has(p.slug));
 
-// 핵심 프로젝트 카드의 아이콘, 판단 한 줄, 대표 수치. 수치는 resume.ts의 metrics와 같은 값이고 판단 뒤에 둔다
+// 핵심 프로젝트 카드의 아이콘, 풀려던 문제와 결과 한 줄, 대표 수치. 수치는 resume.ts의 metrics와 같은 값이고 판단 뒤에 둔다
 const coreMeta: Record<string, { icon: IconName; judgment: string; metric: string; caption: string }> = {
   "frontend-system": {
     icon: "bolt",
-    judgment: "도구의 기능보다 지금 팀이 유지보수할 수 있는지를 기준으로 배포 구조를 골랐습니다.",
+    judgment: "배포가 자주 실패하고 Next.js 버전도 올릴 수 없던 구조를 바로잡아, 기능 개발을 멈추지 않고 배포와 빌드 속도를 함께 개선했습니다.",
     metric: "평균 10분 → 3분 이내",
     caption: "배포 시간 (기존 AWS 배포 대비)",
   },
   "hybrid-app": {
     icon: "bridge",
-    judgment: "화면 전환보다 결제와 인증이 끊기는 것을 더 큰 위험으로 보고 그 구간부터 정리하고 테스트했습니다.",
+    judgment: "앱으로 전환해도 결제와 인증이 끊기지 않게 하는 것이 핵심이었습니다. Web과 Native가 하나의 Bridge 명세로 일하도록 협업을 이끌었습니다.",
     metric: "결제와 인증 흐름 유지",
     caption: "Web과 App 협업 기준을 명세로",
   },
   "branch-map": {
     icon: "map",
-    judgment: "사용자가 유닛 번호와 지도를 대조하지 않도록 이미지였던 지점맵을 데이터로 바꿨습니다.",
+    judgment: "부서마다 따로 만들던 지점맵을 하나의 데이터와 백오피스로 모으고, 앱에서 사용자가 위치 확인과 유닛 제어까지 이어 쓰도록 개선했습니다.",
     metric: "약 2시간 → 30분",
     caption: "지점맵 평균 작업 시간",
   },
@@ -62,7 +62,15 @@ function CoreCard({ p }: { p: CoreProject }) {
           ↗
         </span>
       </div>
-      <h3 className="mt-5 text-[19px] font-[700] leading-snug group-hover:text-accent-strong">{p.title}</h3>
+      {/* "A & B" 제목은 & 뒤에서 줄을 바꾼다 */}
+      <h3 className="mt-5 text-[19px] font-[700] leading-snug group-hover:text-accent-strong">
+        {p.title.split(" & ").map((t, i) => (
+          <span key={t} className="block">
+            {i > 0 ? "& " : ""}
+            {t}
+          </span>
+        ))}
+      </h3>
       <p className="mt-1 text-[13px] text-ink-soft">{p.company}</p>
       <p className="mt-4 text-[15px] leading-relaxed">{meta.judgment}</p>
       <div className="mt-auto pt-6">
@@ -88,9 +96,6 @@ function ChagokCard() {
         </div>
         <p className="mt-4 text-[15px] leading-relaxed">{personalProject.summary}</p>
         <p className="mt-2 text-[15px] leading-relaxed">{personalProject.homeNote}</p>
-        <div className="mt-3 flex flex-wrap gap-2">
-          <Tag>{personalProject.meta}</Tag>
-        </div>
       </div>
       <ul className="grid gap-2 sm:grid-cols-2 md:grid-cols-1">
         <li>
@@ -121,9 +126,6 @@ function AiChatCard() {
           </div>
         </div>
         <p className="mt-4 text-[15px] leading-relaxed">{aiChatProject.summary}</p>
-        <div className="mt-3 flex flex-wrap gap-2">
-          <Tag>{aiChatProject.meta}</Tag>
-        </div>
       </div>
       <div>
         <ul className="space-y-1.5 text-[15px] leading-relaxed">
@@ -193,7 +195,7 @@ export default function Home() {
               </dl>
               <p className="mt-5 text-[14px] text-ink-soft" id="card-stack">기술 스택</p>
               <ul className="mt-1.5 flex flex-wrap gap-1.5" aria-labelledby="card-stack">
-                {["React", "Next.js", "TypeScript", "TanStack Query", "React Native", "AWS", "Vercel", "Supabase"].map((t) => (
+                {["React", "Next.js", "TypeScript", "TanStack Query", "Vue.js", "AWS", "Vercel"].map((t) => (
                   <li key={t} className="rounded-pill bg-block-lime px-3 py-1 text-[13px] font-[500] text-accent-ink">
                     {t}
                   </li>
@@ -276,44 +278,35 @@ export default function Home() {
 
         <section className="mt-14 scroll-mt-24" id="experience" aria-labelledby="exp">
           <SectionHead title={`경력 ${profile.totalCareer}`} id="exp" />
-          <ol className="space-y-3">
+          {/* 회사별 한 줄 설명과 프로젝트 링크만 두고, 자세한 내용은 프로젝트 상세와 PDF에서 본다 */}
+          <ol className="relative ml-1.5 border-l-2 border-accent-soft">
             {companies.map((c) => (
-              <li key={c.name}>
-                <details className="group rounded-lg bg-surface-soft">
-                  <summary className="flex cursor-pointer list-none flex-wrap items-center justify-between gap-x-4 gap-y-1 px-5 py-4">
-                    <span className="flex flex-wrap items-center gap-2">
-                      <span className="text-[16px] font-[700]">{c.name}</span>
-                    </span>
-                    <span className="flex items-center gap-3 text-[13px] text-ink-soft">
-                      <span className="text-number">{c.period}</span>
-                      <span className="grid size-7 place-items-center rounded-full bg-paper text-[16px] transition-transform group-open:rotate-45" aria-hidden="true">
-                        +
-                      </span>
-                    </span>
-                  </summary>
-                  <div className="px-5 pb-5">
-                    {c.summary && <p className="mb-3 text-[15px]">{c.summary}</p>}
-                    <ul className="space-y-1.5 text-[15px] leading-relaxed">
-                      {c.duties.map((d) => (
-                        <li key={d} className="relative pl-4 before:absolute before:left-0 before:top-[0.7em] before:size-1.5 before:rounded-full before:bg-accent">
-                          {d}
+              <li key={c.name} className="relative pb-8 pl-6 last:pb-0">
+                <span aria-hidden="true" className="absolute -left-[7px] top-1.5 size-3 rounded-full border-2 border-paper bg-accent" />
+                <p className="text-number text-[13px] text-ink-soft">{c.period}</p>
+                <h3 className="mt-0.5 text-[16px] font-[700]">
+                  {c.name}
+                  <span className="ml-2 text-[14px] font-[500] text-ink-soft">{c.role}</span>
+                </h3>
+                <p className="mt-1.5 max-w-[46em] text-[15px] leading-relaxed">{c.brief}</p>
+                {c.projectSlugs.length > 0 && (
+                  <ul className="mt-2.5 flex flex-wrap gap-2">
+                    {c.projectSlugs.map((slug) => {
+                      const p = getProject(slug);
+                      return p ? (
+                        <li key={slug}>
+                          <Link
+                            href={`/projects/${slug}/`}
+                            className="inline-flex items-center gap-1 rounded-pill bg-block-lime px-3 py-1 text-[13px] font-[500] text-accent-ink transition-colors hover:bg-accent-soft"
+                          >
+                            {p.title}
+                            <span aria-hidden="true">↗</span>
+                          </Link>
                         </li>
-                      ))}
-                    </ul>
-                    {c.projectSlugs.length > 0 && (
-                      <ul className="mt-4 grid gap-2 sm:grid-cols-2">
-                        {c.projectSlugs.map((slug) => {
-                          const p = getProject(slug);
-                          return p ? (
-                            <li key={slug}>
-                              <ProjectCard project={p} variant="mini" />
-                            </li>
-                          ) : null;
-                        })}
-                      </ul>
-                    )}
-                  </div>
-                </details>
+                      ) : null;
+                    })}
+                  </ul>
+                )}
               </li>
             ))}
           </ol>
