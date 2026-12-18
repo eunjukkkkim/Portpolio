@@ -59,7 +59,6 @@ export interface Company {
   period: string;
   // 홈 경력 타임라인에 쓰는 한 줄 설명
   brief: string;
-  summary?: string;
   duties: string[];
   projectSlugs: string[];
 }
@@ -180,14 +179,6 @@ export const roles: RoleVariant[] = [
     key: "frontend",
     label: "프론트엔드",
     projectKeys: ["frontend-system", "hybrid-app", "branch-map"],
-    strengths: [
-      {
-        title: "프론트엔드 리딩",
-        items: [
-          "세컨신드롬 프론트엔드 리드와 더화이트커뮤니케이션 PL로 일정과 우선순위, 업무 분배를 맡음",
-        ],
-      },
-    ],
   },
   {
     key: "product",
@@ -196,25 +187,6 @@ export const roles: RoleVariant[] = [
     // 근거: 원본 이력서 문서의 프로덕트 엔지니어 탭(소개, GA와 Clarity, B2B 홈페이지 자동화, 가입 승인 자동화)
     intro:
       "문제 정의부터 현장 적용까지 끝내는 엔지니어입니다. 최근에는 네 부서가 따로 관리하던 지점맵을 업무 흐름 정리부터 시작해 약 100개 지점에 적용했습니다. 개인 프로젝트로 iOS 앱을 기획부터 출시까지 혼자 만들어 운영하고 있습니다.",
-    strengths: [
-      {
-        title: "화면 기준의 API 협업",
-        items: [
-          "커리어 초반 화면과 서버를 함께 다룬 경험을 바탕으로, API를 맞출 때 화면에 필요한 데이터와 구조를 먼저 정리해 백엔드 개발자와 논의",
-        ],
-      },
-      {
-        title: "사용자 행동을 보고 고치기",
-        items: ["GA와 Clarity로 사용자 행동을 추적해 기획 파트와 함께 UI를 고치고 Sentry로 오류 추적"],
-      },
-      {
-        title: "반복 업무 자동화",
-        items: [
-          "상담 인입 데이터를 Firestore에 쌓고 Google Apps Script로 스프레드시트 적재와 JIRA 티켓 생성을 자동화",
-          "관리자가 손으로 확인하던 가입 승인과 반려 흐름을 자동화",
-        ],
-      },
-    ],
   },
   {
     key: "fde",
@@ -223,23 +195,6 @@ export const roles: RoleVariant[] = [
     // 근거: 원본 이력서 문서의 FDE 탭(소개, 네이버페이 연동), 넷앤드 경력(2013.12 – 2018.04, 다국어와 고객사 이슈 대응)
     intro:
       "고객과 현업의 업무 안에서 문제를 찾아 시스템으로 바꾸는 엔지니어입니다. 보안 솔루션 회사에서는 증권사에 상주하며 고객 요구에 맞춰 솔루션을 커스터마이징했습니다. 최근에는 Next.js 기반 서비스와 백오피스를 만들며 운영 부서의 수작업을 줄이는 일을 해 왔습니다.",
-    strengths: [
-      {
-        title: "설치형 솔루션과 고객 대응",
-        items: ["온프레미스 접근통제, 계정관리, 결재 솔루션을 4년 넘게 개발하며 영문과 중문 다국어 지원과 고객사 이슈에 대응"],
-      },
-      {
-        title: "여러 조직 사이의 조율",
-        items: ["네이버페이 연동에서 백엔드, Android와 iOS 개발자, 네이버페이 담당자 사이의 소통을 맡아 오픈 일정을 맞춤"],
-      },
-      {
-        title: "현업 업무 자동화",
-        items: [
-          "상담 인입 데이터를 Firestore에 쌓고 Google Apps Script로 스프레드시트 적재와 JIRA 티켓 생성을 자동화",
-          "관리자가 손으로 확인하던 가입 승인과 반려 흐름을 자동화",
-        ],
-      },
-    ],
   },
 ];
 
@@ -279,7 +234,6 @@ export const measurements: {
 export const personalProject = {
   title: "차곡차곡",
   subtitle: "습관 기록 iOS 앱",
-  meta: "1인 개발, 개발 기간 1개월 (기획부터 배포까지)",
   summary:
     "기획, 디자인, 개발, 출시를 혼자 맡아 App Store에 출시했고, 7개국에서 한국어, 영어, 일본어로 운영하고 있습니다.",
   // 홈 카드에만 쓰는 핵심 설계 한 줄
@@ -304,7 +258,6 @@ export const personalProject = {
 export const aiChatProject = {
   title: "AI Chat",
   subtitle: "LLM 응답 스트리밍 채팅 웹앱",
-  meta: "1인 개발, 기획부터 배포까지",
   summary:
     "OpenRouter가 보내는 SSE 스트림을 브라우저로 그대로 중계하면서 같은 스트림을 파싱해 응답을 DB에 저장하는 채팅 앱입니다.",
   bullets: [
@@ -1019,12 +972,10 @@ export const companies: Company[] = [
     projectSlugs: ["library-dashboard"],
   },
   {
-    name: "세컨신드롬 (미니창고 다락)",
+    name: "세컨신드롬",
     role: "프론트엔드 리드",
     period: "2023.02 – 2025.08",
     brief: "프론트엔드 리드로 미니창고 다락의 서비스, B2B 파트너 시스템, 백오피스를 개발하고 일정과 업무 분배를 맡았습니다.",
-    summary:
-      "O2O 창고 서비스 미니창고 다락의 서비스, B2B 파트너 관리 시스템, 백오피스를 React, Next.js, TypeScript로 개발했고, 프론트엔드 일정과 우선순위, 업무 분배를 맡았습니다.",
     duties: [
       "핵심 프로젝트: 프론트 시스템 개선, 하이브리드 앱 전환, 지점맵 시스템",
       "네이버페이 연동 리딩: 백엔드, Android와 iOS 개발자, 네이버페이 담당자 사이의 소통을 맡아 오픈 일정을 맞추고, 아직 WebView로 바뀌지 않은 결제 페이지까지 함께 전환",
@@ -1098,14 +1049,17 @@ export const companies: Company[] = [
   },
 ];
 
-export const education = [{ name: "순천향대학교", major: "컴퓨터공학과", detail: "컴퓨터공학과 졸업", period: "2010.03 – 2014.02" }];
-
-// 사이트 프로필 카드에만 쓴다. 직군별 PDF에는 넣지 않는다.
-export const highSchool = { name: "온양한올고등학교", major: "인문계열", period: "2007.03 – 2010.02" };
+// 학력. 원본 이력서(학력 항목) 기준
+export const education = [
+  { name: "순천향대학교", major: "컴퓨터공학과", detail: "대학교(4년제 이상) 학사 졸업", period: "2010.03 – 2014.02" },
+  { name: "온양한올고등학교", major: "인문계열", detail: "고등학교 졸업", period: "2007.03 – 2010.02" },
+];
 
 export const certifications = [
   { name: "정보처리기사", issuer: "한국산업인력공단", date: "2013.08" },
   { name: "리눅스마스터 1급", issuer: "한국정보통신인력개발센터", date: "2012.11" },
+  { name: "정보기기운용기능사", issuer: "한국산업인력공단", date: "2006.11" },
+  { name: "정보처리기능사", issuer: "한국산업인력공단", date: "2005.10" },
 ];
 
 export function getProject(slug: string) {

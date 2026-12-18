@@ -52,6 +52,12 @@ export default async function PrintPage({ params }: Params) {
 
   return (
     <article className="doc">
+      {/* 브라우저 인쇄는 여백 설정에 따라 결과가 달라지므로, 미리 만든 PDF를 바로 받을 수 있게 한다(인쇄에는 나오지 않음) */}
+      <div className="doc-bar">
+        <a href={`/resume/kimeunju-resume-${role.key}.pdf`} download>
+          PDF 내려받기
+        </a>
+      </div>
       <header className="doc-head">
         <div>
           <h1 className="doc-name">{profile.name}</h1>
@@ -102,15 +108,11 @@ export default async function PrintPage({ params }: Params) {
                 <p className="doc-item-title">
                   {i + 1}. {p.title}
                 </p>
-                <p className="doc-item-meta">
-                  {p.company}
-                  {href && (
-                    <>
-                      {" | "}
-                      <a href={href}>상세 보기</a>
-                    </>
-                  )}
-                </p>
+                {href && (
+                  <p className="doc-item-meta">
+                    <a href={href}>상세 보기</a>
+                  </p>
+                )}
               </div>
               <List items={p.bullets} />
             </div>
@@ -123,40 +125,38 @@ export default async function PrintPage({ params }: Params) {
         <div className="doc-item">
           <div className="doc-item-head">
             <p className="doc-item-title">
-              {personalProject.title}: {personalProject.subtitle}
+              {personalProject.title} <span style={{ fontWeight: 400 }}>| {personalProject.subtitle}</span>
             </p>
-            <p className="doc-item-meta">{personalProject.meta}</p>
+            <p className="doc-item-meta">
+              {chagokDetail && (
+                <>
+                  <a href={chagokDetail}>상세 보기</a>
+                  {" | "}
+                </>
+              )}
+              <a href={personalProject.links.landing}>랜딩 페이지</a>
+              {personalProject.links.storybook && (
+                <>
+                  {" | "}
+                  <a href={personalProject.links.storybook}>Storybook</a>
+                </>
+              )}
+            </p>
           </div>
-          <p className="doc-item-sub">
-            <a href={personalProject.links.landing}>랜딩 페이지</a>
-            {chagokDetail && (
-              <>
-                {" | "}
-                <a href={chagokDetail}>프로젝트 소개</a>
-              </>
-            )}
-            {personalProject.links.storybook && (
-              <>
-                {" | "}
-                <a href={personalProject.links.storybook}>Storybook</a>
-              </>
-            )}
-          </p>
           <p style={{ marginTop: "1.5mm" }}>{personalProject.summary}</p>
           <List items={personalProject.bullets} />
         </div>
         <div className="doc-item">
           <div className="doc-item-head">
             <p className="doc-item-title">
-              {aiChatProject.title}: {aiChatProject.subtitle}
+              {aiChatProject.title} <span style={{ fontWeight: 400 }}>| {aiChatProject.subtitle}</span>
             </p>
-            <p className="doc-item-meta">{aiChatProject.meta}</p>
+            <p className="doc-item-meta">
+              <a href={aiChatProject.links.demo}>데모</a>
+              {" | "}
+              <a href={aiChatProject.links.repo}>GitHub</a>
+            </p>
           </div>
-          <p className="doc-item-sub">
-            <a href={aiChatProject.links.demo}>데모</a>
-            {" | "}
-            <a href={aiChatProject.links.repo}>GitHub</a>
-          </p>
           <p style={{ marginTop: "1.5mm" }}>{aiChatProject.summary}</p>
           <List items={aiChatProject.bullets} />
         </div>
@@ -172,7 +172,6 @@ export default async function PrintPage({ params }: Params) {
               </p>
               <p className="doc-item-meta">{c.period}</p>
             </div>
-            {c.summary && <p className="doc-item-sub">{c.summary}</p>}
             <List items={c.duties} />
           </div>
         ))}
@@ -191,15 +190,27 @@ export default async function PrintPage({ params }: Params) {
       </section>
 
       <section className="doc-section">
-        <h2>학력과 자격</h2>
-        <ul className="doc-list">
-          {education.map((e) => (
-            <li key={e.name}>
-              {e.name} {e.detail} ({e.period})
-            </li>
-          ))}
-          <li>{certifications.map((c) => `${c.name} (${c.date})`).join(", ")}</li>
-        </ul>
+        <h2>학력</h2>
+        {education.map((e) => (
+          <div key={e.name} className="doc-row">
+            <p>
+              <strong>{e.name}</strong> {e.major} · {e.detail}
+            </p>
+            <p className="doc-item-meta">{e.period}</p>
+          </div>
+        ))}
+      </section>
+
+      <section className="doc-section">
+        <h2>자격증</h2>
+        {certifications.map((c) => (
+          <div key={c.name} className="doc-row">
+            <p>
+              <strong>{c.name}</strong> · {c.issuer}
+            </p>
+            <p className="doc-item-meta">{c.date}</p>
+          </div>
+        ))}
       </section>
     </article>
   );

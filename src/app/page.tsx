@@ -4,7 +4,6 @@ import {
   certifications,
   companies,
   education,
-  highSchool,
   getCoreProject,
   getProject,
   getRole,
@@ -72,7 +71,6 @@ function CoreCard({ p }: { p: CoreProject }) {
           </span>
         ))}
       </h3>
-      <p className="mt-1 text-[13px] text-ink-soft">{p.company}</p>
       <p className="mt-4 text-[15px] leading-relaxed">{meta.judgment}</p>
       <div className="mt-auto pt-6">
         <div className="border-t border-hairline pt-4">
@@ -202,7 +200,7 @@ export default function Home() {
               <dl className="mt-6 space-y-6 text-[14px]">
                 <div>
                   <dt className="text-ink-soft">학력</dt>
-                  {[...education, highSchool].map((e) => (
+                  {education.map((e) => (
                     <dd key={e.name} className="mt-2.5">
                       <span className="text-number mb-0.5 block text-[13px] text-ink-soft">{e.period}</span>
                       {e.name} {e.major}
