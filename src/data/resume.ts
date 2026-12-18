@@ -219,7 +219,7 @@ export const coreProjects: CoreProject[] = [
     company: "스마일게이트스토브",
     detailSlug: "k8s-monitoring",
     always: true,
-    problem: "사내 인프라 플랫폼은 대량 메트릭 차트가 늦게 그려졌고, 메뉴가 깊어 운영자가 지금 어디에 있는지 파악하기 어려웠음",
+    problem: "대량 메트릭 차트가 늦게 그려졌고, 메뉴가 깊어 운영자가 지금 어디에 있는지 파악하기 어려웠음",
     flow: ["직접 사용과 테스트", "개선 과제 정리", "관련 팀 피드백", "개발과 적용"],
     actions: [
       "운영자 입장에서 플랫폼을 직접 써 보며 UI/UX 개선 과제 17건을 불편한 이유와 개선 방향까지 정리해 관련 팀과 공유",
