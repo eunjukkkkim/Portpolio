@@ -270,7 +270,7 @@ export const roles: RoleVariant[] = [
     key: "fde",
     label: "FDE",
     projectKeys: ["branch-map", "securities-iam", "frontend-system"],
-    // 근거: 원본 이력서 문서의 FDE 탭(소개, 네이버페이 연동), 넷앤드 경력(2013.12 – 2018.04, 다국어와 고객사 이슈 대응)
+    // 근거: 원본 이력서 문서의 FDE 탭(소개, 네이버페이 연동), 넷앤드 경력(2013.12 – 2018.03, 다국어와 고객사 이슈 대응)
     intro:
       "고객과 현업의 업무 안에서 문제를 찾아 시스템으로 바꾸는 엔지니어입니다. 보안 솔루션 회사에서는 증권사에 상주하며 고객 요구에 맞춰 솔루션을 커스터마이징했습니다. 최근에는 Next.js 기반 서비스와 백오피스를 만들며 운영 부서의 수작업을 줄이는 일을 해 왔습니다.",
   },
@@ -1127,7 +1127,7 @@ export const companies: Company[] = [
   {
     name: "넷앤드",
     role: "솔루션 개발",
-    period: "2013.12 – 2018.04",
+    period: "2013.12 – 2018.03",
     brief: "보안 솔루션의 화면과 Java API를 함께 개발하고, 증권사에 상주하며 통합 계정관리 시스템을 구축했습니다.",
     stack: ["Java", "Flex(ActionScript)", "ExtJS", "Oracle", "MySQL", "MariaDB", "MyBatis"],
     duties: [
