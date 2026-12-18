@@ -136,7 +136,7 @@ function AiChatCard() {
         </ul>
         <ul className="mt-4 grid gap-2 sm:grid-cols-2">
           <li>
-            <LinkTile href={aiChatProject.links.demo} label="데모" note="배포된 채팅 앱" />
+            <LinkTile href={aiChatProject.links.demo} label="데모" note="배포된 채팅 웹 서비스" />
           </li>
           <li>
             <LinkTile href={aiChatProject.links.repo} label="GitHub" note="코드와 스트리밍 구조 설명" />

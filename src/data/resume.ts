@@ -338,10 +338,10 @@ export const personalProject = {
 // 개인 프로젝트 ai-chat. 근거는 저장소 README(eunjukkkkim/ai-chat)의 구현 범위만 쓴다
 export const aiChatProject = {
   title: "AI Chat",
-  subtitle: "LLM 응답 스트리밍 채팅 웹앱",
+  subtitle: "LLM 채팅 웹 서비스",
   summary:
-    "OpenRouter가 보내는 SSE 스트림을 브라우저로 그대로 중계하면서 같은 스트림을 파싱해 응답을 DB에 저장하는 채팅 앱입니다.",
-  docSummary: "OpenRouter의 SSE 스트림을 브라우저로 그대로 중계하면서, 같은 스트림을 파싱해 응답을 DB에 저장하는 채팅 앱 개발",
+    "OpenRouter가 보내는 SSE 스트림을 브라우저로 그대로 중계하면서 같은 스트림을 파싱해 응답을 DB에 저장하는 채팅 웹 서비스입니다.",
+  docSummary: "OpenRouter의 SSE 스트림을 브라우저로 그대로 중계하면서, 같은 스트림을 파싱해 응답을 DB에 저장하는 채팅 웹 서비스 개발",
   stack: ["Next.js", "OpenRouter", "Prisma", "Neon Postgres"],
   bullets: [
     "네트워크 chunk와 SSE 이벤트의 경계가 달라도 완성된 이벤트만 꺼내는 파서를 만들어 서버와 클라이언트가 함께 사용. chunk 사이에 걸린 한글도 깨지지 않게 복원",
