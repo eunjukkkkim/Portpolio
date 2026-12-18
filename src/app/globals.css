@@ -164,4 +164,21 @@
   .no-print {
     display: none !important;
   }
+  /* 브라우저에서 PDF로 저장할 때: 회색 바탕과 카드 그림자를 빼고, 도식과 칸이 쪽 경계에서 잘리지 않게 한다 */
+  body {
+    background: #fff !important;
+  }
+  * {
+    box-shadow: none !important;
+  }
+  figure,
+  li,
+  .rounded-lg,
+  .rounded-md {
+    break-inside: avoid;
+  }
+  h2,
+  h3 {
+    break-after: avoid;
+  }
 }

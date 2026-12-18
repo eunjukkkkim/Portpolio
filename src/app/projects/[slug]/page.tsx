@@ -80,14 +80,14 @@ export default async function ProjectPage({ params }: Params) {
         </Link>
 
         {project.metrics && project.metrics.length > 0 && (
-          <div className="order-2 grid grid-cols-2 gap-3 lg:order-none">
+          <div className="order-2 grid grid-cols-2 gap-3 lg:order-none print:order-4 print:grid-cols-3">
             {project.metrics.map((m) => (
               <StatTile key={m.label} value={m.after} label={m.label} note={m.before ? `${m.before}에서` : undefined} />
             ))}
           </div>
         )}
 
-        <Panel className="order-4 p-5 lg:order-none" as="div">
+        <Panel className="order-4 p-5 lg:order-none print:order-5" as="div">
           <SectionHead title="기술 스택" />
           <dl className="space-y-4">
             {project.stack.map((s) => (
@@ -125,7 +125,7 @@ export default async function ProjectPage({ params }: Params) {
         )}
       </aside>
 
-      <Panel as="article" className="@container order-3 min-w-0 lg:order-none p-5 sm:p-8 xl:p-10">
+      <Panel as="article" className="@container order-3 min-w-0 lg:order-none p-5 sm:p-8 xl:p-10 print:order-1 print:p-0">
         <header>
           <Tag>{project.company}</Tag>
           <h1 className="mt-4 max-w-[22em] text-[clamp(28px,3vw,40px)] font-[700] leading-[1.3] tracking-[-0.02em]">{project.title}</h1>
