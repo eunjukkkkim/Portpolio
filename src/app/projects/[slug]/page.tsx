@@ -82,7 +82,7 @@ export default async function ProjectPage({ params }: Params) {
         {project.metrics && project.metrics.length > 0 && (
           <div className="order-2 grid grid-cols-2 gap-3 lg:order-none print:order-4 print:grid-cols-3">
             {project.metrics.map((m) => (
-              <StatTile key={m.label} value={m.after} label={m.label} note={m.before ? `${m.before}에서` : undefined} />
+              <StatTile key={m.label} value={m.after} label={m.label} note={[m.before && `${m.before}에서`, m.source].filter(Boolean).join(", ") || undefined} />
             ))}
           </div>
         )}

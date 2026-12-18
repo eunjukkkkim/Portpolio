@@ -126,6 +126,18 @@ body:has(.doc) {
   position: relative;
   padding-left: 3.2mm;
 }
+/* 업무 목록 끝 한두 줄만 다음 쪽으로 떨어지지 않게 */
+.doc-list {
+  orphans: 3;
+  widows: 3;
+}
+.doc-list li {
+  break-inside: avoid;
+}
+/* 목록의 마지막 항목만 홀로 다음 쪽으로 떨어지지 않게 */
+.doc-list li:last-child {
+  break-before: avoid;
+}
 .doc-list li + li {
   margin-top: 0.8mm;
 }
@@ -215,7 +227,11 @@ body:has(.doc) {
   padding: 3mm 3.5mm;
   border: 0.6pt solid var(--color-hairline);
   border-radius: 2mm;
-  break-inside: avoid;
+  /* 상자가 통째로 다음 쪽으로 넘어가 큰 빈칸이 생기지 않게 쪽 나눔은 허용하고, 칸 하나는 자르지 않는다 */
+  break-inside: auto;
+}
+.doc-project > .doc-item-head {
+  break-after: avoid;
 }
 .doc-project + .doc-project {
   margin-top: 3mm;
@@ -225,14 +241,24 @@ body:has(.doc) {
   font-weight: 700;
 }
 .doc-pss {
-  display: grid;
-  grid-template-columns: 10mm 1fr;
-  column-gap: 2.5mm;
-  row-gap: 2mm;
   margin-top: 3.5mm;
 }
+/* 문제, 해결, 결과 한 칸씩 줄 단위로 둔다. 그리드는 쪽 나눔이 어색해 flex 줄로 쌓는다 */
+.doc-pss-row {
+  display: flex;
+  gap: 2.5mm;
+  break-inside: avoid;
+}
+.doc-pss-row + .doc-pss-row {
+  margin-top: 2mm;
+}
+.doc-pss-row > dd {
+  flex: 1;
+  min-width: 0;
+}
 .doc-pss dt {
-  align-self: start;
+  flex: 0 0 10mm;
+  align-self: flex-start;
   /* 본문 첫 줄(9.6pt × 1.6 = 15.36pt) 안에서 세로 가운데에 오도록 높이와 위 여백을 맞춘다 */
   box-sizing: border-box;
   height: 13pt;
@@ -296,6 +322,12 @@ body:has(.doc) {
 }
 .doc-metric-value strong {
   color: var(--color-accent-strong);
+}
+.doc-metric-source {
+  display: block;
+  margin-top: 0.3mm;
+  font-size: 7.6pt;
+  color: var(--color-ink-soft);
 }
 .doc-outcome {
   margin-top: 1.2mm;

@@ -72,28 +72,32 @@ function Project({ p }: { p: CoreProject }) {
         )}
       </div>
       <dl className="doc-pss">
-        <dt>문제</dt>
-        <dd>{p.problem}</dd>
-        <dt>해결</dt>
-        <dd>
-          {p.flow && (
-            <ol className="doc-flow">
-              {p.flow.map((f, k) => (
-                <li key={f}>
-                  {k > 0 && (
-                    <span aria-hidden className="doc-flow-arrow">
-                      →
-                    </span>
-                  )}
-                  <span className="doc-flow-step">{f}</span>
-                </li>
-              ))}
-            </ol>
-          )}
-          <List items={p.actions} />
-        </dd>
+        <div className="doc-pss-row">
+          <dt>문제</dt>
+          <dd>{p.problem}</dd>
+        </div>
+        <div className="doc-pss-row">
+          <dt>해결</dt>
+          <dd>
+            {p.flow && (
+              <ol className="doc-flow">
+                {p.flow.map((f, k) => (
+                  <li key={f}>
+                    {k > 0 && (
+                      <span aria-hidden className="doc-flow-arrow">
+                        →
+                      </span>
+                    )}
+                    <span className="doc-flow-step">{f}</span>
+                  </li>
+                ))}
+              </ol>
+            )}
+            <List items={p.actions} />
+          </dd>
+        </div>
         {(p.metrics || p.outcome) && (
-          <>
+          <div className="doc-pss-row">
             <dt>결과</dt>
             <dd>
               {p.metrics && (
@@ -110,13 +114,14 @@ function Project({ p }: { p: CoreProject }) {
                         )}
                         <strong>{m.after}</strong>
                       </span>
+                      {m.source && <span className="doc-metric-source">{m.source}</span>}
                     </li>
                   ))}
                 </ul>
               )}
               {p.outcome && <p className="doc-outcome">{p.outcome}</p>}
             </dd>
-          </>
+          </div>
         )}
       </dl>
     </div>
