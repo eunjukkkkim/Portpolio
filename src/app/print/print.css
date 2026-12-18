@@ -183,6 +183,16 @@ body:has(.doc) {
   margin: 0 1.6mm;
   color: var(--color-ink-soft);
 }
+/* 회사, 개인 프로젝트 머리줄 아래 기술 한 줄: 눈에 띄지 않게 회색 작은 글씨 */
+.doc-stack {
+  margin-top: 0.6mm;
+  padding-left: 2.8mm;
+  font-size: 8.6pt;
+  color: var(--color-ink-soft);
+}
+.doc-item > .doc-stack {
+  padding-left: 0;
+}
 .doc-label {
   margin-top: 2.5mm;
   font-size: 8.4pt;

@@ -191,6 +191,7 @@ export default async function PrintPage({ params }: Params) {
                 </p>
                 <p className="doc-item-meta">{c.period}</p>
               </div>
+              <p className="doc-stack">{c.stack.join(", ")}</p>
               {projects.length > 0 && <p className="doc-label">주요 업무</p>}
               <List items={duties} />
               {projects.length > 0 && <p className="doc-label">프로젝트</p>}
@@ -225,6 +226,7 @@ export default async function PrintPage({ params }: Params) {
               )}
             </p>
           </div>
+          <p className="doc-stack">{personalProject.stack.join(", ")}</p>
           <p style={{ marginTop: "1.5mm" }}>{personalProject.summary}</p>
           <List items={personalProject.bullets} />
         </div>
@@ -239,6 +241,7 @@ export default async function PrintPage({ params }: Params) {
               <a href={aiChatProject.links.repo}>GitHub</a>
             </p>
           </div>
+          <p className="doc-stack">{aiChatProject.stack.join(", ")}</p>
           <p style={{ marginTop: "1.5mm" }}>{aiChatProject.summary}</p>
           <List items={aiChatProject.bullets} />
         </div>

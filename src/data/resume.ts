@@ -59,6 +59,8 @@ export interface Company {
   period: string;
   // 홈 경력 타임라인에 쓰는 한 줄 설명
   brief: string;
+  // PDF 회사 머리줄 아래 한 줄. 원본 이력서의 회사별 기술 스택 중 주력만
+  stack: string[];
   duties: string[];
   projectSlugs: string[];
 }
@@ -311,8 +313,8 @@ export const personalProject = {
     "기획, 디자인, 개발, 출시를 혼자 맡아 App Store에 출시했고, 7개국에서 한국어, 영어, 일본어로 운영하고 있습니다.",
   // 홈 카드에만 쓰는 핵심 설계 한 줄
   homeNote: "네트워크나 로그인 상태와 관계없이 기록이 남도록 기기 저장을 원본으로 두고, 매일 암호화 백업과 복구 테스트로 데이터를 지켰습니다.",
+  stack: ["React Native", "TypeScript", "Swift(Apple Watch)", "Supabase", "Storybook"],
   bullets: [
-    "기술: React Native, TypeScript, Swift(Apple Watch), Supabase, Storybook",
     "네트워크나 로그인 상태와 관계없이 기록이 남도록 기기 저장을 원본으로 두고, 앱, 위젯, Apple Watch가 동시에 기록해도 어긋나지 않게 반영 순서를 한곳에서 관리",
     "매일 암호화 백업과 복구 테스트, 5분 단위 서버 점검으로 기록이 사라지지 않게 운영",
     "기능이 늘어도 화면이 흐트러지지 않도록 디자인 토큰과 Storybook으로 컴포넌트를 관리",
@@ -333,6 +335,7 @@ export const aiChatProject = {
   subtitle: "LLM 응답 스트리밍 채팅 웹앱",
   summary:
     "OpenRouter가 보내는 SSE 스트림을 브라우저로 그대로 중계하면서 같은 스트림을 파싱해 응답을 DB에 저장하는 채팅 앱입니다.",
+  stack: ["Next.js", "OpenRouter", "Prisma", "Neon Postgres"],
   bullets: [
     "네트워크 chunk와 SSE 이벤트의 경계가 달라도 완성된 이벤트만 꺼내는 파서를 만들어 서버와 클라이언트가 함께 사용. chunk 사이에 걸린 한글도 깨지지 않게 복원",
     "스트림이 끝나는 방식(정상 종료, 에러, 사용자 중단)에 따라 응답 상태를 한 번만 저장하고 중단해도 그때까지 받은 내용은 보존",
@@ -1036,8 +1039,9 @@ export const companies: Company[] = [
     role: "경기도서관 관리자 대시보드",
     period: "2025.10 – 2026.01",
     brief: "경기도서관 운영자가 층별 혼잡도와 방문 통계를 한눈에 보는 관리자 대시보드를 개발했습니다.",
+    stack: ["React", "Next.js(App Router)", "TypeScript", "ApexCharts", "Recharts", "Ant Design"],
     duties: [
-      "여러 차트와 층 지도가 한 화면에 동시에 그려지는 관리자 대시보드를 React, Next.js App Router, TypeScript로 개발",
+      "여러 차트와 층 지도가 한 화면에 동시에 그려지는 관리자 대시보드 개발",
       "차트를 클라이언트에서만 불러오고 데이터 가공은 유휴 시간에, 조건이 바뀌면 이전 요청을 취소해 렌더링 부담을 나눔",
       "PDF 리포트가 화면과 다르게 나오지 않도록 렌더 완료 뒤 축을 보정하고 지도와 차트를 고해상도 이미지로 바꿔 캡처",
       "다섯 화면이 같은 데이터를 다르게 쓰는 구조를 FSD로 나눠 API와 상태가 화면마다 흩어지지 않게 함",
@@ -1049,6 +1053,7 @@ export const companies: Company[] = [
     role: "프론트엔드 개발",
     period: "2023.02 – 2025.08",
     brief: "프론트엔드 리딩을 하며 미니창고 다락의 서비스, B2B 파트너 시스템, 백오피스를 개발하고 일정과 업무 분배를 맡았습니다.",
+    stack: ["React", "Next.js(Pages Router)", "TypeScript", "TanStack Query", "Vercel", "AWS(CloudFront, Lambda, S3)"],
     duties: [
       "네이버페이 연동 리딩: 백엔드, Android와 iOS 개발자, 네이버페이 담당자 사이의 소통을 맡아 오픈 일정을 맞추고, 아직 WebView로 바뀌지 않은 결제 페이지까지 함께 전환",
       "B2B 홈페이지: 상담 인입 데이터를 Firestore에 쌓고 Google Apps Script 트리거로 스프레드시트 적재와 JIRA 티켓 생성을 자동화. 자주 바뀌는 화면은 S3의 JSON만 바꾸면 갱신되게 템플릿화",
@@ -1063,10 +1068,11 @@ export const companies: Company[] = [
     role: "프론트엔드 개발",
     period: "2022.03 – 2023.01",
     brief: "B2B SaaS 상담 솔루션을 개발하며 가입 승인을 자동화하고, 팀의 컨벤션과 배포 자동화를 도입했습니다.",
+    stack: ["Vue.js", "Vuex", "JavaScript(ES6+)", "GitHub Actions", "AWS EC2"],
     duties: [
       "프론트엔드 리딩: 일정 관리와 작업 분배, 프로젝트 진행 관리",
-      "서비스 개발: Vue.js 기반 B2B SaaS 상담 솔루션 Cloudgate, Sellergate와 백오피스 개발, 유지보수",
-      "협업 기준 정비: GitFlow, ESLint, Prettier, 코딩 컨벤션을 도입하고 Vue.js, Vuex, JavaScript 컨벤션과 개발 가이드를 문서화",
+      "서비스 개발: B2B SaaS 상담 솔루션 Cloudgate, Sellergate와 백오피스 개발, 유지보수",
+      "협업 기준 정비: GitFlow, ESLint, Prettier와 코딩 컨벤션을 도입하고 개발 가이드를 문서화",
       "배포 자동화: GitHub Actions 기반 CI/CD를 구축하고 배포 스크립트를 표준화",
     ],
     projectSlugs: ["cloudgate"],
@@ -1076,8 +1082,9 @@ export const companies: Company[] = [
     role: "프론트엔드 개발",
     period: "2021.04 – 2022.02",
     brief: "사내 인프라 자동화 플랫폼과 쿠버네티스 모니터링 화면을 개발했습니다.",
+    stack: ["Vue.js", "Nuxt.js", "Vue-i18n", "KendoGrid", "Highcharts", "Cypress"],
     duties: [
-      "플랫폼 개발: Vue.js, Nuxt.js 기반 사내 인프라 자동화 플랫폼 개발과 유지보수",
+      "플랫폼 개발: 사내 인프라 자동화 플랫폼 개발과 유지보수",
       "컴포넌트 개선: 공통 컴포넌트를 만들고 jQuery 기반 레거시 컴포넌트를 Bootstrap-Vue로 마이그레이션",
       "다국어와 권한: Vue-i18n으로 국문, 영문 다국어를 지원하고, 권한별 UI와 접근 정책 적용",
       "개발 기준: 프론트엔드 일정 관리와 개발 가이드라인, 코딩 컨벤션 정립",
@@ -1089,11 +1096,11 @@ export const companies: Company[] = [
     role: "프론트엔드 개발",
     period: "2020.04 – 2021.02",
     brief: "학습 앱의 오답노트 WebView를 구축부터 배포까지 맡고 Android, iOS 개발자와 연동했습니다.",
+    stack: ["Vue.js", "Vuex", "AWS EC2", "Nginx", "Jenkins"],
     duties: [
-      "학습 서비스: Vue.js 기반 학습 서비스와 백오피스 프론트엔드 개발",
+      "학습 서비스: 학습 서비스와 백오피스 프론트엔드 개발",
       "프로젝트 셋업: Vue-cli 기반 초기 셋업과 프론트엔드 구조 설계, 프론트엔드 일정과 프로젝트 관리",
       "백오피스 표준화: 공통 UI와 UI 개발 가이드라인을 정의하고, 백오피스 화면 구조를 같은 기준으로 표준화",
-      "배포 환경: AWS EC2, Nginx, Jenkins 기반 개발, 운영 배포 환경 구축",
     ],
     projectSlugs: ["wrong-answer-note"],
   },
@@ -1102,6 +1109,7 @@ export const companies: Company[] = [
     role: "프론트엔드 개발",
     period: "2019.06 – 2020.04",
     brief: "클라우드 관리 콘솔(TOAST Cloud Admin)을 Vue.js로 리뉴얼하고 권한 관리 기능을 개발했습니다.",
+    stack: ["Vue.js", "Vuex", "JavaScript"],
     duties: [
       "관리 콘솔: TOAST Cloud Admin을 Vue.js로 리뉴얼하고 유지보수, RESTful API 개발과 레거시 리팩터링",
       "권한 관리: 내부 직원 권한과 메뉴, 기능별 접근 제어 기능 운영",
@@ -1115,8 +1123,9 @@ export const companies: Company[] = [
     role: "솔루션 개발",
     period: "2013.12 – 2018.04",
     brief: "보안 솔루션의 화면과 Java API를 함께 개발하고, 증권사에 상주하며 통합 계정관리 시스템을 구축했습니다.",
+    stack: ["Java", "Flex(ActionScript)", "ExtJS", "Oracle", "MySQL", "MariaDB", "MyBatis"],
     duties: [
-      "솔루션 개발: 온프레미스 접근통제, 계정관리, 결재 솔루션의 화면과 API를 함께 개발. Flex(ActionScript)와 ExtJS 화면, Java RESTful API, Oracle과 MySQL, MariaDB 쿼리 작성과 튜닝(iBATIS, MyBatis)",
+      "솔루션 개발: 온프레미스 접근통제, 계정관리, 결재 솔루션의 화면과 RESTful API를 함께 개발하고 쿼리 작성과 튜닝까지 담당",
       "기존 솔루션: ActionScript 화면에 섞여 있던 비즈니스 로직을 Java 백엔드로 옮겨 분리하고, 영문과 중문(간체, 번체) 다국어와 고객사 이슈 대응",
       "삼성증권 통합 계정관리 시스템 구축: 고객사에 상주하며 본사 담당자와 고객 요구를 정리하고, 사용자 맞춤형 대시보드와 위젯형 화면, 결재 프로세스 화면 개발. 고객사 요구에 맞춘 솔루션 커스터마이징과 운영 이슈 대응",
       "차세대 솔루션 개발: 화면을 통일하려고 컴포넌트와 레이아웃을 모듈화하고, 이 라이브러리를 다른 팀에 교육. IE와 Chrome, Firefox, Safari, Opera 크로스 브라우징 테스트",
