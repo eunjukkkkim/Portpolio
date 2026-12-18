@@ -144,7 +144,7 @@ export const coreProjects: CoreProject[] = [
     ],
     metrics: [
       { label: "배포 시간", before: "10분", after: "3분 이내" },
-      { label: "로컬 빌드", before: "64초", after: "27초" },
+      { label: "빌드 시간", before: "64초", after: "27초" },
       { label: "공통 번들", before: "489kB", after: "339kB" },
       { label: "FCP", before: "3.4s", after: "1.6s" },
     ],
@@ -302,7 +302,7 @@ export const measurements: {
   afterText: string;
   slug: string;
 }[] = [
-  { label: "로컬 빌드 시간", before: 64, after: 27, beforeText: "64초", afterText: "27초", slug: "frontend-system" },
+  { label: "빌드 시간", before: 64, after: 27, beforeText: "64초", afterText: "27초", slug: "frontend-system" },
   { label: "배포 시간", before: 10, after: 3, beforeText: "평균 10분", afterText: "3분 이내", slug: "frontend-system" },
   { label: "지점맵 작업 시간", before: 120, after: 30, beforeText: "약 2시간", afterText: "30분", slug: "branch-map" },
 ];
@@ -453,7 +453,7 @@ export const projects: Project[] = [
     ],
     metrics: [
       { label: "배포 시간 (기존 AWS 평균 대비)", before: "평균 10분", after: "3분 이내" },
-      { label: "로컬 빌드 시간", before: "64.3초", after: "26.9초" },
+      { label: "빌드 시간", before: "64.3초", after: "26.9초" },
       { label: "공통 번들 (First Load JS)", before: "489kB", after: "339kB" },
       { label: "Lambda 저장소 확보", after: "99%" },
       { label: "FCP (모바일)", before: "3.4s", after: "1.6s" },
