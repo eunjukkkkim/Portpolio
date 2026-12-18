@@ -115,7 +115,7 @@ export const profile = {
 
 // 소개. 사이트 홈과 기본, 프론트엔드 PDF가 쓴다. 프로덕트와 FDE PDF는 RoleVariant.intro를 쓴다.
 export const siteIntroduction: string[] = [
-  "온프레미스 기반의 보안 솔루션 회사에서 화면과 API를 함께 개발하며 커리어를 시작했고, 인하우스 회사였지만 일정 기간은 고객사에 상주하며 요구사항에 맞춰 솔루션을 커스터마이징했습니다.",
+  "온프레미스 기반의 보안 솔루션 회사에서 화면과 Java API를 함께 개발하며 커리어를 시작했고, 인하우스 회사였지만 일정 기간은 고객사에 상주하며 요구사항에 맞춰 솔루션을 커스터마이징했습니다.",
   "이후에는 프론트엔드에 집중해 Vue.js로 클라우드 관리 콘솔과 사내 인프라 플랫폼, B2B SaaS를 만들었고, 학습 앱의 WebView를 Android, iOS 개발자와 함께 개발했습니다. 최근 2년 반은 세컨신드롬에서 프론트엔드 리딩을 하며 Next.js, React, TypeScript로 서비스와 백오피스, 하이브리드 앱을 맡았습니다.",
   "화면과 서버를 모두 다뤄 본 경험이 있고, 인하우스와 고객사 상주 경험으로 고객의 니즈와 서비스의 방향을 넓은 시선으로 보고, 기술적인 부분의 균형을 맞춰 갑니다. 백엔드를 초반에 경험해 본 덕분에 좀 더 유연하게 커뮤니케이션이 가능하고 협의가 필요할 때는 화면에 필요한 데이터부터 정리하여 협의하에 개발하는 방식으로 일해 왔습니다. 서비스 개발뿐만 아니라, 프론트의 개발환경을 함께 개선하며 변화가 필요할 땐 팀이 함께 효율적으로 일할 수 있도록 비효율적인 부분에 대하여 논의하고, 시험 단계를 거쳐 정착시켜 왔습니다.",
   "잘 모르는 인프라의 영역은 AI의 도움을 받아 분석하며 레거시를 개선해 왔고, 실무에서 경험하지 못한 부분이나 부족한 부분은 개인 프로젝트를 통해 채우고 있습니다. 앞으로도 발전하는 기술에 맞춰 팀과 함께 호흡을 맞추며, 오랫동안 운영할 수 있는 서비스를 만들고 싶습니다.",
@@ -127,6 +127,7 @@ export const lead = siteIntroduction[0].split(/(?<=다\.)\s/)[0];
 // 홈 소개 아래 역량별 경험 요약. 지금 소개가 경력 흐름과 협업 방식을 다 담고 있어 비워 둔다(비어 있으면 화면과 PDF에 나오지 않는다).
 export const siteStrengths: { title: string; items: string[] }[] = [];
 
+// 순서가 PDF 경력의 회사 안 프로젝트 순서가 된다
 export const coreProjects: CoreProject[] = [
   {
     key: "frontend-system",
@@ -139,15 +140,34 @@ export const coreProjects: CoreProject[] = [
       "삭제를 막던 연결 함수를 예외로 빼고 나머지를 일괄 정리한 뒤, 고정 이름 규칙으로 버전이 다시 쌓이지 않게 함(저장소 99% 확보)",
       "SST, Docker와 ECS 같은 대안을 직접 테스트해 지금 팀이 유지보수할 수 있는 Vercel로 전환하고 Next.js v12 → v14.2로 버전업. 기능 개발과 병행하도록 서비스별로 나눠 순차 전환",
       "twin.macro 때문에 SWC로 바로 옮길 수 없는 문제를 Babel과 SWC Hybrid 구성으로 풀고, Bundle Analyzer로 찾은 무거운 패키지를 교체",
-      "모바일 사용자 비중이 높아 Lighthouse 모바일을 기준으로 prefetchQuery와 dehydrate, 병렬 요청, 불필요한 리렌더 차단을 적용",
+      "모바일 사용자 비중이 높아 모바일 첫 화면이 늦게 그려지는 문제를 줄이기 위해, prefetchQuery와 dehydrate로 서버에서 데이터를 미리 채우고 요청 병렬화와 불필요한 리렌더 차단을 적용",
       "쓰지 않는 서버와 CloudFront 같은 레거시 리소스는 AI로 기존 AWS 구성을 분석해 정리",
     ],
     metrics: [
-      { label: "배포 시간", before: "10분", after: "3분 이내" },
+      { label: "배포 시간", before: "평균 10분", after: "3분 이내" },
       { label: "빌드 시간", before: "64초", after: "27초" },
       { label: "공통 번들", before: "489kB", after: "339kB" },
       { label: "FCP", before: "3.4s", after: "1.6s" },
     ],
+  },
+  {
+    key: "branch-map",
+    title: "지점맵 시스템 구축 & 업무 프로세스 표준화",
+    company: "세컨신드롬",
+    detailSlug: "branch-map",
+    problem:
+      "사용자는 텍스트로 된 유닛 번호와 지점맵 이미지를 직접 대조해야 했고, 운영, 인테리어, 디자인, 개발 부서가 지점맵을 따로 관리해 신규 지점마다 제작과 검수, 화면 반영을 수작업으로 처리",
+    flow: ["기능 정의", "프로토타입", "부서별 리뷰", "개선 및 반영", "순차 배포"],
+    actions: [
+      "부서별 업무 흐름과 요구사항을 정리해 관리 기준과 기능 범위를 정의하고, 프론트엔드 개발은 혼자 맡음",
+      "SVG export 규칙과 유닛 단위 데이터 매핑 구조를 설계해 이미지였던 지점맵을 데이터로 전환",
+      "조회, 수정, 업로드, 생성 규칙 검증까지 하는 백오피스를 만들고, 앱에서 사용자가 위치 확인과 유닛 제어까지 이어 쓰도록 WebView와 연동",
+    ],
+    metrics: [
+      { label: "지점맵 평균 작업 시간", before: "약 2시간", after: "30분", source: "실제 작업하는 타 팀 담당자 확인" },
+      { label: "적용 지점", after: "약 100개" },
+    ],
+    outcome: "제작부터 화면 반영까지 전사 표준 프로세스로 전환",
   },
   {
     key: "hybrid-app",
@@ -164,25 +184,6 @@ export const coreProjects: CoreProject[] = [
       "리다이렉트 결제창 때문에 이전 단계 결과를 잃는 문제를 단계별 결제 상태 기록으로 풀고, 2단계 결제가 실패하면 보증금까지 자동으로 전체 취소",
     ],
     outcome: "앱 전환 뒤에도 결제와 인증 흐름이 끊기지 않았고, Web과 App 사이의 협업 기준을 명세로 남김",
-  },
-  {
-    key: "branch-map",
-    title: "지점맵 시스템 구축 & 업무 프로세스 표준화",
-    company: "세컨신드롬",
-    detailSlug: "branch-map",
-    problem:
-      "사용자는 텍스트로 된 유닛 번호와 지점맵 이미지를 직접 대조해야 했고, 운영, 인테리어, 디자인, 개발 부서가 지점맵을 따로 관리해 신규 지점마다 제작과 검수, 화면 반영을 수작업으로 처리",
-    flow: ["기능 정의", "프로토타입", "부서별 리뷰", "개선 및 반영", "순차 배포"],
-    actions: [
-      "부서별 업무 흐름과 요구사항을 정리해 관리 기준과 기능 범위를 정의하고, 프론트엔드 개발은 혼자 맡음",
-      "SVG export 규칙과 유닛 단위 데이터 매핑 구조를 설계해 이미지였던 지점맵을 데이터로 전환",
-      "조회, 수정, 업로드, 생성 규칙 검증까지 하는 백오피스를 만들고, 앱에서 사용자가 위치 확인과 유닛 제어까지 이어 쓰도록 WebView와 연동",
-    ],
-    metrics: [
-      { label: "지점맵 작업 시간", before: "약 2시간", after: "30분", source: "실제 작업하는 타 팀 담당자 확인" },
-      { label: "적용 지점", after: "약 100개" },
-    ],
-    outcome: "제작부터 화면 반영까지 전사 표준 프로세스로 전환",
   },
   {
     key: "securities-iam",
@@ -249,8 +250,8 @@ export const roles: RoleVariant[] = [
   {
     key: "base",
     label: "기본",
-    // 홈도 이 순서를 쓴다. 판단이 가장 잘 보이는 지점맵을 먼저 둔다.
-    projectKeys: ["branch-map", "frontend-system", "hybrid-app"],
+    // 홈 핵심 프로젝트 카드도 이 순서를 쓴다. PDF 경력의 세컨신드롬 순서와 같게 둔다.
+    projectKeys: ["frontend-system", "branch-map", "hybrid-app"],
   },
   {
     key: "frontend",
@@ -304,7 +305,7 @@ export const measurements: {
 }[] = [
   { label: "빌드 시간", before: 64, after: 27, beforeText: "64초", afterText: "27초", slug: "frontend-system" },
   { label: "배포 시간", before: 10, after: 3, beforeText: "평균 10분", afterText: "3분 이내", slug: "frontend-system" },
-  { label: "지점맵 작업 시간", before: 120, after: 30, beforeText: "약 2시간", afterText: "30분", slug: "branch-map" },
+  { label: "지점맵 평균 작업 시간", before: 120, after: 30, beforeText: "약 2시간", afterText: "30분", slug: "branch-map" },
 ];
 
 // 개인 프로젝트 요약. 소개 페이지 본문은 src/features/chagok에 따로 있다.
@@ -313,6 +314,8 @@ export const personalProject = {
   subtitle: "습관 기록 iOS 앱",
   summary:
     "기획, 디자인, 개발, 출시를 혼자 맡아 App Store에 출시했고, 7개국에서 한국어, 영어, 일본어로 운영하고 있습니다.",
+  // PDF용 요약. 경력 항목과 같은 개조식 끝맺음으로 쓴다(홈은 summary의 문장형을 쓴다)
+  docSummary: "기획부터 디자인, 개발, App Store 출시까지 혼자 맡고, 7개국에서 한국어, 영어, 일본어로 운영 중",
   // 홈 카드에만 쓰는 핵심 설계 한 줄
   homeNote: "네트워크나 로그인 상태와 관계없이 기록이 남도록 기기 저장을 원본으로 두고, 매일 암호화 백업과 복구 테스트로 데이터를 지켰습니다.",
   stack: ["React Native", "TypeScript", "SwiftUI(Apple Watch)", "Supabase", "Storybook"],
@@ -337,6 +340,7 @@ export const aiChatProject = {
   subtitle: "LLM 응답 스트리밍 채팅 웹앱",
   summary:
     "OpenRouter가 보내는 SSE 스트림을 브라우저로 그대로 중계하면서 같은 스트림을 파싱해 응답을 DB에 저장하는 채팅 앱입니다.",
+  docSummary: "OpenRouter의 SSE 스트림을 브라우저로 그대로 중계하면서, 같은 스트림을 파싱해 응답을 DB에 저장하는 채팅 앱 개발",
   stack: ["Next.js", "OpenRouter", "Prisma", "Neon Postgres"],
   bullets: [
     "네트워크 chunk와 SSE 이벤트의 경계가 달라도 완성된 이벤트만 꺼내는 파서를 만들어 서버와 클라이언트가 함께 사용. chunk 사이에 걸린 한글도 깨지지 않게 복원",
@@ -376,7 +380,7 @@ export const projects: Project[] = [
       "앱 WebView와 연동해 지점 출입 뒤 사용 위치 확인과 유닛 제어까지 유저 플로우가 끊기지 않도록 설계",
     ],
     metrics: [
-      { label: "지점맵 평균 작업시간", before: "약 2시간", after: "30분", source: "실제 작업하는 타 팀 담당자 확인" },
+      { label: "지점맵 평균 작업 시간", before: "약 2시간", after: "30분", source: "실제 작업하는 타 팀 담당자 확인" },
       { label: "작업시간 감소율", after: "75%" },
       { label: "순차 반영 지점 수", after: "약 100개" },
     ],
@@ -1130,7 +1134,7 @@ export const companies: Company[] = [
       "솔루션 개발: 온프레미스 접근통제, 계정관리, 결재 솔루션의 화면과 RESTful API를 함께 개발하고 쿼리 작성과 튜닝까지 담당",
       "기존 솔루션: ActionScript 화면에 섞여 있던 비즈니스 로직을 Java 백엔드로 옮겨 분리하고, 영문과 중문(간체, 번체) 다국어와 고객사 이슈 대응",
       "삼성증권 통합 계정관리 시스템 구축: 고객사에 상주하며 본사 담당자와 고객 요구를 정리하고, 사용자 맞춤형 대시보드와 위젯형 화면, 결재 프로세스 화면 개발. 고객사 요구에 맞춘 솔루션 커스터마이징과 운영 이슈 대응",
-      "차세대 솔루션 개발: 화면을 통일하려고 컴포넌트와 레이아웃을 모듈화하고, 이 라이브러리를 다른 팀에 교육. IE와 Chrome, Firefox, Safari, Opera 크로스 브라우징 테스트",
+      "차세대 솔루션 개발: 화면을 통일하기 위해 컴포넌트와 레이아웃을 모듈화하고, 이 라이브러리를 다른 팀에 교육. IE와 Chrome, Firefox, Safari, Opera 크로스 브라우징 테스트",
       "메인 대시보드: 디자이너 없이 요구사항 정리, UI 설계, 프로토타입 피드백부터 진행. 사용자별 위젯 구성과 Drag & Drop, 주기적으로 갱신되는 차트 위젯을 만들고, 메모리 누수를 Chrome DevTools로 측정하며 단계별로 최적화",
       "라이선스 발급 시스템 리뉴얼: 그리드뿐이던 로그인, 메인 화면을 위젯형으로 UI/UX 설계하고 개발",
     ],

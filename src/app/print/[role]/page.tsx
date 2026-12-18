@@ -100,6 +100,8 @@ function Project({ p }: { p: CoreProject }) {
           <div className="doc-pss-row">
             <dt>결과</dt>
             <dd>
+              {/* 결과 문장을 먼저, 수치 칸은 그 아래 */}
+              {p.outcome && <p className="doc-outcome">{p.outcome}</p>}
               {p.metrics && (
                 <ul className="doc-metrics">
                   {p.metrics.map((m) => (
@@ -119,7 +121,6 @@ function Project({ p }: { p: CoreProject }) {
                   ))}
                 </ul>
               )}
-              {p.outcome && <p className="doc-outcome">{p.outcome}</p>}
             </dd>
           </div>
         )}
@@ -186,7 +187,7 @@ export default async function PrintPage({ params }: Params) {
         <h2>경력 ({profile.totalCareer})</h2>
         {/* 회사마다 업무와 그 회사에서 한 핵심 프로젝트를 한곳에 둔다 */}
         {companies.map((c) => {
-          const projects = [...core, ...coreProjects.filter((p) => p.always)].filter((p) => p.company === c.name);
+          const projects = coreProjects.filter((p) => p.company === c.name && (p.always || core.includes(p)));
           const duties = c.duties.filter((d) => !projects.some((p) => p.dutyPrefix && d.startsWith(p.dutyPrefix)));
           return (
             <div key={c.name} className="doc-company">
@@ -232,7 +233,7 @@ export default async function PrintPage({ params }: Params) {
             </p>
           </div>
           <p className="doc-stack">{personalProject.stack.join(", ")}</p>
-          <p style={{ marginTop: "1.5mm" }}>{personalProject.summary}</p>
+          <p style={{ marginTop: "1.5mm" }}>{personalProject.docSummary}</p>
           <List items={personalProject.bullets} />
         </div>
         <div className="doc-item">
@@ -247,7 +248,7 @@ export default async function PrintPage({ params }: Params) {
             </p>
           </div>
           <p className="doc-stack">{aiChatProject.stack.join(", ")}</p>
-          <p style={{ marginTop: "1.5mm" }}>{aiChatProject.summary}</p>
+          <p style={{ marginTop: "1.5mm" }}>{aiChatProject.docSummary}</p>
           <List items={aiChatProject.bullets} />
         </div>
       </section>
