@@ -429,7 +429,7 @@ export const projects: Project[] = [
       },
     ],
     stack: [
-      { category: "Frontend", items: ["React", "Next.js", "TypeScript", "JavaScript(ES6+)"] },
+      { category: "Frontend", items: ["React", "Next.js(Pages Router)", "TypeScript", "JavaScript(ES6+)"] },
       { category: "UI & Styling", items: ["SCSS", "Ant Design", "TailwindCSS"] },
       { category: "State & Data", items: ["TanStack Query", "Redux"] },
       { category: "Infrastructure", items: ["GitHub Actions", "AWS(CloudFront, Lambda, S3)", "Vercel"] },
@@ -557,7 +557,7 @@ export const projects: Project[] = [
       },
     ],
     stack: [
-      { category: "Frontend", items: ["React", "Next.js", "TypeScript", "JavaScript(ES6+)"] },
+      { category: "Frontend", items: ["React", "Next.js(Pages Router)", "TypeScript", "JavaScript(ES6+)"] },
       { category: "UI & Styling", items: ["SCSS", "TailwindCSS", "Ant Design"] },
       { category: "State & Data", items: ["TanStack Query", "Redux"] },
       { category: "Build", items: ["SWC", "Bundle Analyzer"] },
@@ -620,7 +620,7 @@ export const projects: Project[] = [
       },
     ],
     stack: [
-      { category: "Frontend", items: ["React", "Next.js", "TypeScript", "JavaScript(ES6+)", "TailwindCSS"] },
+      { category: "Frontend", items: ["React", "Next.js(Pages Router)", "TypeScript", "JavaScript(ES6+)", "TailwindCSS"] },
       { category: "State & Data", items: ["TanStack Query", "Redux", "Zustand"] },
       { category: "WebView", items: ["Native ↔ Web Bridge (iOS, Android)"] },
       { category: "Payment", items: ["Iamport(PortOne)", "KCP", "네이버페이"] },
@@ -752,7 +752,7 @@ export const projects: Project[] = [
       },
     ],
     stack: [
-      { category: "Frontend", items: ["React", "Next.js", "TypeScript", "JavaScript(ES6+)"] },
+      { category: "Frontend", items: ["React", "Next.js(Pages Router)", "TypeScript", "JavaScript(ES6+)"] },
       { category: "Access Control", items: ["Next.js Middleware", "Axios Interceptor", "Cookie 기반 세션"] },
       { category: "UI & Styling", items: ["TailwindCSS", "Ant Design"] },
       { category: "State & Data", items: ["TanStack Query", "Redux"] },
