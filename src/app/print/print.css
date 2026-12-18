@@ -223,7 +223,11 @@ body:has(.doc) {
 }
 .doc-pss dt {
   align-self: start;
-  padding: 0.2mm 0;
+  /* 본문 첫 줄(9.6pt × 1.6 = 15.36pt) 안에서 세로 가운데에 오도록 높이와 위 여백을 맞춘다 */
+  box-sizing: border-box;
+  height: 13pt;
+  line-height: 11.8pt;
+  margin-top: 1.18pt;
   font-size: 8.2pt;
   font-weight: 700;
   text-align: center;
@@ -261,7 +265,7 @@ body:has(.doc) {
 /* 결과 수치: 전 → 후 */
 .doc-metrics {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(27mm, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(27mm, 1fr));
   gap: 1.5mm;
 }
 .doc-metrics li {
@@ -285,6 +289,10 @@ body:has(.doc) {
 }
 .doc-outcome {
   margin-top: 1.2mm;
+}
+/* 수치 칸 없이 결과 문장만 있을 때는 라벨과 첫 줄을 맞추도록 위 여백을 없앤다 */
+.doc-outcome:first-child {
+  margin-top: 0;
 }
 
 .doc-skills {

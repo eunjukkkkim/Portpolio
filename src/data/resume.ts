@@ -140,7 +140,6 @@ export const coreProjects: CoreProject[] = [
       { label: "배포 시간", before: "10분", after: "3분 이내" },
       { label: "로컬 빌드", before: "64초", after: "27초" },
       { label: "First Load JS", before: "489kB", after: "339kB" },
-      { label: "Lighthouse 모바일", before: "34", after: "50" },
       { label: "FCP", before: "3.4s", after: "1.6s" },
     ],
   },
@@ -403,8 +402,8 @@ export const projects: Project[] = [
       { label: "로컬 빌드 시간", before: "64.3초", after: "26.9초" },
       { label: "공통 번들 (First Load JS)", before: "489kB", after: "339kB" },
       { label: "Lambda 저장소 확보", after: "99%" },
-      { label: "Lighthouse Performance (모바일)", before: "34점", after: "50점" },
-      { label: "FCP", before: "3.4s", after: "1.6s" },
+      { label: "FCP (모바일)", before: "3.4s", after: "1.6s" },
+      { label: "TBT (모바일)", before: "1530ms", after: "630ms" },
     ],
     background: [
       "서비스 프론트는 Next.js v12와 서버리스 배포 라이브러리(S3 + CloudFront + Lambda) 조합으로 배포되고 있었습니다. 배포할 때마다 Lambda 버전이 새로 쌓이면서 저장소 용량이 초과되어 배포가 실패하는 일이 생겼고 평균 10분, 길게는 13분까지 걸리는 배포 시간도 부담이었습니다.",
@@ -469,12 +468,12 @@ export const projects: Project[] = [
       {
         title: "모바일에서 첫 화면이 늦게 뜨는 문제",
         problem:
-          "GA를 보니 모바일 사용자 비중이 높았는데, Lighthouse 모바일 성능은 34점이었습니다.",
+          "GA를 보니 모바일 사용자 비중이 높았는데, 모바일에서는 첫 화면이 그려지기까지 3.4초가 걸렸습니다.",
         items: [
           "실제 사용 환경에 맞춰 Lighthouse 모바일 지표를 개선 기준으로 삼음",
           "TanStack Query의 prefetchQuery와 dehydrate로 서버에서 데이터를 미리 채우고, 순서가 필요 없는 요청은 Promise.all로 병렬 처리",
           "Chrome DevTools Coverage로 쓰지 않는 CSS와 리소스를 걷어 내고, 컴포넌트를 나눠 불필요한 리렌더를 막음",
-          "결과: Lighthouse 34 → 50점, FCP 3.4s → 1.6s, TBT 1530ms → 630ms",
+          "결과: FCP 3.4s → 1.6s, TBT 1530ms → 630ms",
         ],
       },
       {
@@ -502,7 +501,7 @@ export const projects: Project[] = [
       {
         phase: "~2025.06",
         title: "성능 개선, 안정화",
-        items: ["Lighthouse 지표 개선", "레거시 제거, Sentry 기반 이슈 트래킹과 모니터링"],
+        items: ["모바일 첫 화면 속도 개선", "레거시 제거, Sentry 기반 이슈 트래킹과 모니터링"],
       },
     ],
     stack: [
