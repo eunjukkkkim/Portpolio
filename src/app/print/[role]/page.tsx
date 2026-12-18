@@ -6,6 +6,7 @@ import {
   companies,
   education,
   getCoreProject,
+  type CoreProject,
   getIntroduction,
   getRole,
   getStrengths,
@@ -34,13 +35,90 @@ function siteLink(path: string) {
   return profile.siteUrl ? `${profile.siteUrl.replace(/\/$/, "")}${path}` : "";
 }
 
+// "라벨: 내용" 형태의 줄은 라벨을 굵은 한 줄로 두고 내용은 다음 줄에 이어 쓴다
 function List({ items }: { items: string[] }) {
   return (
     <ul className="doc-list">
-      {items.map((t) => (
-        <li key={t}>{t}</li>
-      ))}
+      {items.map((t) => {
+        const m = t.match(/^([^:：]{2,24}):\s(.+)$/);
+        return (
+          <li key={t} className={m ? "doc-list-group" : undefined}>
+            {m ? (
+              <>
+                <strong className="doc-list-label">{m[1]}</strong>
+                {m[2]}
+              </>
+            ) : (
+              t
+            )}
+          </li>
+        );
+      })}
     </ul>
+  );
+}
+
+function Project({ p }: { p: CoreProject }) {
+  const href = p.detailSlug ? siteLink(`/projects/${p.detailSlug}/`) : "";
+  return (
+    <div className="doc-project">
+      <div className="doc-item-head">
+        <p className="doc-project-title">{p.title}</p>
+        {href && (
+          <p className="doc-item-meta">
+            <a href={href}>상세 보기</a>
+          </p>
+        )}
+      </div>
+      <dl className="doc-pss">
+        <dt>문제</dt>
+        <dd>{p.problem}</dd>
+        <dt>해결</dt>
+        <dd>
+          {p.flow && (
+            <ol className="doc-flow">
+              {p.flow.map((f, k) => (
+                <li key={f}>
+                  {k > 0 && (
+                    <span aria-hidden className="doc-flow-arrow">
+                      →
+                    </span>
+                  )}
+                  <span className="doc-flow-step">{f}</span>
+                </li>
+              ))}
+            </ol>
+          )}
+          <List items={p.actions} />
+        </dd>
+        {(p.metrics || p.outcome) && (
+          <>
+            <dt>결과</dt>
+            <dd>
+              {p.metrics && (
+                <ul className="doc-metrics">
+                  {p.metrics.map((m) => (
+                    <li key={m.label}>
+                      <span className="doc-metric-label">{m.label}</span>
+                      <span className="doc-metric-value">
+                        {m.before && (
+                          <>
+                            <span className="doc-metric-before">{m.before}</span>
+                            {" → "}
+                          </>
+                        )}
+                        <strong>{m.after}</strong>
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              )}
+              {p.outcome && <p className="doc-outcome">{p.outcome}</p>}
+            </dd>
+          </>
+        )}
+      </dl>
+    </div>
   );
 }
 
@@ -61,7 +139,7 @@ export default async function PrintPage({ params }: Params) {
       <header className="doc-head">
         <div>
           <h1 className="doc-name">{profile.name}</h1>
-          <p className="doc-tagline">경력 {profile.totalCareer}</p>
+          <p className="doc-tagline">Frontend Engineer</p>
         </div>
         <dl className="doc-contact">
           <dt>이메일</dt>
@@ -98,23 +176,26 @@ export default async function PrintPage({ params }: Params) {
         )}
       </section>
 
-      <section className="doc-section">
-        <h2>핵심 프로젝트</h2>
-        {core.map((p, i) => {
-          const href = p.detailSlug ? siteLink(`/projects/${p.detailSlug}/`) : "";
+      <section className="doc-section doc-career">
+        <h2>경력 ({profile.totalCareer})</h2>
+        {/* 회사마다 업무와 그 회사에서 한 핵심 프로젝트를 한곳에 둔다 */}
+        {companies.map((c) => {
+          const projects = core.filter((p) => p.company === c.name);
+          const duties = c.duties.filter((d) => !projects.some((p) => p.dutyPrefix && d.startsWith(p.dutyPrefix)));
           return (
-            <div key={p.key} className="doc-item">
-              <div className="doc-item-head">
+            <div key={c.name} className="doc-company">
+              <div className="doc-company-head">
                 <p className="doc-item-title">
-                  {i + 1}. {p.title}
+                  {c.name} <span className="doc-company-role">{c.role}</span>
                 </p>
-                {href && (
-                  <p className="doc-item-meta">
-                    <a href={href}>상세 보기</a>
-                  </p>
-                )}
+                <p className="doc-item-meta">{c.period}</p>
               </div>
-              <List items={p.bullets} />
+              {projects.length > 0 && <p className="doc-label">주요 업무</p>}
+              <List items={duties} />
+              {projects.length > 0 && <p className="doc-label">프로젝트</p>}
+              {projects.map((p) => (
+                <Project key={p.key} p={p} />
+              ))}
             </div>
           );
         })}
@@ -163,21 +244,6 @@ export default async function PrintPage({ params }: Params) {
       </section>
 
       <section className="doc-section">
-        <h2>경력 ({profile.totalCareer})</h2>
-        {companies.map((c) => (
-          <div key={c.name} className="doc-item">
-            <div className="doc-item-head">
-              <p className="doc-item-title">
-                {c.name} <span style={{ fontWeight: 400 }}>| {c.role}</span>
-              </p>
-              <p className="doc-item-meta">{c.period}</p>
-            </div>
-            <List items={c.duties} />
-          </div>
-        ))}
-      </section>
-
-      <section className="doc-section">
         <h2>기술 스택</h2>
         <dl className="doc-skills">
           {skills.map((s) => (
@@ -194,7 +260,9 @@ export default async function PrintPage({ params }: Params) {
         {education.map((e) => (
           <div key={e.name} className="doc-row">
             <p>
-              <strong>{e.name}</strong> {e.major} · {e.detail}
+              <strong>{e.name}</strong>
+              <span className="doc-sep">|</span>
+              {e.major}, {e.detail}
             </p>
             <p className="doc-item-meta">{e.period}</p>
           </div>
@@ -206,7 +274,9 @@ export default async function PrintPage({ params }: Params) {
         {certifications.map((c) => (
           <div key={c.name} className="doc-row">
             <p>
-              <strong>{c.name}</strong> · {c.issuer}
+              <strong>{c.name}</strong>
+              <span className="doc-sep">|</span>
+              {c.issuer}
             </p>
             <p className="doc-item-meta">{c.date}</p>
           </div>

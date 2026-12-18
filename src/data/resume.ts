@@ -69,7 +69,16 @@ export interface CoreProject {
   title: string;
   company: string;
   detailSlug?: string;
-  bullets: string[];
+  // PDF 경력 안에서 문제, 해결, 결과 칸으로 나눠 보여 준다
+  problem: string;
+  actions: string[];
+  // 진행 순서를 화살표 단계로 그린다(원본 이력서에 있는 흐름만)
+  flow?: string[];
+  // 전→후 수치. before가 없으면 값만 보여 준다
+  metrics?: { label: string; before?: string; after: string }[];
+  outcome?: string;
+  // 이 프로젝트와 같은 내용인 경력 업무 줄(앞부분). 같은 회사 블록에 함께 나오면 업무 목록에서 뺀다
+  dutyPrefix?: string;
 }
 
 export type RoleKey = "base" | "frontend" | "product" | "fde";
@@ -118,14 +127,21 @@ export const coreProjects: CoreProject[] = [
     title: "프론트 시스템 개선",
     company: "세컨신드롬",
     detailSlug: "frontend-system",
-    bullets: [
-      "문제: 배포 라이브러리가 Next.js v13 이상을 지원하지 않아 버전업이 막혔고, 배포마다 Lambda 버전이 약 7천 개까지 쌓여 저장소 용량 초과로 배포가 실패함",
+    problem:
+      "배포 라이브러리가 Next.js v13 이상을 지원하지 않아 버전업이 막혔고, 배포마다 Lambda 버전이 약 7천 개까지 쌓여 저장소 용량 초과로 배포가 실패함",
+    actions: [
       "삭제를 막던 연결 함수를 예외로 빼고 나머지를 일괄 정리한 뒤, 고정 이름 규칙으로 버전이 다시 쌓이지 않게 함(저장소 99% 확보)",
       "SST, Docker와 ECS 같은 대안을 직접 테스트해 지금 팀이 유지보수할 수 있는 Vercel로 전환하고 Next.js v12 → v14.2로 버전업. 기능 개발과 병행하도록 서비스별로 나눠 순차 전환",
       "twin.macro 때문에 SWC로 바로 옮길 수 없는 문제를 Babel과 SWC Hybrid 구성으로 풀고, Bundle Analyzer로 찾은 무거운 패키지를 교체",
       "모바일 사용자 비중이 높아 Lighthouse 모바일을 기준으로 prefetchQuery와 dehydrate, 병렬 요청, 불필요한 리렌더 차단을 적용",
       "쓰지 않는 서버와 CloudFront 같은 레거시 리소스는 AI로 기존 AWS 구성을 분석해 정리",
-      "결과: 배포 평균 10분 → 3분 이내, 로컬 빌드 64초 → 27초, First Load JS 489kB → 339kB, Lighthouse(모바일) 34 → 50, FCP 3.4s → 1.6s",
+    ],
+    metrics: [
+      { label: "배포 시간", before: "10분", after: "3분 이내" },
+      { label: "로컬 빌드", before: "64초", after: "27초" },
+      { label: "First Load JS", before: "489kB", after: "339kB" },
+      { label: "Lighthouse 모바일", before: "34", after: "50" },
+      { label: "FCP", before: "3.4s", after: "1.6s" },
     ],
   },
   {
@@ -133,34 +149,43 @@ export const coreProjects: CoreProject[] = [
     title: "하이브리드 앱 전환과 WebView 개발",
     company: "세컨신드롬",
     detailSlug: "hybrid-app",
-    bullets: [
-      "문제: 결제가 WebView와 Native를 오가는 사이 끊기면 사용자가 결제 도중 이탈하거나 완료 상태를 받지 못할 수 있었고, Web과 App은 요구사항과 제약도 서로 달랐음",
+    problem:
+      "결제가 WebView와 Native를 오가는 사이 끊기면 사용자가 결제 도중 이탈하거나 완료 상태를 받지 못할 수 있었고, Web과 App은 요구사항과 제약도 서로 달랐음",
+    flow: ["결제 구간 진입", "인증/결제", "결제 완료 이후"],
+    actions: [
+      "위 세 구간이 끊기지 않도록 플랫폼별 사전 준비 작업과 잠재 이슈를 정리하고 테스트하며 개발 방향을 정함",
       "초기에는 데일리 스크럼으로 양쪽 이해를 맞추고, 개발 집중 기간에는 주 2~3회 미팅으로 우선순위를 다시 정하며 Android, iOS 개발자와의 협업을 주도",
       "Bridge Interface를 설계하고 명세서를 관리하며, Native 개발자와 리뷰를 반복해 크로스 체크",
       "리다이렉트 결제창 때문에 이전 단계 결과를 잃는 문제를 단계별 결제 상태 기록으로 풀고, 2단계 결제가 실패하면 보증금까지 자동으로 전체 취소",
-      "결과: 앱 전환 뒤에도 결제와 인증 흐름이 끊기지 않았고, Web과 App 사이의 협업 기준을 명세로 남김",
     ],
+    outcome: "앱 전환 뒤에도 결제와 인증 흐름이 끊기지 않았고, Web과 App 사이의 협업 기준을 명세로 남김",
   },
   {
     key: "branch-map",
     title: "지점맵 시스템 구축 & 업무 프로세스 표준화",
     company: "세컨신드롬",
     detailSlug: "branch-map",
-    bullets: [
-      "문제: 사용자는 텍스트로 된 유닛 번호와 지점맵 이미지를 직접 대조해야 했고, 운영, 인테리어, 디자인, 개발 부서가 지점맵을 따로 관리해 신규 지점마다 제작과 검수, 화면 반영을 수작업으로 처리",
+    problem:
+      "사용자는 텍스트로 된 유닛 번호와 지점맵 이미지를 직접 대조해야 했고, 운영, 인테리어, 디자인, 개발 부서가 지점맵을 따로 관리해 신규 지점마다 제작과 검수, 화면 반영을 수작업으로 처리",
+    flow: ["기능 정의", "프로토타입", "부서별 리뷰", "개선 및 반영", "순차 배포"],
+    actions: [
       "부서별 업무 흐름과 요구사항을 정리해 관리 기준과 기능 범위를 정의",
       "SVG export 규칙과 유닛 단위 데이터 매핑 구조를 설계해 이미지였던 지점맵을 데이터로 전환",
       "조회, 수정, 업로드, 생성 규칙 검증까지 하는 백오피스를 만들고, 앱에서 사용자가 위치 확인과 유닛 제어까지 이어 쓰도록 WebView와 연동",
-      "프로토타입, 부서별 리뷰, 테스트 지점 적용을 거쳐 약 100개 지점에 순차 적용",
-      "결과: 지점맵 평균 작업 시간 약 2시간 → 30분(75% 감소), 제작부터 화면 반영까지 전사 표준 프로세스로 전환",
     ],
+    metrics: [
+      { label: "지점맵 작업 시간", before: "약 2시간", after: "30분" },
+      { label: "적용 지점", after: "약 100개" },
+    ],
+    outcome: "제작부터 화면 반영까지 전사 표준 프로세스로 전환",
   },
   {
     key: "securities-iam",
     title: "증권사 통합 계정관리 시스템 구축 (고객사 상주)",
     company: "넷앤드",
-    bullets: [
-      "문제: 표준 솔루션을 증권사의 사용 방식과 결재 절차에 맞춰 바꿔야 했음",
+    dutyPrefix: "삼성증권 통합 계정관리 시스템 구축",
+    problem: "표준 솔루션을 증권사의 사용 방식과 결재 절차에 맞춰 바꿔야 했음",
+    actions: [
       "삼성증권에 상주하며 본사 담당자와 함께 고객 요구를 정리하고, 솔루션을 고객의 사용 방식에 맞게 커스터마이징",
       "사용자 맞춤형 대시보드와 위젯형 화면, 결재 프로세스 화면을 개발하고 고객사 운영 이슈에 대응",
       "계정관리와 결재 화면, Java RESTful API, 쿼리 작성과 튜닝까지 함께 담당",
@@ -977,12 +1002,11 @@ export const companies: Company[] = [
     period: "2023.02 – 2025.08",
     brief: "프론트엔드 리드로 미니창고 다락의 서비스, B2B 파트너 시스템, 백오피스를 개발하고 일정과 업무 분배를 맡았습니다.",
     duties: [
-      "핵심 프로젝트: 프론트 시스템 개선, 하이브리드 앱 전환, 지점맵 시스템",
       "네이버페이 연동 리딩: 백엔드, Android와 iOS 개발자, 네이버페이 담당자 사이의 소통을 맡아 오픈 일정을 맞추고, 아직 WebView로 바뀌지 않은 결제 페이지까지 함께 전환",
       "B2B 홈페이지: 상담 인입 데이터를 Firestore에 쌓고 Google Apps Script 트리거로 스프레드시트 적재와 JIRA 티켓 생성을 자동화. 자주 바뀌는 화면은 S3의 JSON만 바꾸면 갱신되게 템플릿화",
-      "GA와 Clarity로 사용자 행동을 추적해 기획 파트와 함께 UI를 고치고, Sentry로 오류 추적",
+      "사용자 행동 분석: GA와 Clarity로 사용자 행동을 추적해 기획 파트와 함께 UI를 고치고, Sentry로 오류 추적",
       "백오피스: 지점과 유닛 운영 관리, 에어컨과 제습기를 제어하는 IoT 지점 대시보드, 권한 기반 접근 제어. 디자이너 없이 Ant Design을 커스텀해 화면을 통일하고 주니어 개발자에게 가이드",
-      "레거시 수정은 AI로 기존 로직과 영향 범위를 먼저 분석하고 수정 계획을 세운 뒤 진행. AI가 만든 변경은 직접 검증한 뒤 반영",
+      "레거시 개선: AI로 기존 로직과 영향 범위를 먼저 분석하고 수정 계획을 세운 뒤 진행. AI가 만든 변경은 직접 검증한 뒤 반영",
     ],
     projectSlugs: ["frontend-system", "hybrid-app", "branch-map", "backoffice"],
   },
@@ -1038,7 +1062,7 @@ export const companies: Company[] = [
     period: "2013.12 – 2018.04",
     brief: "보안 솔루션의 화면과 Java API를 함께 개발하고, 증권사에 상주하며 통합 계정관리 시스템을 구축했습니다.",
     duties: [
-      "온프레미스 접근통제, 계정관리, 결재 솔루션의 화면과 API를 함께 개발: Flex(ActionScript)와 ExtJS 화면, Java RESTful API, Oracle과 MySQL, MariaDB 쿼리 작성과 튜닝(iBATIS, MyBatis)",
+      "솔루션 개발: 온프레미스 접근통제, 계정관리, 결재 솔루션의 화면과 API를 함께 개발. Flex(ActionScript)와 ExtJS 화면, Java RESTful API, Oracle과 MySQL, MariaDB 쿼리 작성과 튜닝(iBATIS, MyBatis)",
       "기존 솔루션: ActionScript 화면에 섞여 있던 비즈니스 로직을 Java 백엔드로 옮겨 분리하고, 영문과 중문(간체, 번체) 다국어와 고객사 이슈 대응",
       "삼성증권 통합 계정관리 시스템 구축: 고객사에 상주하며 본사 담당자와 고객 요구를 정리하고, 사용자 맞춤형 대시보드와 위젯형 화면, 결재 프로세스 화면 개발. 고객사 요구에 맞춘 솔루션 커스터마이징과 운영 이슈 대응",
       "차세대 솔루션 개발: 화면을 통일하려고 컴포넌트와 레이아웃을 모듈화하고, 이 라이브러리를 다른 팀에 교육. IE와 Chrome, Firefox, Safari, Opera 크로스 브라우징 테스트",
