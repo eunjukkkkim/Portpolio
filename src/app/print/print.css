@@ -348,3 +348,8 @@ body:has(.doc) {
 .doc-strength-title {
   font-weight: 700;
 }
+
+/* 수치가 하나뿐이면 칸이 줄 전체로 늘어나지 않게 한다 */
+.doc-metrics:has(> li:only-child) {
+  grid-template-columns: 40mm;
+}

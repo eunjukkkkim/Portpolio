@@ -4,6 +4,7 @@ import {
   aiChatProject,
   certifications,
   companies,
+  coreProjects,
   education,
   getCoreProject,
   type CoreProject,
@@ -180,7 +181,7 @@ export default async function PrintPage({ params }: Params) {
         <h2>경력 ({profile.totalCareer})</h2>
         {/* 회사마다 업무와 그 회사에서 한 핵심 프로젝트를 한곳에 둔다 */}
         {companies.map((c) => {
-          const projects = core.filter((p) => p.company === c.name);
+          const projects = [...core, ...coreProjects.filter((p) => p.always)].filter((p) => p.company === c.name);
           const duties = c.duties.filter((d) => !projects.some((p) => p.dutyPrefix && d.startsWith(p.dutyPrefix)));
           return (
             <div key={c.name} className="doc-company">
