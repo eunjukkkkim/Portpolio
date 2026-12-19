@@ -314,9 +314,9 @@ export const personalProject = {
   title: "차곡차곡",
   subtitle: "습관 기록 iOS 앱",
   summary:
-    "기획부터 디자인, 개발까지 진행해 App Store에 출시했고, 7개국에서 한국어, 영어, 일본어로 운영하고 있습니다.",
+    "기획부터 디자인, 개발까지 진행해 App Store에 출시했고, 8개국에서 한국어, 영어, 일본어로 운영하고 있습니다.",
   // PDF용 요약. 경력 항목과 같은 개조식 끝맺음으로 쓴다(홈은 summary의 문장형을 쓴다)
-  docSummary: "기획부터 디자인, 개발까지 진행해 App Store에 출시하고, 7개국에서 한국어, 영어, 일본어로 운영 중",
+  docSummary: "기획부터 디자인, 개발까지 진행해 App Store에 출시하고, 8개국에서 한국어, 영어, 일본어로 운영 중",
   // 홈 카드에만 쓰는 핵심 설계 한 줄
   homeNote: "네트워크나 로그인 상태와 관계없이 기록이 남도록 기기 저장을 원본으로 두고, 매일 암호화 백업과 복구 테스트로 데이터를 지켰습니다.",
   stack: ["React Native", "TypeScript", "SwiftUI(Apple Watch)", "Supabase", "Storybook"],

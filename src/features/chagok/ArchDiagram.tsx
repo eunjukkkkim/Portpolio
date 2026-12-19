@@ -157,7 +157,7 @@ export function ArchDiagram() {
           <Group x={10} y={410} w={660} h={130} label="출시" />
           <Node x={30} y={456} w={170} title="GitHub Actions" sub="버전 브랜치와 태그" />
           <Node x={250} y={456} w={170} title="EAS Build" sub="스토어 빌드" />
-          <Node x={470} y={456} w={170} title="App Store" sub="7개국 배포" />
+          <Node x={470} y={456} w={170} title="App Store" sub="8개국 배포" />
           <Arrow d="M200,484 H246" />
           <Arrow d="M420,484 H466" />
           <Arrow d="M555,456 V384" />
