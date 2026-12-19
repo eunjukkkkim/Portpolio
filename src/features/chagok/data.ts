@@ -78,16 +78,13 @@ export const designSystem = {
 };
 
 export const releases = [
-  { date: "10.30", title: "v1.0.0", note: "출시 후보 태그" },
-  { date: "11.03", title: "App Store 공개", note: "한국" },
+  { date: "11.03", title: "v1.0.0", note: "App Store 출시" },
   { date: "11.06", title: "v1.1.0", note: "친구와 함께 채우는 목표" },
-  { date: "11.12", title: "v1.1.1", note: "소소한 수정" },
-  { date: "11.15", title: "v1.1.2", note: "소소한 수정" },
   { date: "11.20", title: "v1.2.0", note: "일본어 지원" },
   { date: "11.24", title: "v1.3.0", note: "겨울 숲 테마" },
   { date: "11.28", title: "v1.3.1", note: "소소한 수정" },
   { date: "12.04", title: "v1.4.0", note: "함께 목표의 기록 나누기" },
-  { date: "12.19", title: "v1.5.0", note: "새 스티커 팩" },
+  { date: "12.19", title: "v1.5.0", note: "새 스티커 팩 추가" },
 ];
 
 // 만든 것의 화면. 1.3.0 App Store 스크린샷(한국어)
